@@ -4,11 +4,11 @@
 
 **Phones and tablets:** Userscript BETA 5 (based on v0.11.26) — iPhone: Safari + Userscripts; Android: Microsoft Edge + Tampermonkey — see [Phones and tablets](#phones-and-tablets-userscript-beta-5) below.
 
-> **PC v0.11.85 BETA is available.** [Feature guide](RELEASE_NOTES_v0.11.79.md). Mobile BETA 5 remains available.
+> **PC v0.11.91 — Experimental Public BETA.** Online services remain in limited beta testing; mobile BETA 5 is unchanged.
 
 ## Download Latest
 
-**Current desktop version: v0.11.85 BETA**
+**Current desktop version: v0.11.91 Experimental Public BETA**
 
 **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)**
 
@@ -18,7 +18,8 @@ This permanent URL always points to the most recent public Chromium-only build. 
 
 | Version | Download | Release information |
 |---|---|---|
-| **v0.11.85 BETA — Latest** | [Download v0.11.85](downloads/NFSU2_Modern_HUD_v0_11_85_Chromium.zip) | — |
+| **v0.11.91 — Experimental Public BETA (Latest)** | [Download v0.11.91](downloads/NFSU2_Modern_HUD_v0_11_91_Chromium.zip) | Rules & Privacy testing; limited online access |
+| v0.11.85 BETA | [Download v0.11.85](downloads/NFSU2_Modern_HUD_v0_11_85_Chromium.zip) | — |
 | v0.11.82 BETA | [Download v0.11.82](downloads/NFSU2_Modern_HUD_v0_11_82_Chromium.zip) | — |
 | v0.11.79 BETA | [Download v0.11.79](downloads/NFSU2_Modern_HUD_v0_11_79_Chromium.zip) | [Dynamic Windshield & Interior Rain Audio](RELEASE_NOTES_v0.11.79.md) |
 | v0.11.69 BETA | [Download v0.11.69](downloads/NFSU2_Modern_HUD_v0_11_69_Chromium.zip) | [Shared Performance Tests](RELEASE_NOTES_v0.11.68.md#shared-performance-tests--friend-comparison-v01169) |
