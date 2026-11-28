@@ -1,4 +1,4 @@
-/* NFSU2 Modern HUD v0.11.79 — smooth roof rain and drying; v0.11.78.1 — interior roof rain audio; v0.11.77 — independent impact and Limp Mode glass effects; v0.11.76 — BETA: simplified windshield controls and automatic acquisition; v0.11.75 — BETA: compact app section navigation; v0.11.72 — BETA: Dynamic Windshield Engine (automatic cockpit detection, rain and glass effects); v0.11.68.2 — Racing gates, countdown and predictive navigation; v0.11.64.1 — Racing 3D START/FINISH; v0.11.64 — Racing Phase 2; v0.11.63 — Racing Track Creator and manual turbo setup; v0.11.62 — My Car Driving Statistics; v0.11.61 — My Car Performance Monitor; v0.11.60 — Software Update; v0.11.59 — Pin marker management; v0.11.58 — Embedded Frontvex verification; v0.11.52 — Compact help popups and same-tab verification; v0.11.51 — Storage context recovery and HUD selection at top; v0.11.50 — Automatic speedometer by car model and manual HUD by individual Car ID; v0.11.49 — Notification sounds and badges; Contacts app (local profile, friends, requests, messages and privacy settings); v0.11.36 — rounded WebGL keys, shell-integrated rear logo and bottom USB-C; v0.11.35 — rear logo in both themes, transparent Frontvex screen logo, USB-C port, resizable weather card and rounder side buttons; v0.11.34 — transparent Frontvex screen logo and rear branding in both themes; v0.11.33 — manual 360° phone rotation, rear triple camera, Frontvex theme and city-labelled pins; v0.11.32 — optional 3D phone (own WebGL body and case, no hands; the screen stays the live menu; light from the game's sun); v0.11.31 — phone position option (right corner beside the speedometer, GTA 5 style) and optional sunlight on the phone (from the game's View Feed); v0.11.30 — Pin Markers (a key plants speed pins in the world, drawn from the View Feed) and an adjustable icon size on the phone; v0.11.29 — Frontvex phone menu: the settings menu is a phone held in the player's hands (live weather from the game's View Feed, ticking clock, calendar, swipeable home screen, Clock / Calendar / Weather apps); v0.11.26 — the sudden-brake estimate is gone from the tyre lamp (it now only shows real wheel slip; BRAKE is a plain text label); v0.11.25 — Speed Sensation streaks/fog now follow the live Car Feed (independent of the main HUD toggle) + live status line; v0.11.24 — Honda Integra Type R (DC2) and Subaru Impreza RS analogue clusters on a smooth hood frame; Impreza = twin dials with a centre display (gear, nitro, odometer, warning lights) and the TURBO gauge under it; Colors & Materials and a game / real speed scale for both; v0.11.22 — windshield dust also on GRASS (Bayview reports grass as GRASS, the Most Wanted map as DIRT); v0.11.21 — the windshield dust is clearly visible now (tan film + smudges + grains) and the menu shows which surface the game reports under the wheels; v0.11.20 — windshield dust lasts 20 s after the dirt, only the last 5 s fade; v0.11.19 — windshield cracks follow the side of the impact, dust only after driving on DIRT, Colors & Materials for the Honda S2000 style, the Photo/Drone/Skate/Replay auto-hide is removed; v0.11.18 — handbrake lamp follows the game's own handbrake (Car Feed), optional auto-hide in Photo / Drone / Skate / Replay, Honda Integra Type R and Subaru Impreza 2.5 RS added to the car list; v0.11.17 — Drink: the ladder keeps its place when you sober up (a late press while the look fades goes on), Honda S2000 added to the car list; v0.11.16 — Honda S2000 (AP1) digital-cluster HUD style (LED bar tachometer, 7-segment speed, odometer + TRIP A); v0.11.15 — Drink ladder fix: drink 3 is a sip with the drunk look + the police warning, the messages follow the drunk look; v0.11.14 — Drink (a bottle of beer or whisky in a gloved hand, police warning, drunk look and optional controls effect; default OFF); v0.11.10 — per-style whole-HUD X/Y and live-only standalone indicators; v0.11.9 — native menu keyboard input protection; v0.11.8 — independent windshield collision detection; v0.11.7 — multi-wheel Car Feed slip confirmation; v0.11.6 — further stricter tyre slip detection; v0.11.5 — stricter tyre slip detection; v0.11.4 — Cigarette (3D, forward-pointing, with ember glow + animated smoke; position / size / smoke / puff / speed lean / behind or in front of the HUD); v0.11.3 — Helmet View: second 3D model 'Open-Face Sport' + model selector, 'Opening size 100%' is drawn 5 % larger; v0.11.2 — Helmet View (two 3D-shaded helmets: GT Full-Face / Open-Face Sport; behind the HUD or in front of it (covers part of it); optional shake on impact); v0.11.1 — Windshield glass: custom sun-strip colour, varied cracks (line / star / web), new defaults (OFF); v0.11.0 — Windshield glass (wiper marks, sun strip, impact cracks, Limp shatter); v0.10.8 — TYRES lamp needs 5 % more spin/slide; Chromium-only (Chrome, Edge, Brave, Opera, Vivaldi); v0.10.7 — RX-7 four icons 2+2 around the RPM dial; numerals never sit on a tick; status lamps instead of TYRES/ENGINE/SUSP/HAND captions (GT-R, Corolla); Civic linear warning row + code names; adjustable blue fog; irregular engine misfire / impact idle reset simulation; official read-only Car Feed HUD.
+/* NFSU2 Modern HUD v0.11.85 — Click Popup Navigation; v0.11.79 — smooth roof rain and drying; v0.11.78.1 — interior roof rain audio; v0.11.77 — independent impact and Limp Mode glass effects; v0.11.76 — BETA: simplified windshield controls and automatic acquisition; v0.11.75 — BETA: compact app section navigation; v0.11.72 — BETA: Dynamic Windshield Engine (automatic cockpit detection, rain and glass effects); v0.11.68.2 — Racing gates, countdown and predictive navigation; v0.11.64.1 — Racing 3D START/FINISH; v0.11.64 — Racing Phase 2; v0.11.63 — Racing Track Creator and manual turbo setup; v0.11.62 — My Car Driving Statistics; v0.11.61 — My Car Performance Monitor; v0.11.60 — Software Update; v0.11.59 — Pin marker management; v0.11.58 — Embedded Frontvex verification; v0.11.52 — Compact help popups and same-tab verification; v0.11.51 — Storage context recovery and HUD selection at top; v0.11.50 — Automatic speedometer by car model and manual HUD by individual Car ID; v0.11.49 — Notification sounds and badges; Contacts app (local profile, friends, requests, messages and privacy settings); v0.11.36 — rounded WebGL keys, shell-integrated rear logo and bottom USB-C; v0.11.35 — rear logo in both themes, transparent Frontvex screen logo, USB-C port, resizable weather card and rounder side buttons; v0.11.34 — transparent Frontvex screen logo and rear branding in both themes; v0.11.33 — manual 360° phone rotation, rear triple camera, Frontvex theme and city-labelled pins; v0.11.32 — optional 3D phone (own WebGL body and case, no hands; the screen stays the live menu; light from the game's sun); v0.11.31 — phone position option (right corner beside the speedometer, GTA 5 style) and optional sunlight on the phone (from the game's View Feed); v0.11.30 — Pin Markers (a key plants speed pins in the world, drawn from the View Feed) and an adjustable icon size on the phone; v0.11.29 — Frontvex phone menu: the settings menu is a phone held in the player's hands (live weather from the game's View Feed, ticking clock, calendar, swipeable home screen, Clock / Calendar / Weather apps); v0.11.26 — the sudden-brake estimate is gone from the tyre lamp (it now only shows real wheel slip; BRAKE is a plain text label); v0.11.25 — Speed Sensation streaks/fog now follow the live Car Feed (independent of the main HUD toggle) + live status line; v0.11.24 — Honda Integra Type R (DC2) and Subaru Impreza RS analogue clusters on a smooth hood frame; Impreza = twin dials with a centre display (gear, nitro, odometer, warning lights) and the TURBO gauge under it; Colors & Materials and a game / real speed scale for both; v0.11.22 — windshield dust also on GRASS (Bayview reports grass as GRASS, the Most Wanted map as DIRT); v0.11.21 — the windshield dust is clearly visible now (tan film + smudges + grains) and the menu shows which surface the game reports under the wheels; v0.11.20 — windshield dust lasts 20 s after the dirt, only the last 5 s fade; v0.11.19 — windshield cracks follow the side of the impact, dust only after driving on DIRT, Colors & Materials for the Honda S2000 style, the Photo/Drone/Skate/Replay auto-hide is removed; v0.11.18 — handbrake lamp follows the game's own handbrake (Car Feed), optional auto-hide in Photo / Drone / Skate / Replay, Honda Integra Type R and Subaru Impreza 2.5 RS added to the car list; v0.11.17 — Drink: the ladder keeps its place when you sober up (a late press while the look fades goes on), Honda S2000 added to the car list; v0.11.16 — Honda S2000 (AP1) digital-cluster HUD style (LED bar tachometer, 7-segment speed, odometer + TRIP A); v0.11.15 — Drink ladder fix: drink 3 is a sip with the drunk look + the police warning, the messages follow the drunk look; v0.11.14 — Drink (a bottle of beer or whisky in a gloved hand, police warning, drunk look and optional controls effect; default OFF); v0.11.10 — per-style whole-HUD X/Y and live-only standalone indicators; v0.11.9 — native menu keyboard input protection; v0.11.8 — independent windshield collision detection; v0.11.7 — multi-wheel Car Feed slip confirmation; v0.11.6 — further stricter tyre slip detection; v0.11.5 — stricter tyre slip detection; v0.11.4 — Cigarette (3D, forward-pointing, with ember glow + animated smoke; position / size / smoke / puff / speed lean / behind or in front of the HUD); v0.11.3 — Helmet View: second 3D model 'Open-Face Sport' + model selector, 'Opening size 100%' is drawn 5 % larger; v0.11.2 — Helmet View (two 3D-shaded helmets: GT Full-Face / Open-Face Sport; behind the HUD or in front of it (covers part of it); optional shake on impact); v0.11.1 — Windshield glass: custom sun-strip colour, varied cracks (line / star / web), new defaults (OFF); v0.11.0 — Windshield glass (wiper marks, sun strip, impact cracks, Limp shatter); v0.10.8 — TYRES lamp needs 5 % more spin/slide; Chromium-only (Chrome, Edge, Brave, Opera, Vivaldi); v0.10.7 — RX-7 four icons 2+2 around the RPM dial; numerals never sit on a tick; status lamps instead of TYRES/ENGINE/SUSP/HAND captions (GT-R, Corolla); Civic linear warning row + code names; adjustable blue fog; irregular engine misfire / impact idle reset simulation; official read-only Car Feed HUD.
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -3930,6 +3930,26 @@
       .ph-rig[data-theme="frontvex"] .fc-card{background:linear-gradient(145deg,#182a33,#091a23);border-color:#346775;}
       .fv-sub{position:absolute;inset:calc(var(--sbh) + var(--barh)) 0 var(--navh) 0;z-index:1;overflow-x:hidden;overflow-y:auto;padding:0 18px 14px;color:#eef7fa;scrollbar-width:thin;scrollbar-color:#3d6070 transparent;
         font:13px/1.35 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:radial-gradient(120% 50% at 50% 0,var(--accW),transparent 72%),linear-gradient(180deg,#101e29,#09111a);}
+
+      /* v0.11.85: compact sticky navigation; popup overlays content, never reflows it. */
+      .ph-screen .fv-smart-nav{position:sticky;top:0;z-index:16;display:block;flex:none;box-sizing:border-box;padding:7px 0 6px;margin:0 0 7px;background:transparent;border:0;box-shadow:none;isolation:isolate;}
+      .ph-screen .fv-smart-nav[hidden]{display:none!important;}
+      .panel:not(.in-phone) .fv-smart-settings{display:none!important;}
+      .panel.in-phone #menuSectionNav{display:none!important;}
+      .ph-screen .fv-smart-trigger{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:39px;padding:8px 10px;border:1px solid #426471;border-radius:10px;background:linear-gradient(145deg,#203b48,#142730);color:#edfaff;font:650 12px/1.25 system-ui,sans-serif;text-align:left;cursor:pointer;}
+      .ph-screen .fv-smart-trigger:hover,.ph-screen .fv-smart-trigger[aria-expanded="true"]{border-color:#76d8df;background:linear-gradient(145deg,#264b56,#17323d);}
+      .ph-screen .fv-smart-trigger:focus-visible,.ph-screen .fv-smart-options button:focus-visible{outline:2px solid #80e4e7;outline-offset:-2px;}
+      .fv-smart-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .fv-smart-hamburger{display:grid;gap:3px;width:15px;flex:none;}.fv-smart-hamburger i{height:1.5px;border-radius:2px;background:currentColor;}
+      .fv-smart-chevron{flex:none;font-size:16px;line-height:1;transition:transform 200ms ease;}.fv-smart-nav[data-open="true"] .fv-smart-chevron{transform:rotate(180deg);}
+      .fv-smart-badge{flex:none;min-width:18px;padding:2px 5px;border-radius:20px;text-align:center;background:#bd3449;color:#fff;font:750 10px/1.3 system-ui,sans-serif;}.fv-smart-badge[hidden]{display:none!important;}
+      .ph-screen .fv-smart-nav > .fv-smart-options{position:absolute;top:calc(100% - 5px);left:0;right:0;z-index:2;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;padding:7px;box-sizing:border-box;max-height:var(--fv-smart-max,280px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#527784 transparent;border:1px solid #527783;border-radius:12px;background:rgba(14,31,41,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 24px #0009;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.985);transform-origin:top center;transition:opacity 200ms ease,transform 200ms ease,visibility 200ms;}
+      .ph-screen .fv-smart-nav[data-open="true"] > .fv-smart-options{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);}
+      .ph-screen .fv-smart-nav > .fv-smart-options button{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:5px;flex:none;width:100%;min-height:35px;margin:0;padding:8px 10px;border:1px solid #38545f;border-radius:8px;background:#192e39;color:#e2f2f7;font:600 12px/1.25 system-ui,sans-serif;text-align:left;white-space:normal;cursor:pointer;}
+      .ph-screen .fv-smart-nav > .fv-smart-options button:is([aria-selected="true"],[aria-pressed="true"],[aria-current="page"]){border-color:#63cbd1;background:#17444d;color:#f5ffff;}
+      .ph-screen .fv-smart-nav > .fv-smart-options button:hover{background:#284b58;border-color:#79cbd1;}
+      @media(prefers-reduced-motion:reduce){.ph-screen .fv-smart-nav > .fv-smart-options,.fv-smart-chevron{transition:none;}}
+
       .fv-sub[hidden],.fv-sec[hidden]{display:none;}
       .fv-sub > .fv-sec:not(.fv-mycar):not(.fc-root){padding-top:10px;}
       .fv-sub .fv-mycar > .mc-tabs{margin:0 0 6px;}
@@ -4014,7 +4034,7 @@
       .mk-btn2{margin:4px 0 9px;}
     </style>
     <section class="panel" id="settingsPanel" aria-label="Modern HUD in-game settings" role="dialog" aria-modal="false">
-      <div class="top" id="dragHandle" title="Drag menu with mouse"><h2>Modern HUD <span style="color:#72d4dd">v0.11.79</span></h2><button class="x" id="close" type="button" aria-label="Close settings">×</button></div>
+      <div class="top" id="dragHandle" title="Drag menu with mouse"><h2>Modern HUD <span style="color:#72d4dd">v0.11.85</span></h2><button class="x" id="close" type="button" aria-label="Close settings">×</button></div>
       <p id="menuIntro">Drag the header to move the menu. Drag the bottom-left corner to resize its width and height. Changes apply live and are saved.</p>
       <div class="menu-nav">
         <label>Find a setting<input type="search" id="menuSearch" autocomplete="off" placeholder="e.g. opacity, ODO, shift..."></label>
@@ -4971,6 +4991,8 @@
   }
   const sectionPanel=menuShadow.getElementById('settingsPanel');
   const sectionNav=menuShadow.getElementById('menuSectionNav'),sectionPick=menuShadow.getElementById('menuSectionPick'),sectionBack=menuShadow.getElementById('menuSectionBack'),sectionList=menuShadow.getElementById('menuSectionList');
+  const phoneSectionOptions=document.createElement('div');phoneSectionOptions.setAttribute('aria-label','Settings sections');sectionNav.before(phoneSectionOptions);
+  const phoneSectionNav=globalThis.__frontvexSmartNav.mount(phoneSectionOptions);phoneSectionNav.wrap.classList.add('fv-smart-settings');phoneSectionNav.wrap.hidden=true;
   let sectionScope='',sectionSelected='',sectionSignature='';
   const sectionLabel=f=>String(f.querySelector('legend')?.textContent||'Settings').replace(/^Visual Effects — /,'');
   const sectionKey=f=>String(menuFieldsets.indexOf(f));
@@ -4990,10 +5012,13 @@
       if(matched&&!f.hidden)choices.push(f);
     }
     if(sectionSelected&&!choices.some(f=>sectionKey(f)===sectionSelected))sectionSelected='';
-    if(choices.length===1)sectionSelected=sectionKey(choices[0]);
+    const scrollSections=phoneActive&&choices.length<=2;
+    if(scrollSections)sectionSelected='';
+    else if(choices.length===1||(phoneActive&&!sectionSelected&&choices.length))sectionSelected=sectionKey(choices[0]);
     const signature=scope+'|'+choices.map(f=>sectionKey(f)+':'+sectionLabel(f)).join('|');
     if(signature!==sectionSignature){
-      sectionSignature=signature;sectionPick.replaceChildren();sectionList.replaceChildren();
+      sectionSignature=signature;sectionPick.replaceChildren();sectionList.replaceChildren();phoneSectionOptions.replaceChildren();
+      for(const f of choices){const b=document.createElement('button');b.type='button';b.textContent=sectionLabel(f);b.dataset.section=sectionKey(f);b.addEventListener('click',()=>chooseMenuSection(sectionKey(f)));phoneSectionOptions.append(b);}
       const overview=document.createElement('option');overview.value='';overview.textContent='Choose a section…';sectionPick.append(overview);
       const groups=new Map();
       for(const f of choices){const group=sectionArea(f);if(!groups.has(group)){const g=document.createElement('optgroup');g.label=group;groups.set(group,g);sectionPick.append(g);}const opt=document.createElement('option');opt.value=sectionKey(f);opt.textContent=sectionLabel(f);groups.get(group).append(opt);}
@@ -5001,14 +5026,16 @@
       else{const p=document.createElement('p');p.textContent='Choose an app / section from the list above. Use search or Category to narrow the choices.';sectionList.append(p);}
       if(!choices.length){const p=document.createElement('p');p.textContent='No available sections match this search.';sectionList.append(p);}
     }
+    for(const b of phoneSectionOptions.children)b.setAttribute('aria-current',b.dataset.section===sectionSelected?'page':'false');
+    phoneSectionNav.wrap.hidden=!phoneActive||choices.length<=2;if(phoneSectionNav.wrap.hidden)phoneSectionNav.close();phoneSectionNav.update();
     sectionPick.value=sectionSelected;
     sectionNav.hidden=choices.length<=1;
     sectionBack.disabled=!sectionSelected;
-    sectionList.hidden=!!sectionSelected;
+    sectionList.hidden=scrollSections||!!sectionSelected;
     sectionPanel.classList.toggle('menu-single-page',!!sectionSelected);
-    for(const f of menuFieldsets)f.classList.toggle('menu-page-hidden',!sectionSelected||sectionKey(f)!==sectionSelected);
+    for(const f of menuFieldsets)f.classList.toggle('menu-page-hidden',!scrollSections&&(!sectionSelected||sectionKey(f)!==sectionSelected));
     const meter=menuShadow.getElementById('menuFilterCount');
-    if(meter)meter.textContent=choices.length+' section'+(choices.length===1?'':'s')+' available · choose one';
+    if(meter)meter.textContent=choices.length+' section'+(choices.length===1?'':'s')+' available'+(scrollSections?'':' · choose one');
   }
   // HUD style and phone mode can hide a section independently of navigation.
   const sectionObserver=new MutationObserver(()=>filterMenuSections());
@@ -10645,14 +10672,17 @@ void main(){
   const fvLogoNode=fvBarIco.firstElementChild;
   const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen});
   const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
+  globalThis.__frontvexSmartNav.mount(mget("fvMyCar").querySelector(".mc-tabs"));
   const racingIcon=fvHomeEl.querySelector('.fv-app[data-app="racing"]');
   const racingBadge=document.createElement('span');racingBadge.className='fv-notification-badge';racingBadge.hidden=true;racingBadge.setAttribute('aria-hidden','true');racingIcon?.querySelector('.fv-ico')?.append(racingBadge);
   function racingInviteCount(n){racingBadge.hidden=!n;racingBadge.textContent=n?String(n):'';racingIcon?.setAttribute('aria-label','Racing'+(n?' · '+n+' pending invitations':''));}
   const fvRacing=globalThis.__frontvexRacing.mount(mget("fvRacing"),hudStorage,{close:()=>{if(menuOpen)toggleMenu(false);},isVisible:()=>phoneActive&&menuOpen&&fvView==="racing",city:()=>settings.markersCity,notify:msg=>showSaveToast(msg,false),raceNotice:(kind,sender,track)=>fvNotifications.raceNotice(kind,sender,track),inviteCount:racingInviteCount,viewFeed:on=>vfSet("racing",on)});
+  globalThis.__frontvexSmartNav.mount(mget("fvRacing").querySelector(".mc-tabs"));
   const fvUpdates=globalThis.__frontvexUpdates.mount(mget("fvUpdates"),fvHomeEl,fvNotifications);
   const fvContacts=globalThis.__frontvexContacts.mount(mget("fvContacts"),hudStorage,fvNotifications,{
     isVisible:()=>phoneActive&&menuOpen&&(fvView==="messages"||fvView==="contacts"),
     compactHelp,
+    openMessages:id=>{fvGo("messages");void fvContacts.open("messages",id);},
     onVerificationReturn:ok=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}showSaveToast(ok?"Frontvex verification complete":"Frontvex verification not completed",!ok);if(settings.menuStyle==="phone"&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo("contacts");}};setTimeout(reopen,0);},
     listPins:()=>pm.loaded?pm.list.map(q=>({city:pmCity(q),cityN:q.cityN||q.n,x:q.x,y:q.y,z:q.z})):[],
     importPin:(q,choice,expected)=>pmImportPin(q,choice,expected),
@@ -10684,7 +10714,7 @@ void main(){
     fvHomeBtn.setAttribute("aria-current",fvView==="home"?"page":"false");
   }
   function fvShow(view,query){
-    closeHelpPopup();
+    globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();
     if(!Object.prototype.hasOwnProperty.call(FV_TITLES,view))view="home";
     if(fvView!=="home"&&phoneActive)fvScroll[fvView]=(FV_SUBS.has(fvView)?fvSubEl:settingsPanel).scrollTop;
     fvView=view;
@@ -11844,7 +11874,7 @@ void main(){
     else if (!phoneLeave()) menuHost.style.display = "none";
     syncThrottleGuard();
     if (menuOpen) {phoneEnter();syncMenu();applyMenuPlacement();ssUpdateStatus();}
-    else {closeHelpPopup();menuShadow.activeElement?.blur();shortcutCaptureAction=null;flushChanges();}
+    else {globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();menuShadow.activeElement?.blur();shortcutCaptureAction=null;flushChanges();}
   }
 
   function isInput(target) {
@@ -11859,7 +11889,7 @@ void main(){
   }
   throttleGuard?.setMenuKeyboardGuard({
     isEditing:menuHasKeyboardInput,
-    onEscape:()=>helpDialog.open?closeHelpPopup():toggleMenu(false)
+    onEscape:()=>helpDialog.open?closeHelpPopup():globalThis.__frontvexSmartNav.closeAll(true)||toggleMenu(false)
   });
   const saveToast=document.createElement("div");
   saveToast.id="nfsu2-modern-hud-save-toast";
@@ -11949,7 +11979,7 @@ void main(){
       syncMenu();saveStatus("Keyboard shortcut saved: "+Hotkeys.display(shortcut));return;
     }
     if (menuOpen && event.key === "Escape") {
-      event.preventDefault();event.stopImmediatePropagation();if(helpDialog.open)closeHelpPopup();else toggleMenu(false);return;
+      event.preventDefault();event.stopImmediatePropagation();if(helpDialog.open)closeHelpPopup();else if(!globalThis.__frontvexSmartNav.closeAll(true))toggleMenu(false);return;
     }
     if(helpDialog.open){return;}
     const actualTarget=typeof event.composedPath==="function" ? event.composedPath()[0] : event.target;
@@ -11978,7 +12008,7 @@ void main(){
   }
   window.addEventListener("keydown", handleShortcut, true);
   menuShadow.addEventListener("keydown", event => {
-    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(helpDialog.open)closeHelpPopup();else toggleMenu(false); }
+    if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(helpDialog.open)closeHelpPopup();else if(!globalThis.__frontvexSmartNav.closeAll(true))toggleMenu(false); }
     // Keys typed into menu controls are not forwarded to the game.
     else event.stopPropagation();
   });

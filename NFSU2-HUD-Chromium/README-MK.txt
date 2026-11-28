@@ -1,3 +1,8 @@
+v0.11.85 — App-specific popup navigation; Messages standalone; 1–2 phone settings sections scroll together.
+v0.11.84 — Public BETA: Transparent outer navigation container; popup opens only by click/touch or keyboard, with the existing 200 ms animation. No server changes.
+
+v0.11.83 — Public BETA: Smart Popup Navigation for phone apps. Compact section selector, hover/click/touch, animated overlay and notification counts. No leaderboard or server changes.
+
 v0.11.82 — Public BETA
 
 v0.11.68.2 — Performance HUD Settings (TEST BUILD)
