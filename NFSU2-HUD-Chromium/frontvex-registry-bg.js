@@ -2,6 +2,7 @@
 'use strict';
 importScripts('frontvex-update-bg.js');
 const BASE='https://api.frontvex.com';
+const PRIVACY_VERSION='2026-11-28.3', PRIVACY_MIN_AGE=16;
 const ID_KEY='nfsu2FrontvexRegistryIdentityV1';
 const hex=a=>Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,'0')).join('');
 let identityTask=null, requestTask=null;
@@ -25,30 +26,42 @@ const PENDING='frontvexRegistrationPendingV2';
 const AUTH='https://auth.frontvex.com';
 const nonceOK=n=>typeof n==='string'&&/^[a-f0-9]{64}$/.test(n);
 const numberOK=n=>typeof n==='string'&&/^\d{3,15}$/.test(n);
-const allowedCodes=new Set(['NUMBER_TAKEN','RATE_LIMIT','TURNSTILE_REQUIRED','CHALLENGE_EXPIRED','REGISTRATION_LIMIT','NUMBER_CHANGE_LIMIT','REGISTRATION_LOCKED','REGISTRATION_BUSY','PRELAUNCH','BUSY','BAD_NUMBER','VERIFICATION_EXPIRED','VERIFICATION_PENDING']);
+const allowedCodes=new Set(['NUMBER_TAKEN','RATE_LIMIT','TURNSTILE_REQUIRED','CHALLENGE_EXPIRED','REGISTRATION_LIMIT','NUMBER_CHANGE_LIMIT','REGISTRATION_LOCKED','REGISTRATION_BUSY','PRELAUNCH','BUSY','BAD_NUMBER','VERIFICATION_EXPIRED','VERIFICATION_PENDING','PRIVACY_REQUIRED','BAD_SERVER_RESPONSE','INVALID_SIGNATURE','INVALID_KEY','BAD_REQUEST','FORBIDDEN']);
 const failure=e=>({ok:false,code:allowedCodes.has(e?.message)?e.message:'SERVER_UNAVAILABLE'});
 const pending=async()=>(await chrome.storage.session.get(PENDING))[PENDING];
 const savePending=v=>chrome.storage.session.set({[PENDING]:v});
 async function challenge(){const {nonce}=await post('/v1/challenge',{});if(!nonceOK(nonce))throw Error('BAD_SERVER_RESPONSE');return nonce;}
-async function signedReserve(phoneNumber,nonce,turnstileToken){
+async function signedReserve(phoneNumber,nonce,turnstileToken,privacyAction,username){
   const {key,publicKey}=await identity();
-  const data=new TextEncoder().encode('frontvex-registry-v1\n'+nonce+'\n'+phoneNumber+'\n'+publicKey);
+  const privacy={action:privacyAction,version:PRIVACY_VERSION,minAge:PRIVACY_MIN_AGE,...(privacyAction==='accept'?{username}:{} )};
+  const data=new TextEncoder().encode('frontvex-registry-privacy-v2\n'+nonce+'\n'+phoneNumber+'\n'+publicKey+'\n'+privacy.action+'\n'+privacy.version+'\n'+privacy.minAge+'\n'+(privacy.username??''));
   const signature=hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,data));
-  const r=await post('/v1/reserve',{nonce,publicKey,phoneNumber,signature,...(turnstileToken?{turnstileToken}:{})});
+  const r=await post('/v1/reserve',{nonce,publicKey,phoneNumber,signature,privacy,...(turnstileToken?{turnstileToken}:{})});
   const id='FVX-'+hex(await crypto.subtle.digest('SHA-256',Uint8Array.from(publicKey.match(/../g),x=>parseInt(x,16))));
   const permanent=r.permanent===true;
   if(r.id!==id||r.number!==phoneNumber||!Number.isFinite(r.lastActive)||(permanent?r.expiresAt!==null:(!Number.isFinite(r.expiresAt)||r.expiresAt-r.lastActive!==15*86400000)))throw Error('BAD_SERVER_RESPONSE');
+  if(!validReceipt(r.privacy,id)||r.privacy.status!=='accepted')throw Error('PRIVACY_REQUIRED');
   return r;
 }
-async function reserve(number,manual,tabId,username,returnUrl){
+function validReceipt(r,id){return !!r&&r.id===id&&r.version===PRIVACY_VERSION&&r.minAge===PRIVACY_MIN_AGE&&typeof r.username==='string'&&r.username.trim()===r.username&&Array.from(r.username).length>=1&&Array.from(r.username).length<=20&&numberOK(r.number)&&Number.isFinite(r.at)&&r.at>0&&((r.status==='accepted'&&r.withdrawnAt===null)||(r.status==='withdrawn'&&Number.isFinite(r.withdrawnAt)&&r.withdrawnAt>=r.at));}
+async function signedPrivacy(action){
+  const {key,publicKey}=await identity(),nonce=await challenge();
+  const data=new TextEncoder().encode('frontvex-privacy-v1\n'+nonce+'\n'+action+'\n'+PRIVACY_VERSION+'\n'+publicKey);
+  const signature=hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,data));
+  const id='FVX-'+hex(await crypto.subtle.digest('SHA-256',Uint8Array.from(publicKey.match(/../g),x=>parseInt(x,16))));
+  const r=await post('/v1/privacy',{nonce,publicKey,signature,action,version:PRIVACY_VERSION});
+  if(r.id!==id||r.privacy!==null&&!validReceipt(r.privacy,id)||action==='withdraw'&&r.privacy?.status==='accepted')throw Error('BAD_SERVER_RESPONSE');
+  return r;
+}
+async function reserve(number,manual,tabId,username,returnUrl,privacyAction){
   const old=await pending();
   if(old&&old.expires>Date.now()&&!old.result){if(manual&&old.returnUrl&&old.ownerTab===tabId&&old.number===number&&old.username===username)return {ok:false,code:'VERIFICATION_PENDING',nonce:old.nonce};return {ok:false,code:'VERIFICATION_PENDING'};}
   if(old&&old.result&&old.returnUrl&&old.expires>Date.now())return {ok:false,code:'VERIFICATION_PENDING'};
-  try{return await signedReserve(number,await challenge());}
+  try{return await signedReserve(number,await challenge(),undefined,privacyAction,username);}
   catch(e){if(e.message!=='TURNSTILE_REQUIRED'||!manual)throw e;}
   const nonce=await challenge(),expires=Date.now()+115000;
   // Bind embedded verification to the original game tab and nonce.
-  await savePending({nonce,number,username,ownerTab:tabId,authTab:tabId,returnUrl,expires,embedded:true});
+  await savePending({nonce,number,username,ownerTab:tabId,authTab:tabId,returnUrl,expires,embedded:true,privacyAction});
   return {ok:false,code:'VERIFICATION_PENDING',nonce};
 }
 async function submitProof(msg,sender,url){
@@ -58,7 +71,7 @@ async function submitProof(msg,sender,url){
   if(p.result)return {ok:!!p.result.ok,code:p.result.code||'REGISTERED',returnUrl:p.returnUrl};
   if(p.expires<=Date.now())return {ok:false,code:'VERIFICATION_EXPIRED',returnUrl:p.returnUrl};
   if(typeof msg.token!=='string'||!msg.token||msg.token.length>2048)return {ok:false,code:'TURNSTILE_REQUIRED'};
-  let result;try{result=await signedReserve(p.number,p.nonce,msg.token);}catch(e){result=failure(e);}
+  let result;try{result=await signedReserve(p.number,p.nonce,msg.token,p.privacyAction,p.username);}catch(e){result=failure(e);}
   await savePending({...p,result,expires:Date.now()+900000});
   return {ok:!!result.ok,code:result.code||'REGISTERED',returnUrl:p.returnUrl};
 }
@@ -103,9 +116,14 @@ chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
     if(!nonceOK(msg.nonce)||!numberOK(msg.number)){reply({ok:false});return;}
     (async()=>{const {key,publicKey}=await identity();const data=new TextEncoder().encode('frontvex-communication-v1\n'+msg.nonce+'\n'+msg.number+'\n'+publicKey);return {ok:true,publicKey,signature:hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,data))};})().then(reply,()=>reply({ok:false}));return true;
   }
+  if(game&&msg?.type==='frontvex-privacy-v1'){
+    if(!['status','withdraw'].includes(msg.action)){reply({ok:false,code:'BAD_REQUEST'});return;}
+    if(requestTask){reply({ok:false,code:'BUSY'});return;}
+    requestTask=signedPrivacy(msg.action).then(reply,e=>reply(failure(e))).finally(()=>{requestTask=null;});return true;
+  }
   const start=game&&msg?.type==='frontvex-reserve-v1',proof=auth&&msg?.type==='frontvex-auth-proof-v2';
   if(!start&&!proof)return;
-  if(start&&(!numberOK(msg.number)||typeof msg.username!=='string'||!msg.username.trim()||Array.from(msg.username).length>20)){reply({ok:false,code:'BAD_NUMBER'});return;}
+  if(start&&(!['accept','status'].includes(msg.privacyAction)||!numberOK(msg.number)||typeof msg.username!=='string'||!msg.username.trim()||Array.from(msg.username).length>20||msg.username!==msg.username.trim()||/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(msg.username))){reply({ok:false,code:'BAD_NUMBER'});return;}
   if(requestTask){reply({ok:false,code:'BUSY'});return;}
-  requestTask=(start?reserve(msg.number,msg.manual===true,sender.tab.id,msg.username,url.href):submitProof(msg,sender,url)).then(reply,e=>reply(failure(e))).finally(()=>{requestTask=null;});return true;
+  requestTask=(start?reserve(msg.number,msg.manual===true,sender.tab.id,msg.username,url.href,msg.privacyAction):submitProof(msg,sender,url)).then(reply,e=>reply(failure(e))).finally(()=>{requestTask=null;});return true;
 });

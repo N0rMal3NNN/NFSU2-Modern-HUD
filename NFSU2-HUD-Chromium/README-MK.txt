@@ -1,3 +1,7 @@
+v0.11.91 — Receipt download: authenticated status preferred; historical copy of prior server receipt on temporary lookup failure, with explicit status disclaimer. Registry Worker v0.11.90 unchanged.
+v0.11.90 — New policy 2026-11-28.3: acceptance-time username and Frontvex Number; server receipt button in My Profile and Settings; requires updated Registry Worker. Existing records retained; re-acceptance required.
+v0.11.90 — Download Acceptance Receipt in Contacts → Settings → Rules & Privacy; server-confirmed receipt; Registry Worker v0.11.90 required.
+v0.11.86 — Rules & Privacy notice before number registration and online communication (age 16+, two confirmations, local acceptance record, withdraw option in Contacts → Settings). Existing registrations must accept it once before renewal/communication continue. No server changes.
 v0.11.85 — App-specific popup navigation; Messages standalone; 1–2 phone settings sections scroll together.
 v0.11.84 — Public BETA: Transparent outer navigation container; popup opens only by click/touch or keyboard, with the existing 200 ms animation. No server changes.
 
