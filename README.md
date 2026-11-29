@@ -1,13 +1,13 @@
 # FRONTVEX — Independent Gaming Companion
 
-> **Desktop v0.11.91 — Experimental Public BETA.**
+> **Desktop v0.12.5 — Public Release Candidate (RC).**
 >
-> **Experimental Public BETA — Frontvex online services are still being prepared and tested.** This desktop build introduces the Rules & Privacy review, server-side acceptance records and downloadable acceptance receipts. Online communication and registration remain subject to limited beta access; downloading the extension does not grant server access. Global Leaderboards are planned, not available yet. Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public RC — Frontvex online services are live for public testing.** This release introduces resource synchronization, optional Account Recovery and Cloud Backup / Restore, and updated Rules & Privacy. Services may be interrupted or restricted. Global Leaderboards are planned, not available yet. [What's new](RELEASE_NOTES_v0.12.5.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
-> Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services are still in a limited server beta.
+> Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services remain experimental.
 
-**Current desktop version: v0.11.91 BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.5 Public RC (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -33,7 +33,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.11.91 BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.5 Public RC.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -41,6 +41,15 @@ Thank you for being part of our journey.
 - **📱 [Download Userscript BETA 5 — phones & tablets](downloads/NFSU2_Userscripts_BETA_5.zip)** — iPhone: Safari + Userscripts (move the `.js` file into the Userscripts folder) · Android: Edge + Tampermonkey (import the ZIP). One universal file. See [Phone install](INSTALLATION.md#phones-and-tablets-userscript-beta-5).
 
 **Do not use the green GitHub `Code → Download ZIP` button** to install the extension: it downloads the whole repository, including multiple old release packages. Use **Download Latest** above.
+
+---
+
+## v0.12.5 — Public Release Candidate
+
+- Live public registration and updated Rules & Privacy.
+- Verified resource synchronization with local caching and offline fallback.
+- Optional Account Recovery and Cloud Backup / Restore; keep your recovery key and independent backups private.
+- [Full release notes, limitations and upgrade guidance](RELEASE_NOTES_v0.12.5.md).
 
 ---
 
@@ -109,7 +118,7 @@ Create custom Free Roam tracks, share them with friends and race in Solo Test or
 
 ### How to start a PvP 1v1 race
 
-1. **Register and connect:** Both players need the latest public desktop extension (v0.11.91 for the current release), a registered Frontvex account/number and enabled communication. Enter Free Roam and make sure both players are online and can connect directly.
+1. **Register and connect:** Both players need the latest public desktop extension (v0.12.5 for the current release), a registered Frontvex account/number and enabled communication. Enter Free Roam and make sure both players are online and can connect directly.
 2. **Add a friend:** Open the Frontvex phone → **Contacts**, find your friend by their Frontvex number, send a friend request and have them accept it.
 3. **Create a track:** Open **Racing → Create Track**, enter a track name, choose **Set START & Record**, drive the route, choose **Set FINISH**, and press **Save Track**.
 4. **Share the track:** In **My Tracks**, select the saved track, select your online friend and send it using **Share Race Track**.
@@ -190,7 +199,7 @@ A major desktop update that brings a customizable smartphone interface into NFSU
 - Share a selected GPS pin with a Frontvex friend and save received pins to your own marker collection.
 - Use received markers to record your own speed at the same location. Nearby received pins are grouped by location.
 
-### Frontvex Contacts & Player Communication (Limited Server BETA)
+### Frontvex Contacts & Player Communication (Public RC)
 
 - **My Profile:** choose a local username and reserve a custom FVX phone number. Each account uses a cryptographic FVX identity.
 - **Friends:** send and accept friend requests, view your contacts and see online/offline presence. Local blocking is available.
@@ -210,9 +219,9 @@ A major desktop update that brings a customizable smartphone interface into NFSU
 
 - Official Cloudflare Turnstile verification opens in a popup over the game on supported Chromium browsers, without opening a new tab or navigating away from the game.
 - Standard FVX number reservations expire after 15 days without successful renewal.
-- Usernames, private keys, contacts and message history are stored locally. The registration service stores the information required for number reservation and account authentication.
+- Current usernames, private keys, contacts and message history are stored locally; the Registry also stores the acceptance snapshot and required account data. Optional Cloud Backup stores supported settings and aggregate statistics, not messages or private keys. See [Rules & Privacy](NFSU2-HUD-Chromium/RULES-AND-PRIVACY.txt).
 - Direct WebRTC communication depends on network compatibility; there is no central message history or relay service.
-- Frontvex communication is optional and currently operates in a restricted server BETA. Access is not guaranteed for every user. The HUD, customization and local driving features do not require an FVX account.
+- Frontvex communication is optional and is available in the public RC, subject to security checks and service availability. The HUD, customization and local driving features do not require an FVX account.
 
 ### Settings & Everyday Use
 
@@ -233,7 +242,7 @@ A major desktop update that brings a customizable smartphone interface into NFSU
 
 *Frontvex phone home screen, 3D rear design, automatic speedometer and wallpaper customization.*
 
-Full details: [v0.11.58 Release Notes](RELEASE_NOTES_v0.11.58.md). The new mobile build is not ready. The HUD works without Frontvex registration; communication access remains restricted during server beta.
+Full details: [v0.11.58 Release Notes](RELEASE_NOTES_v0.11.58.md). The new mobile build is not ready. The HUD works without Frontvex registration; communication remains optional and experimental.
 
 ---
 

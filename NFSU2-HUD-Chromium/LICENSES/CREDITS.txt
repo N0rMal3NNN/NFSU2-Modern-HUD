@@ -1,0 +1,33 @@
+FRONTVEX — Credits & Licenses
+Scope: listed assets only, not a license of the entire extension.
+
+Rain Inside Car — Roof
+Source: https://freesound.org/people/Nox_Sound/sounds/535869/
+Provider/author: Nox_Sound
+Source-declared license: CC0 1.0 Universal
+
+Engine
+Source: https://grab3d.com/models/vehicles/car-engine/
+Provider/author: Grab3D
+Source-declared license: CC0 1.0 Universal
+
+Tyres
+Source: https://grab3d.com/models/vehicles/car-tire/
+Provider/author: Grab3D
+Source-declared license: CC0 1.0 Universal
+
+Suspension / Coilover
+Source: https://grab3d.com/models/vehicles/shock-absorber/
+Provider/author: Grab3D
+Source-declared license: CC0 1.0 Universal
+
+Handbrake
+Source: https://grab3d.com/models/vehicles/handbrake-lever/
+Provider/author: Grab3D
+Source-declared license: CC0 1.0 Universal
+
+Grab3D GLB models rendered as PNG; tyre paint marks removed, transparent crops and resizing applied.
+Rain audio encoded to Ogg Vorbis (existing).
+Notification sounds: FRONTVEX Quick Tone, Bubble, Soft Chime, Digital, Signature. Independently synthesized; no original MP3 samples reused.
+CC0 text: CC0-1.0-Universal.txt
+Official license: https://creativecommons.org/publicdomain/zero/1.0/
