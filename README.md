@@ -17,6 +17,20 @@ FRONTVEX does not modify game files or game physics, or distribute original game
 
 > **Independent project:** FRONTVEX is not affiliated with, approved by or endorsed by Electronic Arts (EA), its licensors or NFSU2.xyz. Third-party names and trademarks belong to their respective owners and are used for identification and compatibility information. Some warnings, turbo, VTEC, mileage and damage signals are estimates or simulations based on the Car Feed; not guaranteed direct game sensors. Live-play behavior and FPS vary by browser and machine.
 
+## Project Status & Vision
+
+FRONTVEX is an independent, community-oriented fan project developed out of a passion for gaming, technology and immersive driving experiences.
+
+FRONTVEX is not currently operated by a registered company. It is a free project in experimental beta development.
+
+Our long-term vision is to expand FRONTVEX into a professional, independent gaming companion platform, with broader game compatibility, appropriate business registration and the necessary permissions and licensing arrangements where required.
+
+We are committed to respecting intellectual property rights, user privacy and the applicable rules of supported platforms.
+
+FRONTVEX is not affiliated with, sponsored by or endorsed by Electronic Arts or any other game publisher.
+
+Thank you for being part of our journey.
+
 ## Download
 
 **Latest desktop version: v0.11.91 BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
