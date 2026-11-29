@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "NFSU2.xyz Modern HUD",
-  "version": "0.11.91",
-  "description": "Modern HUD Public BETA — Server-confirmed Rules & Privacy Receipt.",
+  "name": "NFSU2.xyz Modern HUD \u2014 Public BETA",
+  "version": "0.12.5",
+  "description": "FRONTVEX independent gaming companion \u00b7 v0.12.5 LIVE release candidate",
   "permissions": [
     "storage"
   ],
   "action": {
-    "default_title": "NFSU2 Modern HUD — settings",
+    "default_title": "NFSU2 Modern HUD \u2014 settings",
     "default_popup": "popup.html"
   },
   "content_scripts": [
@@ -30,6 +30,7 @@
         "storage-adapter.js",
         "shift-logic.js",
         "hotkeys.js",
+        "frontvex-resources.js",
         "frontvex-sounds.js",
         "frontvex-notifications.js",
         "frontvex-communication.js",
@@ -66,6 +67,8 @@
     "https://api.frontvex.com/*",
     "https://auth.frontvex.com/*",
     "https://signal.frontvex.com/*",
+    "https://nfsu2.xyz/*",
+    "https://www.nfsu2.xyz/*",
     "https://raw.githubusercontent.com/*"
   ],
   "background": {

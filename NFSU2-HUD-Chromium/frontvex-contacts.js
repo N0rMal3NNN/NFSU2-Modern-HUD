@@ -4,7 +4,7 @@
   const netId=x=>typeof x==='string'&&/^FVX-[a-f0-9]{64}$/.test(x),packetId=x=>typeof x==='string'&&/^FVX-[a-f0-9]{32}$/.test(x);
   const DAY=86400000, KEY='nfsu2FrontvexContactsV1', POLICY=Object.freeze({messageCooldown:2000,messageWindow:60000,messageLimit:15,messageLength:250,requestCooldown:30000,locationCooldown:10000,statusInterval:60000,reconnect:[5000,10000,20000,40000,60000]});
   // Rules & Privacy notice: must be accepted before a number is registered or online communication is used.
-  const PRIVACY_VERSION="2026-11-28.3",PRIVACY_MIN_AGE=16,PRIVACY_CONTACT="contact@frontvex.com",PRIVACY_CONTACT_LINE="Privacy requests: ";
+  const PRIVACY_VERSION="2026-11-29.1",PRIVACY_MIN_AGE=16,PRIVACY_CONTACT="contact@frontvex.com",PRIVACY_CONTACT_LINE="Privacy requests: ";
   const PRIVACY_TEXT=Object.freeze([
  [
   "1 · Pseudonymous registration",
@@ -17,7 +17,7 @@
  [
   "2 · What the Registry stores",
   [
-   "Only the technical data needed to run the number registry is stored in our Registry database:",
+   "The Registry stores the technical data needed to provide online account services:",
    "• your Frontvex Number;",
    "• your FVX ID and public key (a cryptographic identity created on your device; the private key never leaves it);",
    "• Last Active, the time of your last successful renewal (used for the 15-day expiry);",
@@ -29,20 +29,20 @@
  [
   "3 · What the Registry does not store",
   [
-   "Real name, e-mail address, password, real phone number, original IP address, geographic location, private messages, private key or game statistics."
+   "The Registry does not request your real name, email address, password or real phone number. It does not keep original IP addresses, private messages, private keys or raw geographic location in its account database. Optional Cloud Backup stores only the listed settings and aggregate driving statistics."
   ]
  ],
  [
   "4 · IP address and security checks",
   [
    "Your IP address is processed for security checks, but our Registry database stores only a cryptographically derived daily identifier of it, used to limit abuse. In practice, Frontvex registration is pseudonymous and does not ask you to enter personal information.",
-   "This applies to our Registry database, not to possible system logs of Cloudflare itself. Cloudflare provides our hosting and security services under its own privacy terms. A Cloudflare Turnstile security check may be shown during registration."
+   "This applies to our Registry database, not to possible system logs of Cloudflare itself. Cloudflare provides our hosting and security services under its own privacy terms. A Cloudflare Turnstile security check may be shown during registration or account recovery."
   ]
  ],
  [
   "5 · What stays on your device",
   [
-   "Your current username, private key, friends, messages, requests, GPS pins and game statistics are stored locally in your browser. The username at acceptance is also stored in the Registry acceptance record. Frontvex keeps no cloud copy of your messages."
+   "Your current username, private key, friends, messages, requests, GPS pins and game statistics are stored locally in your browser; supported settings and aggregate statistics may also be uploaded if you opt into Cloud Backup. The username at acceptance is also stored in the Registry acceptance record. Frontvex keeps no cloud copy of your messages."
   ]
  ],
  [
@@ -55,7 +55,7 @@
  [
   "7 · Purpose and retention",
   [
-   "Purpose: reserving your number, verifying your cryptographic identity, preventing abuse and enforcing these rules. Legal basis: your acceptance of these rules and our legitimate interest in keeping the service secure.",
+   "Purpose: providing the number registry, verifying your identity, optional account recovery and backup, monitoring service operation, preventing abuse and enforcing these rules. Legal basis: your acceptance of these rules and our legitimate interest in keeping the service secure.",
    "Standard number reservations expire after 15 days without renewal. The abuse-limiting identifier is kept only as long as needed for that purpose.",
    "Acceptance records are kept while your reservation exists. After removal of the reservation, accepted records are deleted during scheduled cleanup; withdrawn records may be kept for up to 90 days from withdrawal. You can request access or deletion via the contact address."
   ]
@@ -82,9 +82,12 @@
  [
   "10 · Changes",
   [
-   "If these rules change materially, you will be asked to accept the new version before continuing. Version 2026-11-28.3."
+   "If these rules change materially, you will be asked to accept the new version before continuing. Version 2026-11-29.1."
   ]
- ]
+ ] ,
+["11 · Optional Account Recovery", ["Recovery is optional for eligible ordinary accounts. A recovery secret is generated on your device. The server keeps a cryptographic digest, not the original secret. Recovery uses the secret and a security check to replace the account device public key and revoke previous device access. The replacement secret must be stored privately outside the extension. Recovery does not restore settings, contacts or messages. Recovery records are removed on account removal, release, withdrawal or expiry; revoked key identifiers may remain while required to enforce account restrictions."]],
+["12 · Optional Cloud Backup", ["Cloud Backup requires a valid account and separate opt-in before uploading. One snapshot per account stores supported HUD settings, HUD profiles, selected car and car-style links, odometers, aggregate driving statistics and selected performance HUD preferences. It excludes messages, friends, registration credentials, private and recovery keys, raw GPS/track traces and cached assets.", "Transmission uses HTTPS. Backups are not end-to-end encrypted and are stored in the hosting database, linked to your FVX ID, with size, revision and update time. Server-side limits protect the service. Save replaces the previous cloud snapshot. You may delete it, or keep an independent local JSON backup without uploading.", "Account removal or release, confirmed withdrawal, or account expiry removes the cloud snapshot from the active database (scheduled cleanup may be needed). Infrastructure recovery copies may persist temporarily. A ban or suspension blocks cloud access without automatically deleting the snapshot."]],
+["13 · Service monitoring and resources", ["The service records successful registration, recovery, backup and administrator actions with time, action, relevant FVX ID and actor. Identified audit logs are retained for up to 30 days plus scheduled cleanup. Removing a client deletes its identified audit entries. Aggregated daily Registry request counts by endpoint and outcome are retained for 30 UTC days; no request bodies, messages or secrets are stored in those counters.", "Public resource synchronization retrieves approved images, audio and license files through our Cloudflare service and caches verified bytes in browser storage. Bundled assets remain available if the service is unavailable. Resource requests and infrastructure security may involve IP processing by the provider. No remote executable extension code is downloaded.", "Cloudflare provides hosting, storage and security. For support or privacy requests, contact contact@frontvex.com. Support correspondence includes the email address and content you choose to send."]]
 ]);
   const chars=(s,n)=>Array.from(String(s??'')).slice(0,n).join('');
   const number=s=>String(s??'').trim().replace(/^FVX-?/i,'');
@@ -106,6 +109,7 @@
   function prune(d){if(d.limit==='unlimited')return;const counts=new Map();d.messages=d.messages.slice().reverse().filter(m=>{const n=counts.get(m.peer)||0;counts.set(m.peer,n+1);return n<d.limit;}).reverse();}
   function mount(root,storage,notifications,options={}){
     let state=null,loading=null,working=false,tab='profile',appMode='contacts',peer='',notice='',error=false,confirmAction=null,lastAttempt=0,registryOnline=false,gate=null;
+    let registrationDraft=null,ageDeclared=false,rulesAccepted=false,rulesExpanded=false,registrationReset=false,registryCheckPending=false,lastRegistryCheck=0;
     const doc=root.ownerDocument;let concealId=()=>{};setInterval(()=>{if(doc.hidden||!options.isVisible?.())concealId();},200);doc.addEventListener('visibilitychange',()=>{if(doc.hidden)concealId();});
     let net=null,networkBusy=false,lastNetworkStatus='',lookupBusy=false,pumping=false,pumpTimer=0,pumpAgain=false;
     const foundNumbers=new Map();
@@ -117,7 +121,8 @@
     const attempted=new Map(),lookupAttempts=new Map(),receiverRate=new Map();
     const validPin=p=>p&&["Bayview","Rockport","Palmont"].includes(p.city)&&Number.isInteger(p.cityN)&&p.cityN>0&&p.cityN<=1000000&&[p.x,p.y,p.z].every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1000000);
     const pinText=p=>"Shared GPS pin: "+p.city+" #"+p.cityN;
-    function redrawNetwork(){const banner=root.querySelector('.fc-banner');if(banner)banner.textContent=(state?.profile?.registry?'NUMBER REGISTERED':'NUMBER REGISTRY')+' · '+(net?.status()||'Offline');for(const diag of root.querySelectorAll('[data-fvx-diagnostic]'))diag.textContent=net?.diagnostic(diag.dataset.fvxDiagnostic)||'Waiting for connection';for(const status of root.querySelectorAll('.fc-net-status'))status.textContent='Communication: '+(net?.status()||'Offline');for(const item of root.querySelectorAll('[data-fvx-peer]')){item.textContent=net?.online(item.dataset.fvxPeer)?'Online':'Offline';}}
+    function registryLabel(){if(working)return 'NUMBER REGISTRY · Checking…';if(registryOnline)return 'NUMBER REGISTERED · Verified';if(state?.profile?.registry)return 'NUMBER REGISTERED · Saved';return 'NUMBER REGISTRY · Not registered';}
+    function redrawNetwork(){const banner=root.querySelector('.fc-banner');if(banner)banner.textContent=registryLabel();for(const diag of root.querySelectorAll('[data-fvx-diagnostic]'))diag.textContent=net?.diagnostic(diag.dataset.fvxDiagnostic)||'Waiting for connection';for(const status of root.querySelectorAll('.fc-net-status'))status.textContent='Communication: '+(net?.status()||'Offline');for(const item of root.querySelectorAll('[data-fvx-peer]')){item.textContent=net?.online(item.dataset.fvxPeer)?'Online':'Offline';}}
     function allowedRate(id,kind){const now=Date.now(),r=receiverRate.get(id)||{times:[],request:0};r.times=r.times.filter(t=>now-t<60000);if(kind==='gps'){if(now-(r.gps||0)<10000)return false;r.gps=now;}else if(kind==='message'){if(r.times.length>=15||now-(r.times.at(-1)||0)<2000)return false;r.times.push(now);}else if(kind==='request'){if(now-r.request<30000)return false;r.request=now;}if(receiverRate.size>=256&&!receiverRate.has(id))return false;receiverRate.set(id,r);return true;}
     function blocked(d,id,n){return d.blocked.some(x=>x.id===id||x.number===n);}
     function ack(id,packet){net?.transmit(id,{type:'ack',id:packet});}
@@ -163,7 +168,7 @@
       const batch=[...state.reads.filter(x=>netId(x.peer)).map(x=>({...x,type:'read'})),...state.responses.filter(x=>netId(x.peer)).map(x=>({...x,type:'response'})),...state.outgoing.filter(x=>netId(x.peer)&&x.status!=='delivered').map(x=>({...x,type:'request'})),...state.outbox.filter(x=>netId(x.peer)).map(x=>({...x,type:x.pin?'gps':'message'}))];
       for(const x of batch){if(blocked(state,x.peer,x.number))continue;const prior=attempted.get(x.id)||0;if(now-prior<6000)continue;const f=state.friends.find(r=>r.id===x.peer);net.ensure(x.peer,x.number||f?.number||'');if(net.transmit(x.peer,{type:x.type,id:x.id,username:state.profile.username,...(x.type==='message'?{text:x.text}:x.type==='response'?{request:x.request,accept:x.accept}:x.type==='gps'?{pin:x.pin}:x.type==='read'?{ids:x.ids}:{})})){attempted.set(x.id,now);break;}}
     }
-    net=globalThis.__frontvexCommunication?.create({profile:()=>state?.profile,onPacket:receive,onFriendOnline:id=>{const friend=state?.friends.find(x=>x.id===id);if(state?.communicationEnabled&&friend&&!blocked(state,id,friend.number))void notifications?.friendOnline?.(friend,()=>!!state?.communicationEnabled&&!!state?.friends.some(x=>x.id===id&&!blocked(state,id,x.number))&&!!net?.online(id));},onUpdate:()=>{redrawNetwork();schedulePump();}});
+    net=globalThis.__frontvexCommunication?.create({profile:()=>state?.profile,onPacket:receive,onFriendOnline:id=>{const friend=state?.friends.find(x=>x.id===id);if(state?.communicationEnabled&&friend&&!blocked(state,id,friend.number))void notifications?.friendOnline?.(friend,()=>!!state?.communicationEnabled&&!!state?.friends.some(x=>x.id===id&&!blocked(state,id,x.number))&&!!net?.online(id));},onUpdate:()=>{redrawNetwork();schedulePump();},onRegistryRejected:()=>{registryOnline=false;registryCheckPending=true;void checkRegistryAfterDisconnect();}});
 
     const el=(tag,txt,cls)=>{const e=doc.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;};
     const add=(p,...c)=>{p.append(...c);return p;};
@@ -199,15 +204,39 @@
       if(left<=3*DAY)return 'Your phone number expires within 3 days. Reconnect to renew.';
       return '';
     }
+    async function resetRegistration(expectedId){
+      const next=normalize((await storage.get(KEY))?.[KEY],state);
+      if(!expectedId||next.profile.registry?.id!==expectedId||next.profile.privacy?.pendingWithdrawal)return false;
+      next.profile={...next.profile,username:'',number:'',registryEnabled:false,registry:null,privacy:null};
+      next.communicationEnabled=false;next.registrationReset=true;
+      await storage.set({[KEY]:next});state=next;
+      net?.setEnabled(false);registryOnline=false;registryCheckPending=false;
+      registrationReset=true;registrationDraft=null;ageDeclared=false;rulesAccepted=false;rulesExpanded=false;gate=null;confirmAction=null;peer='';appMode='contacts';tab='settings';
+      notice='Your previous registration is no longer valid. Enable communication, accept Rules & Privacy, and register again.';error=false;
+      return true;
+    }
+    async function checkRegistryAfterDisconnect(){
+      if(!registryCheckPending||working||privacySyncBusy||!state?.profile.registry?.id||state.profile.privacy?.pendingWithdrawal||Date.now()-lastRegistryCheck<5000)return;
+      const expectedId=state.profile.registry.id;lastRegistryCheck=Date.now();privacySyncBusy=true;
+      try{
+        const reply=await chrome.runtime.sendMessage({type:'frontvex-privacy-v1',action:'status'});
+        if(!reply?.ok||reply.id!==expectedId||state.profile.registry?.id!==expectedId||working)return;
+        registryCheckPending=false;
+        if(reply.privacy===null||reply.privacy?.status==='withdrawn'){
+          working=true;try{await resetRegistration(expectedId);}finally{working=false;render();}
+        }
+      }catch(e){console.warn('[Frontvex] Registry status check:',e?.message||'Unavailable');}
+      finally{privacySyncBusy=false;}
+    }
     async function saveReservation(reply,user,num,interactive=false,verified=false){
       const stored=(await storage.get(KEY))?.[KEY];
       const next=JSON.parse(JSON.stringify(normalize(stored,state)));
-      next.profile={...next.profile,username:user,number:num,registryEnabled:true,registry:{id:reply.id,number:reply.number,lastActive:reply.lastActive,expiresAt:reply.expiresAt,permanent:reply.permanent===true}};
+      next.profile={...next.profile,username:user,number:num,registryEnabled:true,registry:{id:reply.id,number:reply.number,lastActive:reply.lastActive,expiresAt:reply.expiresAt,permanent:reply.permanent===true,firstVerifiedAt:next.profile.registry?.id===reply.id&&next.profile.registry?.number===reply.number?(next.profile.registry.firstVerifiedAt||next.profile.registry.lastActive):reply.lastActive}};
       const receipt=reply.privacy;
       if(!receipt||receipt.id!==reply.id||receipt.version!==PRIVACY_VERSION||receipt.status!=='accepted'||receipt.minAge!==PRIVACY_MIN_AGE||!Number.isFinite(receipt.at))throw Error('PRIVACY_REQUIRED');
       if(next.profile.privacy?.pendingWithdrawal)throw Error('PRIVACY_WITHDRAW_PENDING');
-      next.profile.privacy={version:receipt.version,at:receipt.at,minAge:receipt.minAge,receipt};
-      await storage.set({[KEY]:next});state=next;registryOnline=true;error=false;
+      next.profile.privacy={version:receipt.version,at:receipt.at,minAge:receipt.minAge,receipt};next.registrationReset=false;
+      await storage.set({[KEY]:next});state=next;registryOnline=true;error=false;registrationReset=false;registryCheckPending=false;registrationDraft=null;ageDeclared=false;rulesAccepted=false;
       // Connect with the newly saved signed reservation immediately, if opted in.
       if(state.communicationEnabled&&privacyReady()){net?.setEnabled(true);net?.reservationReady(interactive,verified);}
       schedulePump();
@@ -287,7 +316,7 @@
         try{reply=await chrome.runtime.sendMessage({type:'frontvex-privacy-v1',action:'status'});}catch{throw Error('SERVER_UNAVAILABLE');}
         if(!reply?.ok)throw Error(reply?.code||'SERVER_UNAVAILABLE');
         if(reply.id!==state.profile.registry?.id)throw Error('IDENTITY_MISMATCH');
-        if(reply.privacy?.status!=='accepted'){showMessage('No current server receipt. Use Reconnect / Renew after accepting the rules.',true);return;}
+        if(reply.privacy?.status!=='accepted'){showMessage('No current server receipt. Use Connect in Settings after accepting the rules.',true);return;}
         if(!validDownloadReceipt(reply.privacy))throw Error('BAD_SERVER_RESPONSE');
         accepted=reply.privacy;
       }catch(e){
@@ -295,7 +324,7 @@
         const cached=state.profile.privacy?.receipt;
         if(['SERVER_UNAVAILABLE','RATE_LIMIT','BUSY','CHALLENGE_EXPIRED','PRELAUNCH'].includes(code)&&privacyOK()&&validDownloadReceipt(cached)){
           accepted=cached;historical=true;
-        }else{showMessage('Server receipt unavailable ('+code+'). Please retry or use Reconnect / Renew.',true);return;}
+        }else{showMessage('Server receipt unavailable ('+code+'). Please retry or use Connect in Settings.',true);return;}
       }finally{privacySyncBusy=false;}
       if(!privacyOK()||!validDownloadReceipt(accepted))return;
       const date=new Date(accepted.at);
@@ -358,7 +387,7 @@
       const c=card(p,'Rules & Privacy'),a=state.profile.privacy;
       note(c,a?.pendingWithdrawal?'Withdrawal pending server confirmation.':privacyReady()?'Server confirmed · version '+a.version+' · '+new Date(a.at).toLocaleString():privacyOK()?'Accepted locally · awaiting server confirmation. Reserve or renew your number.':'Not accepted yet. Required to reserve a number and to use online communication.');
       if(a?.pendingWithdrawal){c.append(button('Retry withdrawal',withdrawPrivacy));return;}
-      c.append(button(privacyOK()?'View Rules & Privacy':'Read & Accept Rules & Privacy',()=>openGate({kind:'view'}),privacyOK()?'':'primary'));
+      c.append(button('View Rules & Privacy',()=>{if(!state.communicationEnabled){showMessage('Enable online communication above to review the rules and register.',true);return;}rulesExpanded=true;render();}));
       c.append(button('Download Acceptance Receipt',downloadAcceptanceReceipt,'primary'));
       if(a)c.append(button('Withdraw acceptance & disconnect',()=>ask('Withdraw your acceptance? Online communication and renewals stop immediately. The withdrawal will be sent to the server; if offline it remains pending. Local data is kept.',withdrawPrivacy),'danger'));
       if(PRIVACY_CONTACT)note(c,PRIVACY_CONTACT_LINE+PRIVACY_CONTACT);
@@ -366,60 +395,89 @@
     async function register(user,num,manual=false){
       if(working||privacySyncBusy||!state||!validNumber(num))return;
       if(state.profile.privacy?.pendingWithdrawal){showMessage('Complete pending withdrawal first.',true);return;}
-      if(!privacyOK()){if(manual)openGate({kind:'register',user,num,manual});return;}
+      if(!state.communicationEnabled){if(manual){tab='settings';notice='Communication is disabled. Go to Settings and enable online communication before registering or renewing.';error=true;render();}return;}
+      if(!privacyOK()){if(manual){tab='settings';notice='Confirm your age (16+) and accept Rules & Privacy in Settings first.';error=true;render();}return;}
       working=true;lastAttempt=Date.now();registryOnline=false;
       const previous=state.profile.registry, expired=!!previous&&previous.permanent!==true&&Number.isFinite(previous.expiresAt)&&previous.expiresAt<=Date.now();
       try{
+        if(manual&&previous?.id){
+          const status=await chrome.runtime.sendMessage({type:'frontvex-privacy-v1',action:'status'});
+          if(status?.ok&&status.id===previous.id&&(status.privacy===null||status.privacy?.status==='withdrawn')){
+            if(await resetRegistration(previous.id))return;
+          }
+        }
         let reply=await chrome.runtime.sendMessage({type:'frontvex-reserve-v1',number:num,username:user,manual,privacyAction:privacyReady()?'status':'accept'});
         if(reply?.code==='VERIFICATION_PENDING'&&/^[a-f0-9]{64}$/.test(reply.nonce||'')){
           const nonce=reply.nonce;
           notice='Complete security verification in the popup.';render();
           reply=await embeddedVerification(nonce);
-          if(reply?.ok){await saveReservation(reply,user,num,true,true);await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});notice=reply.permanent?'Permanent reservation verified.':'Phone number verified and reserved for 15 days.';options.onVerificationReturn?.(true);return;}
+          if(reply?.ok){await saveReservation(reply,user,num,true,true);await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});notice=reply.permanent?'Permanent reservation verified.':'Phone number verified and reserved for 15 days.';tab='profile';options.onVerificationReturn?.(true);return;}
           if(reply?.code==='VERIFICATION_CANCELLED'){notice='Verification cancelled. The game remains open.';error=true;return;}
           // Consume only actual completed failures, not unavailable/pending results.
-          if(reply?.complete)await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});
+          if(reply?.complete){await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});if(reply.code==='TURNSTILE_REQUIRED')reply={...reply,code:'TURNSTILE_REJECTED'};}
         }
         if(!reply?.ok){
-          if(reply?.code==='PRIVACY_REQUIRED'){net?.setEnabled(false);const latest=normalize((await storage.get(KEY))?.[KEY],state);if(!latest.profile.privacy?.pendingWithdrawal){latest.profile.privacy=null;latest.communicationEnabled=false;await storage.set({[KEY]:latest});state=latest;}notice='Server acceptance required. Review the current Rules & Privacy and retry.';error=true;return;}
+          if(reply?.code==='PRIVACY_REQUIRED'){
+            if(previous?.id&&await resetRegistration(previous.id))return;
+            net?.setEnabled(false);notice='Server requires a new Rules & Privacy acceptance. Review the rules and retry.';error=true;return;
+          }
           if(reply?.code==='NUMBER_TAKEN'){notice=(expired?'Your old reservation expired and the number is now in use. ':'Phone number already in use. ')+'Choose another number. Your contacts and messages remain local.';error=true;return;}
-          const messages={TURNSTILE_REQUIRED:'Security verification required. Open My Profile and select Reconnect / Renew.',REGISTRATION_LIMIT:'Registration limit reached. Try again later.',NUMBER_CHANGE_LIMIT:'You can change your number once every 24 hours.',REGISTRATION_LOCKED:'New registrations are temporarily closed.',PRELAUNCH:'The server is not open yet.',VERIFICATION_EXPIRED:'Security verification expired. Please try again.',VERIFICATION_PENDING:'A security verification is pending. Complete it or wait until it expires.',RATE_LIMIT:'Too many requests. Wait before trying again.',REGISTRATION_BUSY:'Registration is busy. Please try later.',BUSY:'Another request is in progress.'};
+          const messages={TURNSTILE_REQUIRED:'Security verification was not accepted. Try Connect in Settings again. (TURNSTILE_REQUIRED)',TURNSTILE_REJECTED:'LIVE server rejected the completed security verification (TURNSTILE_REQUIRED). Contact the administrator to check the Auth hostname, site key and Registry secret.',REGISTRATION_LIMIT:'Registration limit reached. Try again later.',NUMBER_CHANGE_LIMIT:'You can change your number once every 24 hours.',REGISTRATION_LOCKED:'New registrations are temporarily closed.',PRELAUNCH:'The server is not open yet.',VERIFICATION_EXPIRED:'Security verification expired. Please try again.',VERIFICATION_PENDING:'A security verification is pending. Complete it or wait until it expires.',RATE_LIMIT:'Too many requests. Wait before trying again.',REGISTRATION_BUSY:'Registration is busy. Please try later.',BUSY:'Another request is in progress.'};
           if(messages[reply?.code]){notice=messages[reply.code];error=true;return;}
           throw new Error(reply?.code||'SERVER_UNAVAILABLE');
         }
         await saveReservation(reply,user,num,manual);
+        if(manual)tab='profile';
         notice=reply.permanent===true?'Permanent reservation verified. Your number remains yours until you change it.':expired?'Your old reservation expired. The number is now reserved again for 15 days.':manual?'Phone number verified and reserved for 15 days.':'Phone number renewed for 15 days.';
-      }catch(e){notice='Number registry unavailable. Your local profile and existing reservation are unchanged. '+expiryStatus();error=true;}
+      }catch(e){const code=/^[A-Z_0-9]{1,50}$/.test(e?.message||'')?e.message:'SERVER_UNAVAILABLE';notice='Number registry: '+code+'. Your local profile and existing reservation are unchanged. '+expiryStatus();error=true;}
       finally{working=false;render();}
     }
-    function maybeRenew(){retryWithdrawal();if(state?.profile.registryEnabled&&privacyOK()&&validNumber(state.profile.number)&&Date.now()-lastAttempt>=6*3600000&&!working&&!privacySyncBusy)void register(state.profile.username,state.profile.number);}
+    function maybeRenew(){retryWithdrawal();void checkRegistryAfterDisconnect();if(state?.communicationEnabled&&state.profile.registryEnabled&&privacyOK()&&validNumber(state.profile.number)&&Date.now()-lastAttempt>=6*3600000&&!working&&!privacySyncBusy)void register(state.profile.username,state.profile.number);}
     function profile(p){
-      if(state.profile.registryEnabled&&!privacyOK()){const g=card(p,'Rules & Privacy');note(g,'Please read and accept the Frontvex Rules & Privacy notice. Until then your number is not renewed and online communication stays disconnected.');g.append(button('Review & Accept',()=>openGate({kind:'register',user:state.profile.username,num:state.profile.number,manual:true}),'primary'));}
-      const receiptCard=card(p,'Rules & Privacy Receipt');note(receiptCard,privacyReady()?'Server-confirmed acceptance receipt.':'Accept the current rules and reserve or renew your number before downloading.');receiptCard.append(button('Download Acceptance Receipt',downloadAcceptanceReceipt,'primary'),button(privacyOK()?'View Rules & Privacy':'Read & Accept Rules & Privacy',()=>openGate({kind:'view'})));
-      const c=card(p,'My Profile');const u=el('input');u.type='text';u.maxLength=40;u.autocomplete='off';u.placeholder='Your username';u.value=state.profile.username;
-      const count=el('small',Array.from(u.value).length+'/20 characters');label(c,'Username',u);c.append(count);
-      u.addEventListener('input',()=>{u.value=chars(u.value,20);count.textContent=Array.from(u.value).length+'/20 characters';});
-      const n=el('input');n.type='text';n.inputMode='numeric';n.maxLength=15;n.autocomplete='off';n.placeholder='Choose 3–15 digits';n.value=state.profile.number;label(c,'Custom phone number (FVX)',n);
-      n.addEventListener('input',()=>{n.value=n.value.replace(/\D/g,'').slice(0,15);});
-      note(c,'The server stores the number, cryptographic FVX identity, public key, last activity, Rules & Privacy record and a daily IP-derived identifier used to limit abuse (see Settings → Rules & Privacy). Standard reservations expire after 15 days without a successful renewal. Server-authorized permanent reservations do not expire automatically. Your current username stays on this device; its acceptance-time snapshot is stored in the Registry. Private key, friends and messages stay on this device.');
-      note(c,'If required, security verification opens in a popup over the game. No new tab or page reload.');
-      c.append(button('Save Profile & Reserve Number',()=>{const user=chars(u.value.trim(),20),num=number(n.value);if(!user||!validNumber(num)){showMessage('Enter a username and 3–15 digits.',true);return;}void register(user,num,true);},'primary'));
-      if(!state.profile.registryEnabled)c.append(button('Save Locally (no reservation)',()=>{const user=chars(u.value.trim(),20),num=number(n.value);if(!user||!validNumber(num)){showMessage('Enter a username and 3–15 digits.',true);return;}void commit(d=>{d.profile.username=user;d.profile.number=num;},'Profile saved locally. Number is not reserved.');}));
-      const info=card(p,'My number');info.append(el('strong',format(state.profile.number),'fc-number'));
-      const r=state.profile.registry;
-      if(r){note(info,'Last verified: '+new Date(r.lastActive).toLocaleString());
-        if(r.permanent===true)note(info,'Reservation: Permanent — until you change this number.');
-        else if(Number.isFinite(r.expiresAt))note(info,'Reservation expires: '+new Date(r.expiresAt).toLocaleString());
-        const warn=expiryStatus();if(warn)note(info,warn);
-        if(/^FVX-[a-f0-9]{64}$/.test(r.id||'')){
-          const idField=el('input');idField.type='text';idField.readOnly=true;idField.value='FVX-••••••••••••••••';idField.setAttribute('aria-label','Public FVX registry identity');label(info,'Public FVX ID',idField);
-          let revealTimer=0;const reveal=button('Show FVX ID',()=>{if(idField.value===r.id){concealId();return;}idField.value=r.id;reveal.textContent='Hide FVX ID';revealTimer=setTimeout(()=>concealId(),10000);});concealId=()=>{clearTimeout(revealTimer);idField.value='FVX-••••••••••••••••';reveal.textContent='Show FVX ID';};info.append(reveal,button('Copy Public FVX ID',async()=>{try{await navigator.clipboard.writeText(r.id);showMessage('Public FVX ID copied. Never share your private key.');}catch{showMessage('Clipboard unavailable. Use Show FVX ID to copy manually.');}}));
-        }
-      }
-      note(info,registryOnline?'Registry: last check successful.':'Registry: not currently verified.');
-      if(r&&!state.communicationEnabled)note(info,'Online communication is disabled. Enable it in Contacts → Settings to connect automatically.');
-      if(state.profile.registryEnabled)c.append(button('Reconnect / Renew',()=>void register(state.profile.username,state.profile.number,true)));
-      const status=el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status');info.append(status);note(info,'Private communication BETA. Messages and requests are delivered directly when both players are online.');
+      const c=card(p,'My Profile'),r=state.profile.registry;
+      const field=(name,value)=>{const i=el('input');i.type='text';i.readOnly=true;i.value=value;label(c,name,i);return i;};
+      field('Username',r?state.profile.username:'Not registered');
+      field('Number',r?format(r.number):'Not registered');
+      if(r&&netId(r.id)){
+        const id=field('FVX ID','FVX-••••••••••••••••');let timer=0;
+        const reveal=button('Show FVX ID',()=>{if(id.value===r.id){concealId();return;}id.value=r.id;reveal.textContent='Hide FVX ID';timer=setTimeout(concealId,10000);});
+        concealId=()=>{clearTimeout(timer);id.value='FVX-••••••••••••••••';reveal.textContent='Show FVX ID';};
+        c.append(reveal,button('Copy FVX ID',async()=>{try{await navigator.clipboard.writeText(r.id);showMessage('Public FVX ID copied.');}catch{showMessage('Clipboard unavailable. Use Show FVX ID to copy manually.');}}));
+      }else field('FVX ID','Not registered');
+      const first=r?.firstVerifiedAt||state.profile.privacy?.receipt?.at;
+      field('Registered on (first confirmation)',r&&Number.isFinite(first)?new Date(first).toLocaleString():'Not available');
+      field('Renew on (before expiry)',r?.permanent?'Permanent':r&&Number.isFinite(r.expiresAt)?new Date(r.expiresAt).toLocaleString():'Not registered');
+      if(r){note(c,'Last verified: '+new Date(r.lastActive).toLocaleString());c.append(button('Click to renew',()=>{if(!state.communicationEnabled||!privacyOK()){navigate('settings');showMessage('Enable Communication and accept Rules & Privacy before renewing.',true);return;}void register(state.profile.username,state.profile.number,true);},'primary'));}
+      else c.append(button('Go to Settings to register',()=>navigate('settings'),'primary'));
+      note(c,'Communication: '+(net?.status()||'Offline'));
+      if(r)c.append(button('Download Acceptance Receipt',downloadAcceptanceReceipt),button('Account settings',()=>navigate('settings')),button('Account Security / Recovery Key',openAccountSecurity),button('Cloud Backup & Restore',openCloudBackup));
+    }
+    function stagingDiagnostics(p){
+      const diagnostic=card(p,'Connection diagnostics');note(diagnostic,'Checks the Registry and privacy endpoint without creating or changing a reservation.');const diagnosticButton=button('Check server services',async()=>{diagnosticButton.disabled=true;try{const r=await chrome.runtime.sendMessage({type:'frontvex-registry-diagnostic-v1'});showMessage('Server challenge: '+(r?.challenge||'NO_RESPONSE')+' · Privacy endpoint: '+(r?.privacy||'NO_RESPONSE')+' (BAD_REQUEST is expected for this empty test).',!r?.ok||r?.privacy!=='BAD_REQUEST');}catch{showMessage('Extension service worker unavailable. Reload extension and game.',true);}finally{diagnosticButton.disabled=false;}});diagnostic.append(diagnosticButton);
+    }
+    async function openCloudBackup(){try{const r=await chrome.runtime.sendMessage({type:'frontvex-backup-open'});if(!r?.ok)showMessage('Cannot open Cloud Backup.',true);}catch{showMessage('Cannot open Cloud Backup.',true);}}
+    async function openAccountSecurity(){try{const r=await chrome.runtime.sendMessage({type:'frontvex-recovery-open'});if(!r?.ok)showMessage('Cannot open Account Security. Reload the extension.',true);}catch{showMessage('Cannot open Account Security. Reload the extension.',true);}}
+    function registrationSettings(p){
+      const security=card(p,'Account Security');note(security,'Create a Recovery Key before uninstalling, or recover an existing account on a new installation. Keys are entered only in the extension security page.');security.append(button(state.profile.registry?'Manage Recovery Key':'Recover Existing Account',openAccountSecurity,'primary'));
+      const c=card(p,'Communication & Registration');
+      const toggle=el('input');toggle.type='checkbox';toggle.checked=!!state.communicationEnabled;toggle.disabled=working;label(c,'Enable online communication',toggle);
+      toggle.addEventListener('change',async()=>{const value=toggle.checked;if(!value){ageDeclared=false;rulesAccepted=false;net?.setEnabled(false);}await commit(d=>{d.communicationEnabled=value;},value?'Communication enabled. Complete registration below.':'Communication disabled.');if(value&&privacyReady())net?.setEnabled(true);});
+      c.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));
+      if(!state.communicationEnabled){note(c,'Communication is disabled. Enable it here before registering your account.');return;}
+      if(state.profile.privacy?.pendingWithdrawal){note(c,'Complete pending withdrawal before registering again.');return;}
+      const rules=el('details');rules.open=rulesExpanded;rules.append(el('summary','Read Rules & Privacy · '+PRIVACY_VERSION));
+      for(const [title,lines] of PRIVACY_TEXT){rules.append(el('h3',title));for(const t of lines)note(rules,t==='@@CONTACT@@'?PRIVACY_CONTACT_LINE+PRIVACY_CONTACT:t);}rules.addEventListener('toggle',()=>{rulesExpanded=rules.open;});c.append(rules);
+      const form=el('div');
+      const check=(text,checked,change)=>{const row=el('label',null,'fc-label fc-check');row.style.cssText='flex-direction:row;align-items:flex-start;gap:8px;cursor:pointer';const i=el('input');i.type='checkbox';i.checked=checked;i.disabled=working;i.style.cssText='flex:none;width:18px;min-width:18px;height:18px;margin:1px 0 0;accent-color:#54dbc3';row.append(i,el('span',text));i.addEventListener('change',()=>{change(i.checked);form.hidden=!(privacyOK()||ageDeclared&&rulesAccepted);form.style.display=form.hidden?'none':'';});c.append(row);};
+      if(!privacyOK()){check('I am at least 16 years old.',ageDeclared,v=>{ageDeclared=v;});check('I have read and accept the Rules and Privacy Notice.',rulesAccepted,v=>{rulesAccepted=v;});}
+      else note(c,privacyReady()?'Age declaration & Rules accepted · server confirmed.':'Age declaration & Rules accepted locally · awaiting server confirmation.');
+      form.hidden=!(privacyOK()||ageDeclared&&rulesAccepted);form.style.display=form.hidden?'none':'';c.append(form);
+      if(!registrationDraft)registrationDraft={user:state.profile.username||'',num:state.profile.number||''};
+      const u=el('input');u.type='text';u.maxLength=40;u.autocomplete='off';u.placeholder='Your username';u.value=registrationDraft.user;u.disabled=working;label(form,'Username',u);
+      const count=el('small',Array.from(u.value).length+'/20 characters');form.append(count);u.addEventListener('input',()=>{u.value=chars(u.value,20);registrationDraft.user=u.value;count.textContent=Array.from(u.value).length+'/20 characters';});
+      const n=el('input');n.type='text';n.inputMode='numeric';n.maxLength=15;n.autocomplete='off';n.placeholder='Choose 3–15 digits';n.value=registrationDraft.num;n.disabled=working;label(form,'Custom phone number (FVX)',n);n.addEventListener('input',()=>{n.value=n.value.replace(/\D/g,'').slice(0,15);registrationDraft.num=n.value;});
+      note(form,'Connect reserves your number and confirms your acceptance on the server. Complete security verification if requested. Communication connects only after successful registration.');
+      form.append(button('Connect',async()=>{if(working||privacySyncBusy)return;if(!state.communicationEnabled){showMessage('Communication is disabled. Enable it in Settings first.',true);return;}const user=chars(u.value.trim(),20),num=number(n.value);if(!user||!validNumber(num)||/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(user)){showMessage('Enter a valid username and 3–15 digits.',true);return;}if(!privacyOK()){if(!ageDeclared||!rulesAccepted){showMessage('Confirm your age and accept Rules & Privacy first.',true);return;}if(!await commit(d=>{d.profile.privacy={version:PRIVACY_VERSION,at:Date.now(),minAge:PRIVACY_MIN_AGE};},'Accepted locally. Connecting…'))return;}await register(user,num,true);},'primary'));
     }
     function friends(p){const c=card(p,'Add Friend');const n=el('input');n.type='text';n.autocomplete='off';n.placeholder='FVX123456';n.maxLength=19;label(c,'Friend’s custom number',n);c.append(button('Find Number',async()=>{const num=number(n.value);if(!validNumber(num)||!net?.ready()){showMessage('Enter a valid number and connect Communication first.',true);return;}const found=await net.lookup(num);if(found){foundNumbers.set(num,{...found,at:Date.now()});if(foundNumbers.size>30)foundNumbers.delete(foundNumbers.keys().next().value);}else foundNumbers.delete(num);showMessage(found?'Registered number · '+(found.online?'Online':'Offline'):'Number not found or lookup unavailable.',!found);}),button('Send Friend Request',()=>{const num=number(n.value),now=Date.now();if(!state.profile.username||!validNumber(state.profile.number)){showMessage('Save My Profile before adding friends.',true);return;}if(!validNumber(num)||num===state.profile.number){showMessage('Enter a valid number other than your own.',true);return;}if(state.outgoing.length>=100){showMessage('Pending requests limit reached.',true);return;}if(state.outgoing.some(r=>r.number===num)||state.friends.some(r=>r.number===num)||state.blocked.some(r=>r.number===num)){showMessage('This number is already listed or blocked.',true);return;}const wait=POLICY.requestCooldown-(now-state.lastRequest);if(wait>0){showMessage('Friend request cooldown: '+Math.ceil(wait/1000)+'s remaining.',true);return;}void commit(d=>{const known=foundNumbers.get(num);d.outgoing.push({id:uid(),number:num,at:now,status:'pending',...(known&&now-known.at<60000&&netId(known.id)?{peer:known.id}:{})});net?.refresh();d.lastRequest=now;},'Request queued. Delivery requires both players online.');},'primary'));
       note(c,'Requests are limited to one every 30 seconds.');const f=card(p,'Friends · '+state.friends.length);if(!state.friends.length)note(f,'No accepted friends yet.');for(const r of state.friends){const row=el('div',null,'fc-item');row.append(el('strong',who(r)),el('small',format(r.number)),Object.assign(el('small',net?.online(r.id)?'Online':'Offline'),{className:'fc-presence'}));row.lastChild.dataset.fvxPeer=r.id;row.append(button('Messages',()=>{if(options.openMessages){options.openMessages(r.id);return;}appMode='messages';tab='messages';peer=r.id;notifications?.view('messages');render();schedulePump();}),button('Block',()=>ask('Block '+who(r)+' on this device?',()=>commit(d=>{d.blocked.push(r);d.friends=d.friends.filter(x=>x.id!==r.id);d.outbox=d.outbox.filter(x=>x.peer!==r.id);d.responses=d.responses.filter(x=>x.peer!==r.id);d.reads=d.reads.filter(x=>x.peer!==r.id);d.outgoing=d.outgoing.filter(x=>x.peer!==r.id);net?.closePeer(r.id);},'User blocked locally.'))));f.append(row);}}
@@ -493,13 +551,14 @@
         for(const m of pending){const row=el('div',null,'fc-chat-action-row');row.append(el('span',chars(m.text,80)),button('Cancel',()=>ask('Cancel this pending message?',()=>commit(d=>{d.outbox=d.outbox.filter(x=>x.id!==m.id);},'Pending message removed.'))));rows.append(row);}
       }
     }
-    function settings(p){const nc=card(p,'Communication BETA');const toggle=el('input');toggle.type='checkbox';toggle.checked=!!state.communicationEnabled;label(nc,'Enable online communication',toggle);toggle.addEventListener('change',()=>{const value=toggle.checked;if(value&&!privacyOK()){toggle.checked=false;openGate({kind:'comm'});return;}void commit(d=>{d.communicationEnabled=value;},value?'Communication enabled.':'Communication disabled.').then(ok=>{if(ok)net?.setEnabled(value&&privacyReady());});});nc.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));note(nc,'Direct WebRTC · STUN only · private beta. No cloud message history.');settingsLegal(p);if(notifications)notifications.renderSettings(card(p,'Notification Settings'));const c=card(p,'Message Settings');const s=el('select');for(const [v,t] of [['20','20 messages (Default)'],['50','50 messages'],['unlimited','Unlimited']]){const o=el('option',t);o.value=v;s.append(o);}s.value=String(state.limit);label(c,'History limit per conversation',s);s.addEventListener('change',()=>{const v=s.value==='unlimited'?'unlimited':Number(s.value);const run=()=>commit(d=>{d.limit=v;prune(d);},'History limit saved locally.');if(v==='unlimited')ask('Unlimited history may increase local storage usage over time. Continue?',run);else if(state.messages.length&&v!==state.limit)ask('Apply this limit? Older messages may be deleted locally.',run);else void run();});if(state.limit==='unlimited')note(c,'Warning: unlimited history is still limited by the browser storage quota.');note(c,'Cloud storage: registry and Rules & Privacy acceptance records only. Pending messages and friend requests are not counted in the history limit.');const b=card(p,'Anti-Spam');note(b,'Always on · 2s message cooldown · 15 messages/min · 250 characters · 30s friend request cooldown. Presence updates every 60s; reconnect backoff up to 60s. GPS sharing: one saved pin every 10s. No automatic location sharing.');const k=card(p,'Blocked Users · '+state.blocked.length);if(!state.blocked.length)note(k,'No blocked users.');for(const r of state.blocked){const row=el('div',null,'fc-item');row.append(el('strong',who(r)),button('Unblock',()=>commit(d=>{d.blocked=d.blocked.filter(x=>x.id!==r.id);},'User unblocked locally.')));k.append(row);}}
+    function settings(p){registrationSettings(p);settingsLegal(p);const k=card(p,'Blocked Users · '+state.blocked.length);if(!state.blocked.length)note(k,'No blocked users.');for(const r of state.blocked){const row=el('div',null,'fc-item');row.append(el('strong',who(r)),button('Unblock',()=>commit(d=>{d.blocked=d.blocked.filter(x=>x.id!==r.id);},'User unblocked locally.')));k.append(row);}}
+    function messageSettings(p){const c=card(p,'Message Settings');const s=el('select');for(const [v,t] of [['20','20 messages (Default)'],['50','50 messages'],['unlimited','Unlimited']]){const o=el('option',t);o.value=v;s.append(o);}s.value=String(state.limit);label(c,'History limit per conversation',s);s.addEventListener('change',()=>{const v=s.value==='unlimited'?'unlimited':Number(s.value);const run=()=>commit(d=>{d.limit=v;prune(d);},'History limit saved locally.');if(v==='unlimited')ask('Unlimited history may increase local storage usage over time. Continue?',run);else if(state.messages.length&&v!==state.limit)ask('Apply this limit? Older messages may be deleted locally.',run);else void run();});if(state.limit==='unlimited')note(c,'Warning: unlimited history is still limited by the browser storage quota.');note(c,'Cloud storage: registry, privacy records and optional supported backup data. Pending messages and friend requests are not counted in the history limit.');const b=card(p,'Anti-Spam');note(b,'Always on · 2s message cooldown · 15 messages/min · 250 characters · 30s friend request cooldown. Presence updates every 60s; reconnect backoff up to 60s. GPS sharing: one saved pin every 10s. No automatic location sharing.');}
     let smartContactNav=null,smartContactSignature="";
-    function render(){concealId();for(const child of [...root.children])if(child!==smartContactNav?.wrap)child.remove();const banner=el('div',(state?.profile?.registry?'NUMBER REGISTERED':'NUMBER REGISTRY')+' · '+(net?.status()||'Offline'),'fc-banner');if(!state){if(smartContactNav){smartContactNav.close();smartContactNav.wrap.hidden=true;}root.append(banner);note(root,error?notice:'Loading local contacts…');if(error)root.append(button('Retry',open));return;}const entries=[['profile','My Profile'],['friends','Friends'],['requests','Requests'],['settings','Settings']];const signature=entries.map(x=>x[0]).join('|');if(!smartContactNav){const nav=el('div',null,'fc-nav');root.append(nav);smartContactNav=globalThis.__frontvexSmartNav.mount(nav);}if(smartContactNav.wrap.parentNode!==root)root.prepend(smartContactNav.wrap);const showNav=appMode==='contacts'&&entries.length>2&&!gate;smartContactNav.wrap.hidden=!showNav;if(!showNav)smartContactNav.close();root.append(banner);const nav=smartContactNav.options;if(smartContactSignature!==signature){smartContactSignature=signature;nav.replaceChildren();for(const [k,t] of entries){const b=button(t,()=>navigate(k));b.disabled=false;b.dataset.smartSection=k;nav.append(b);}}for(const [k,t] of entries){const b=Array.from(nav.children).find(x=>x.dataset.smartSection===k);const count=k==='requests'?state.incoming.length:k==='messages'?state.messages.filter(m=>m.direction==='in'&&!m.readQueued).length:0;b.disabled=false;const label=t+(count?' ('+count+')':'');if(b.textContent!==label)b.textContent=label;const selected=String(k===tab);if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected);}smartContactNav.update();if(expiryStatus())note(root,expiryStatus());root.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));const n=el('div',notice,'fc-notice');n.setAttribute('role','status');n.dataset.error=String(error);root.append(n);if(gate){legalView(root);return;}if(confirmAction?.pin){renderPinChoice(confirmAction);return;}if(confirmAction){const a=confirmAction,c=card(root,'Confirm');note(c,a.t);c.append(button('Confirm',a.fn,'danger'),button('Cancel',()=>{confirmAction=null;render();}));return;}const body=el('div');root.append(body);({profile,friends,requests,messages,settings})[tab](body);}
-    async function open(target,conversation=''){if(target){stopManaging();appMode=target==='messages'?'messages':'contacts';smartContactNav?.close();gate=null;tab=target;peer=target==='messages'?conversation:'';confirmAction=null;}if(state){render();maybeRenew();return;}if(loading)return loading;error=false;render();loading=(async()=>{try{const r=await storage.get(KEY),d=r?.[KEY];if(d?.version===1&&d.profile?.id){state=normalize(d);}else{const fresh=initial();await storage.set({[KEY]:fresh});state=fresh;}notice='';await resumeVerification();}catch(e){error=true;notice='Cannot read or save local contacts. '+(e?.message||'');}finally{loading=null;render();if(state?.communicationEnabled&&privacyReady())net?.setEnabled(true);maybeRenew();}})();return loading;}
+    function render(){concealId();for(const child of [...root.children])if(child!==smartContactNav?.wrap)child.remove();const banner=el('div',registryLabel(),'fc-banner');if(!state){if(smartContactNav){smartContactNav.close();smartContactNav.wrap.hidden=true;}root.append(banner);note(root,error?notice:'Loading local contacts…');if(error)root.append(button('Retry',open));return;}const entries=appMode==='messages'?[['messages','Messages'],['messageSettings','Settings']]:[['profile','My Profile'],['friends','Friends'],['requests','Requests'],['settings','Settings']];const signature=entries.map(x=>x[0]).join('|');if(!smartContactNav){const nav=el('div',null,'fc-nav');root.append(nav);smartContactNav=globalThis.__frontvexSmartNav.mount(nav);}if(smartContactNav.wrap.parentNode!==root)root.prepend(smartContactNav.wrap);const showNav=entries.length>=2&&!gate;smartContactNav.wrap.hidden=!showNav;if(!showNav)smartContactNav.close();root.append(banner);const nav=smartContactNav.options;if(smartContactSignature!==signature){smartContactSignature=signature;nav.replaceChildren();for(const [k,t] of entries){const b=button(t,()=>navigate(k));b.disabled=false;b.dataset.smartSection=k;nav.append(b);}}for(const [k,t] of entries){const b=Array.from(nav.children).find(x=>x.dataset.smartSection===k);const count=k==='requests'?state.incoming.length:k==='messages'?state.messages.filter(m=>m.direction==='in'&&!m.readQueued).length:0;b.disabled=false;const label=t+(count?' ('+count+')':'');if(b.textContent!==label)b.textContent=label;const selected=String(k===tab);if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected);}smartContactNav.update();if(expiryStatus())note(root,expiryStatus());root.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));const n=el('div',notice,'fc-notice');n.setAttribute('role','status');n.dataset.error=String(error);root.append(n);if(gate){legalView(root);return;}if(confirmAction?.pin){renderPinChoice(confirmAction);return;}if(confirmAction){const a=confirmAction,c=card(root,'Confirm');note(c,a.t);c.append(button('Confirm',a.fn,'danger'),button('Cancel',()=>{confirmAction=null;render();}));return;}const body=el('div');root.append(body);({profile,friends,requests,messages,settings,messageSettings})[tab](body);}
+    async function open(target,conversation=''){if(target){stopManaging();appMode=target==='messages'?'messages':'contacts';smartContactNav?.close();gate=null;tab=registrationReset&&target==='profile'?'settings':target;peer=target==='messages'?conversation:'';confirmAction=null;}if(state){render();maybeRenew();return;}if(loading)return loading;error=false;render();loading=(async()=>{try{const r=await storage.get(KEY),d=r?.[KEY];if(d?.version===1&&d.profile?.id){state=normalize(d);registrationReset=state.registrationReset===true;if(registrationReset&&tab==='profile')tab='settings';}else{const fresh=initial();await storage.set({[KEY]:fresh});state=fresh;}notice='';await resumeVerification();if(state?.profile.registry?.id&&!privacyReady()&&!state.profile.privacy?.pendingWithdrawal){registryCheckPending=true;void checkRegistryAfterDisconnect();}}catch(e){error=true;notice='Cannot read or save local contacts. '+(e?.message||'');}finally{loading=null;render();if(state?.communicationEnabled&&privacyReady())net?.setEnabled(true);maybeRenew();}})();return loading;}
     // Check only while the game tab exists, and only after explicit registry activation.
-    void open();window.addEventListener('pageshow',async e=>{if(e.persisted&&state&&!working){working=true;try{await resumeVerification();}finally{working=false;render();}}});setInterval(maybeRenew,60000);const presencePulse=()=>{if(state?.communicationEnabled&&privacyReady())net?.tick(pendingPeers());schedulePump();};setInterval(presencePulse,2500);doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)presencePulse();});window.addEventListener('focus',presencePulse);
-    storage.onChanged?.((changes,area)=>{if(area!=='local'||!changes[KEY]||working||!state)return;const d=changes[KEY].newValue;if(d?.version!==1||!d.profile?.id)return;const changed=JSON.stringify(state)!==JSON.stringify(d);if(!changed)return;state=normalize(d,state);if(!privacyReady()||!state.communicationEnabled)net?.setEnabled(false);if(tab==='settings'||tab==='profile'||tab==='messages'||tab==='requests'||tab==='friends')render();});
+    void open();window.addEventListener('pageshow',async e=>{if(e.persisted&&state&&!working){working=true;try{await resumeVerification();}finally{working=false;render();}}});setInterval(maybeRenew,60000);const presencePulse=()=>{void checkRegistryAfterDisconnect();if(state?.communicationEnabled&&privacyReady())net?.tick(pendingPeers());schedulePump();};setInterval(presencePulse,2500);doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)presencePulse();});window.addEventListener('focus',presencePulse);
+    storage.onChanged?.((changes,area)=>{if(area!=='local'||!changes[KEY]||working||!state)return;const d=changes[KEY].newValue;if(d?.version!==1||!d.profile?.id)return;const changed=JSON.stringify(state)!==JSON.stringify(d);if(!changed)return;state=normalize(d,state);registrationReset=state.registrationReset===true;if(registrationReset&&tab==='profile')tab='settings';if(!privacyReady()||!state.communicationEnabled)net?.setEnabled(false);else if(!net?.ready())net?.setEnabled(true);if(tab==='settings'||tab==='profile'||tab==='messages'||tab==='requests'||tab==='friends')render();});
     return Object.freeze({open,hideId:()=>concealId(),racing:Object.freeze({friends:()=>state?.communicationEnabled&&privacyReady()?(state.friends||[]).filter(f=>netId(f.id)&&!blocked(state,f.id,f.number)).map(f=>({id:f.id,number:f.number,username:f.username,online:!!net?.online(f.id)})):[],send:(id,m)=>{const f=state?.friends.find(x=>x.id===id);if(!state?.communicationEnabled||!privacyReady()||!f||blocked(state,id,f.number)||!net?.ready())return false;net.ensure(id,f.number);return net.transmit(id,m);}})});
   }
   Object.defineProperty(globalThis,'__frontvexContacts',{value:Object.freeze({mount}),configurable:false,writable:false});
