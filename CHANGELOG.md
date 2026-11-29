@@ -1,8 +1,19 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.11.91 Experimental Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.5 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.5 — Public Release Candidate
+
+- Live public registration with Turnstile and updated Rules & Privacy (2026-11-29.1).
+- Resource synchronization for approved non-executable assets, SHA-256 verification, cache and bundled fallback.
+- Optional Account Recovery and Cloud Backup / Restore of supported settings and aggregate driving statistics. See the release notes for limitations and backup exclusions.
+- Updated interface, resource status and licensing information.
+
+Production registration and resource synchronization confirmed; comprehensive production verification of recovery, backup/restore and rollback remains undocumented. Mobile Userscript BETA 5 is unchanged.
+
+[Full release notes](RELEASE_NOTES_v0.12.5.md).
 
 ## v0.11.91 — Experimental Public BETA
 
