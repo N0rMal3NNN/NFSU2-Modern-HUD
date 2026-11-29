@@ -1,4 +1,4 @@
-# NFSU2.xyz Modern HUD
+# FRONTVEX — Independent Gaming Companion
 
 > **Desktop v0.11.91 — Experimental Public BETA.**
 >
@@ -9,9 +9,13 @@
 
 **Current desktop version: v0.11.91 BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
-A free, unofficial community browser extension for [NFSU2.xyz](https://nfsu2.xyz). Build a custom dashboard around the game's **read-only Car Feed** without editing game files or changing the game's physics.
+FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
-> **Independent fan project:** not affiliated with, approved by or endorsed by NFSU2.xyz. Some warnings, turbo, VTEC, mileage and damage signals are estimates or simulations based on the Car Feed; not guaranteed direct game sensors. Live-play behavior and FPS vary by browser and machine.
+**Current compatibility:** tested with [NFSU2.xyz](https://nfsu2.xyz) through its publicly provided [telemetry feeds](https://nfsu2.xyz/feeds.txt). No compatibility with other games is currently claimed.
+
+FRONTVEX does not modify game files or game physics, or distribute original game assets. Optional local driving-input effects are described under Privacy, Safety and Limitations below.
+
+> **Independent project:** FRONTVEX is not affiliated with, approved by or endorsed by Electronic Arts (EA), its licensors or NFSU2.xyz. Third-party names and trademarks belong to their respective owners and are used for identification and compatibility information. Some warnings, turbo, VTEC, mileage and damage signals are estimates or simulations based on the Car Feed; not guaranteed direct game sensors. Live-play behavior and FPS vary by browser and machine.
 
 ## Download
 
@@ -68,7 +72,7 @@ Open **My Car → Test History → Share Performance Test**, select a friend, th
 | **Nitrous and peak speed** | **Saved car setup** |
 | ![Nitrous and peak speed](assets/frontvex-performance-peak-nitro-v0.11.68.webp) | ![Saved car setup](assets/frontvex-performance-setup-v0.11.68.webp) |
 
-All measurements and setup history are stored locally; no additional Frontvex server requests are required. The app records upgrades manually and reads the official Car Feed; it does not install upgrades or change game physics.
+All measurements and setup history are stored locally; no additional Frontvex server requests are required. The app records upgrades manually and reads the publicly provided Car Feed; it does not install upgrades or change game physics.
 
 ---
 
@@ -543,8 +547,6 @@ See the [Installation & Upgrade Guide](INSTALLATION.md).
 
 ## Project
 
-Built by the community for NFSU2.xyz.
+FRONTVEX is an independent gaming companion project. The current browser extension has been tested with NFSU2.xyz using its publicly provided telemetry feeds. All gameplay screenshots in this README were provided by the project owner.
 
-This is an independent, unofficial fan-made dashboard customization project. All gameplay screenshots in this README were provided by the project owner.
-
-**Enjoy a more immersive driving experience in NFSU2.xyz!**
+**FRONTVEX — Independent Gaming Companion.**
