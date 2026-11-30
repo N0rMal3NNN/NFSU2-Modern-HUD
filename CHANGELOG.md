@@ -1,8 +1,14 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.5 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.3 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.3 — Legal & Security Framework RC
+
+- Current policy bundle 2026-11-30.3, mandatory online acceptance and server-side enforcement.
+- Registration privacy notice, separate optional map sharing, improved abuse controls and administrative acceptance history.
+- [Full release notes](RELEASE_NOTES_v0.12.8.3.md).
 
 ## v0.12.5 — Public Release Candidate
 

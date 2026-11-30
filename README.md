@@ -1,15 +1,15 @@
 # FRONTVEX — Independent Gaming Companion
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md) are published for transparency while legal review is pending. The server now requires the new policy bundle; the older v0.12.5 download below may not connect to online services. Offline HUD functions remain available. The matching v0.12.8.3 RC download is not yet published here.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.3 to use current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.5 — Public Release Candidate (RC).**
+> **Desktop v0.12.8.3 — Experimental Public Release Candidate (RC).**
 >
-> **Public RC — Frontvex online services are live for public testing.** This release introduces resource synchronization, optional Account Recovery and Cloud Backup / Restore, and updated Rules & Privacy. Services may be interrupted or restricted. Global Leaderboards are planned, not available yet. [What's new](RELEASE_NOTES_v0.12.5.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public RC — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.3.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.5 Public RC (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.3 Public RC (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -35,7 +35,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.5 Public RC.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.3 Public RC.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -43,6 +43,14 @@ Thank you for being part of our journey.
 - **📱 [Download Userscript BETA 5 — phones & tablets](downloads/NFSU2_Userscripts_BETA_5.zip)** — iPhone: Safari + Userscripts (move the `.js` file into the Userscripts folder) · Android: Edge + Tampermonkey (import the ZIP). One universal file. See [Phone install](INSTALLATION.md#phones-and-tablets-userscript-beta-5).
 
 **Do not use the green GitHub `Code → Download ZIP` button** to install the extension: it downloads the whole repository, including multiple old release packages. Use **Download Latest** above.
+
+---
+
+## v0.12.8.3 — Legal & Security Framework RC
+
+- Versioned legal documents and mandatory server-side online policy acceptance.
+- Privacy warnings, optional sharing and security reporting.
+- [Full release notes](RELEASE_NOTES_v0.12.8.3.md) · [Legal & Security](legal/README.md).
 
 ---
 
@@ -120,7 +128,7 @@ Create custom Free Roam tracks, share them with friends and race in Solo Test or
 
 ### How to start a PvP 1v1 race
 
-1. **Register and connect:** Both players need the latest public desktop extension (v0.12.5 for the current release), a registered Frontvex account/number and enabled communication. Enter Free Roam and make sure both players are online and can connect directly.
+1. **Register and connect:** Both players need the latest public desktop extension (v0.12.8.3 for the current release), a registered Frontvex account/number and enabled communication. Enter Free Roam and make sure both players are online and can connect directly.
 2. **Add a friend:** Open the Frontvex phone → **Contacts**, find your friend by their Frontvex number, send a friend request and have them accept it.
 3. **Create a track:** Open **Racing → Create Track**, enter a track name, choose **Set START & Record**, drive the route, choose **Set FINISH**, and press **Save Track**.
 4. **Share the track:** In **My Tracks**, select the saved track, select your online friend and send it using **Share Race Track**.

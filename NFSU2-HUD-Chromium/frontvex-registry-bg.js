@@ -2,7 +2,7 @@
 'use strict';
 importScripts('frontvex-update-bg.js','frontvex-resources-bg.js','frontvex-recovery-bg.js','frontvex-backup-keys.js','frontvex-backup-bg.js');
 const BASE='https://api.frontvex.com';
-const PRIVACY_VERSION='2026-11-29.1', PRIVACY_MIN_AGE=16;
+const PRIVACY_VERSION='2026-11-30.3', PRIVACY_MIN_AGE=16;
 const ID_KEY='nfsu2FrontvexRegistryIdentityV1';
 const hex=a=>Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,'0')).join('');
 let identityTask=null, requestTask=null;

@@ -23,7 +23,7 @@ function mount(root,home,notifications){
  async function open(which){try{const r=await chrome.runtime.sendMessage({type:'frontvex-update-open-v1',which});if(!r?.ok)throw Error();}catch{description.textContent='Unable to open GitHub. Please visit the project page manually.';}}
  manual.addEventListener('click',e=>{if(e.isTrusted)void check(true);});download.addEventListener('click',e=>{if(e.isTrusted&&result?.available)void open('download');});notes.addEventListener('click',e=>{if(e.isTrusted)void open('notes');});
  window.addEventListener('pagehide',()=>{ended=true;clearInterval(interval);clearTimeout(manualTimer);},{once:true});
- render();void check();interval=setInterval(()=>void check(),30*60*1000);
+ render();void check();interval=setInterval(()=>void check(),6*60*60*1000);
  return Object.freeze({show:render});
 }
 Object.defineProperty(globalThis,'__frontvexUpdates',{value:Object.freeze({mount}),writable:false,configurable:false});

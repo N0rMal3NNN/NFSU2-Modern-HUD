@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "NFSU2.xyz Modern HUD \u2014 Public BETA",
-  "version": "0.12.5",
-  "description": "FRONTVEX independent gaming companion \u00b7 v0.12.5 LIVE release candidate",
+  "version": "0.12.8.3",
+  "description": "FRONTVEX independent gaming companion \u00b7 v0.12.8.3 Legal & Security RC",
   "permissions": [
     "storage"
   ],
@@ -48,6 +48,8 @@
         "windshield-engine.js",
         "interior-rain-roof-asset.js",
         "interior-rain-audio.js",
+        "frontvex-car-feed.js",
+        "frontvex-admin-pin.js",
         "content.js"
       ],
       "run_at": "document_idle"

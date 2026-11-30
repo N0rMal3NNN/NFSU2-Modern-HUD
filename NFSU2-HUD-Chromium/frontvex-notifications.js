@@ -35,7 +35,7 @@ function mount(home,storage,options={}){
     const first=queue.shift(),items=[first];
     if(queue.length&&queue[0].t===first.t&&queue[0].demo===first.demo&&!first.extra&&!queue[0].extra)items.push(queue.shift());
     const total=items.reduce((n,x)=>n+1+(x.extra||0),0);
-    const kind=first.t==='performance'?'My Car':first.t==='race'?'Racing':first.t==='update'?'Software Update':first.t==='messages'?(total===1?'New Message':total+' New Messages'):first.t==='online'?(total===1?'Friend Online':total+' Friends Online'):(total===1?'Friend Request':total+' Friend Requests');
+    const kind=first.t==='broken'?'Connection Broken':first.t==='performance'?'My Car':first.t==='race'?'Racing':first.t==='update'?'Software Update':first.t==='messages'?(total===1?'New Message':total+' New Messages'):first.t==='online'?(total===1?'Friend Online':total+' Friends Online'):(total===1?'Friend Request':total+' Friend Requests');
     showing=true;place();title.textContent='Frontvex · '+(first.demo?'Test ':'')+kind;
     body.textContent=items.map(x=>x.text).join('\n')+(first.extra?'\n+'+first.extra+' more — open app to read.':'');
     toast.classList.remove('on');void toast.offsetWidth;toast.classList.add('on');void play();
@@ -57,6 +57,7 @@ function mount(home,storage,options={}){
   function softwareUpdate(version){return enqueue(()=>popup('update','New version released: v'+version+'. Please update your extension in Software Update.'));}
   function performanceNotice(sender,model){return enqueue(()=>popup('performance',state.preview?String(sender||'Friend').slice(0,40)+' shared a performance test: '+String(model||'Car').slice(0,40)+' — My Car → Shared Tests.':'New shared performance test — My Car → Shared Tests.'));}
   function raceNotice(kind,sender,track){return enqueue(()=>{const who=String(sender||'Friend').slice(0,80),name=String(track||'Race track').slice(0,60);let msg=kind==='accepted'?who+' accepted your PvP challenge. Track loaded — go to START.':kind==='invite'?who+' invited you to race: '+name+' — Racing → Invitations → Accept.':who+' shared a track: '+name+' — Racing → Invitations.';if(!state.preview&&kind!=='accepted')msg=kind==='invite'?'New PvP invitation — Racing → Invitations.':'New shared track — Racing → Invitations.';popup('race',msg);});}
+  function connectionBroken(){return enqueue(()=>popup('broken','Your connection with this player is no longer active.'));}
   function friendOnline(friend,valid=null){const expiresAt=Date.now()+30000;return enqueue(()=>{popup('online',String(friend.username||('FVX'+String(friend.number||'').replace(/^FVX-?/i,'')))+' is now online.',false,valid,expiresAt);});}
   storage.onChanged?.((changes,area)=>{if(area!=='local')return;if(changes[KEY]&&ready){state=normalize(changes[KEY].newValue);refresh();}if(!changes[CONTACTS])return;const change=changes[CONTACTS];void enqueue(()=>ingest(change.newValue,change.oldValue));});
   function setting(k,v){return enqueue(async()=>{const n=normalize({...state,[k]:v});await save(n);});}
@@ -69,7 +70,7 @@ function mount(home,storage,options={}){
     const status=el('p','Badges remain until the app is opened, even when popups or sounds are disabled.');status.className='fc-note';btn('Preview Sound',async()=>{const ok=await play(true,select.value,Number(volume.value));status.textContent=ok?'Playing '+sounds[select.value].label+'.':'Sound unavailable. Check browser audio permissions or volume.';});
     btn('Test Message Notification',()=>{void unlock();void demo('messages');});btn('Test Friend Request Notification',()=>{void unlock();void demo('contacts');});btn('Test Friend Online Notification',()=>{void unlock();void enqueue(()=>popup('online','Demo Friend is now online.',true));});btn('Test Notification in 5 seconds',()=>{void unlock();status.textContent='Close the phone to test the bottom-right popup.';setTimeout(()=>void demo('messages'),5000);});parent.append(status);const note=el('p','Message and request tests create local demo badges. Online tests are popup-only. No real messages or requests are sent.');note.className='fc-note';parent.append(note);
   }
-  return Object.freeze({view,mark,received,friendOnline,raceNotice,performanceNotice,softwareUpdate,renderSettings,refresh,place,ready:loaded});
+  return Object.freeze({view,mark,received,friendOnline,connectionBroken,raceNotice,performanceNotice,softwareUpdate,renderSettings,refresh,place,ready:loaded});
 }
 Object.defineProperty(globalThis,'__frontvexNotifications',{value:Object.freeze({mount,defaults,normalize,records,unread,badgeText}),writable:false,configurable:false});
 })();
