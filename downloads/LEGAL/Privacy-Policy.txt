@@ -1,0 +1,71 @@
+FRONTVEX — Privacy Policy · 2026-11-30.3
+
+1 · Pseudonymous registration
+Reserving a Frontvex Number is voluntary and pseudonymous. It does not ask you for a name, e-mail address, password, real phone number or real-world location. Your number is a custom in-game identifier that you choose (3–15 digits); it is not a real telephone number.
+You must be at least 16 years old to register a number or use online communication.
+Frontvex is an unofficial community project and is not affiliated with NFSU2.xyz.
+
+2 · What the Registry stores
+The Registry stores the technical data needed to provide online account services:
+• your Frontvex Number;
+• your FVX ID and public key (a cryptographic identity created on your device; the private key never leaves it);
+• Last Active, the time of your last successful renewal (used for the 15-day expiry);
+• restriction status, duration and administrator action, only if a number has been restricted for abuse;
+• a cryptographically derived daily identifier of your IP address (not the address itself), used only to limit abuse;
+• your Rules & Privacy acceptance record: FVX ID, your chosen username and Frontvex Number at acceptance, policy version, server time, declaration of age 16+, and withdrawal time if applicable. Your username is self-reported, not verified. Later profile changes do not alter the acceptance snapshot. This records your declaration, not verified age.
+
+3 · What the Registry does not store
+The Registry does not request your real name, email address, password or real phone number. It does not keep original IP addresses, private messages, private keys or raw geographic location in its account database. Optional Cloud Backup stores only the listed settings and aggregate driving statistics.
+
+4 · IP address and security checks
+Your IP address is processed for security checks, but our Registry database stores only a cryptographically derived daily identifier of it, used to limit abuse. In practice, Frontvex registration is pseudonymous and does not ask you to enter personal information.
+This applies to our Registry database, not to possible system logs of Cloudflare itself. Cloudflare provides our hosting and security services under its own privacy terms. A Cloudflare Turnstile security check may be shown during registration or account recovery.
+
+5 · What stays on your device
+Your current username, private key, friends, messages, requests, GPS pins and game statistics are stored locally in your browser; supported settings and aggregate statistics may also be uploaded if you opt into Cloud Backup. The username at acceptance is also stored in the Registry acceptance record. Frontvex keeps no cloud copy of your messages.
+
+6 · Online communication (optional, off by default)
+If you turn it on, the extension connects to signal.frontvex.com, which helps players find each other and shows who is online. Messages, friend requests, GPS pins and race data are sent directly between players (WebRTC). Friend-removal synchronization and optional administrative map sharing use the signaling server as described below.
+A direct connection reveals your IP address to the other player, and Google STUN servers (stun.l.google.com) are used to discover your public address. Other players keep their own copies of what you send; Frontvex cannot delete them.
+
+7 · Purpose and retention
+Purpose: providing the number registry, verifying your identity, optional account recovery and backup, monitoring service operation, preventing abuse and enforcing these rules. Processing needed to provide the requested online account services is based on performance of the service agreement where applicable. Security and abuse prevention rely on legitimate interests where applicable, subject to the rights of users. Optional in-game position sharing and optional cloud backup require separate opt-in choices. Legal obligations may require limited processing or disclosure.
+Standard number reservations expire after 15 days without renewal. The abuse-limiting identifier is kept only as long as needed for that purpose.
+Acceptance records are kept while your reservation exists. After removal of the reservation, accepted records are deleted during scheduled cleanup; withdrawn records may be kept for up to 90 days from withdrawal. You can request access or deletion via the contact address.
+
+9 · Your rights and contact
+The independent FRONTVEX project owner operates the service and is responsible for its data processing. Contact: contact@frontvex.com. You may also contact the competent data protection authority, including the Personal Data Protection Agency in North Macedonia.
+Where data protection law applies (for example the EU/EEA GDPR), you may ask for access to, correction or deletion of your Registry data, object to its processing, or complain to your local data protection authority.
+The Registry does not request your real name or e-mail, so please include your Frontvex Number or FVX ID (shown in My Profile) in your request.
+Privacy requests: contact@frontvex.com
+You can withdraw at any time in Contacts → Settings → Rules & Privacy. Online communication and renewals stop on this device immediately. The withdrawal is sent to our server; if offline it remains pending until the server confirms it. A previously established peer-to-peer connection on another device may not be immediately affected.
+If you accept before registering, the record is pending locally until successful number registration. The downloadable receipt is based on the server record and is not a legal certification of age or identity.
+
+10 · Changes
+If these rules change materially, you will be asked to accept the new version before continuing. Version 2026-11-30.3.
+
+11 · Optional Account Recovery
+Recovery is optional for eligible ordinary accounts. A recovery secret is generated on your device. The server keeps a cryptographic digest, not the original secret. Recovery uses the secret and a security check to replace the account device public key and revoke previous device access. The replacement secret must be stored privately outside the extension. Recovery does not restore settings, contacts or messages. Recovery records are removed on account removal, release, withdrawal or expiry; revoked key identifiers may remain while required to enforce account restrictions.
+
+12 · Optional Cloud Backup
+Cloud Backup requires a valid account and separate opt-in before uploading. One snapshot per account stores supported HUD settings, HUD profiles, selected car and car-style links, odometers, aggregate driving statistics and selected performance HUD preferences. It excludes messages, friends, registration credentials, private and recovery keys, raw GPS/track traces and cached assets.
+Transmission uses HTTPS. Backups are not end-to-end encrypted and are stored in the hosting database, linked to your FVX ID, with size, revision and update time. Server-side limits protect the service. Save replaces the previous cloud snapshot. You may delete it, or keep an independent local JSON backup without uploading.
+Account removal or release, confirmed withdrawal, or account expiry removes the cloud snapshot from the active database (scheduled cleanup may be needed). Infrastructure recovery copies may persist temporarily. A ban or suspension blocks cloud access without automatically deleting the snapshot.
+
+13 · Service monitoring and resources
+The service records successful registration, recovery, backup and administrator actions with time, action, relevant FVX ID and actor. Identified audit logs are retained for up to 30 days plus scheduled cleanup. Removing a client deletes its identified audit entries. Aggregated daily Registry request counts by endpoint and outcome are retained for 30 UTC days; no request bodies, messages or secrets are stored in those counters.
+Public resource synchronization retrieves approved images, audio and license files through our Cloudflare service and caches verified bytes in browser storage. Bundled assets remain available if the service is unavailable. Resource requests and infrastructure security may involve IP processing by the provider. No remote executable extension code is downloaded.
+Cloudflare provides hosting, storage and security. For support or privacy requests, contact contact@frontvex.com. Support correspondence includes the email address and content you choose to send.
+
+14 · Administrative monitoring and server protection
+The authenticated signaling service sends and receives session and communication signals. To operate and protect the service and prevent abuse, the authorized project owner can view registered usernames, FVX numbers and identifiers, online status, active FRONTVEX communication sessions and technical traffic counts. These indicate FRONTVEX activity, not verified game-lobby membership.
+Keyed pseudonymous member-hour activity observations, sampled peak concurrent counts and aggregated registration counts are retained for up to 365 days. Authenticated packet counts by FVX ID are displayed for approximately 24 hours and cleaned up periodically; route/outcome counts are retained for approximately 30 days. Friend-removal delivery records contain sender and recipient FVX IDs, an event ID, optional relationship request ID and time, and expire after 15 days. These functions do not store message content or game-map coordinates. Administrative data is restricted by server-side authorization and is not published to ordinary extension users.
+
+15 · Optional in-game map position sharing
+Separate optional consent, off until explicitly selected: the extension sends in-game coordinates, manually selected city and account-linked identity via the authenticated signaling service to the authorized project owner for in-game visibility and service protection. No real-world GPS location is collected by this feature. City and session/lobby membership are not verified.
+If you choose to enable sharing, the choice is saved locally for your account and this policy version. It resumes automatically when online with a valid Car Feed in a visible game tab. A sample is sent approximately every five seconds. During a reported pause the last valid position may be used for up to 60 seconds. No new coordinates are sent from a hidden tab; the previously shared marker may be displayed as Last known for up to 60 seconds from its last sample, or removed sooner on stop or disconnect. The feature does not intentionally store a movement history or coordinates in the server database.
+Position sharing is not required to register or use communication. You may turn it off in Contacts → Settings → Game-map position sharing at any time. Disabling communication, withdrawing acceptance or changing accounts stops sharing. The separate choice is stored locally, not part of the server acceptance receipt. Administrative access to these position messages is limited to the authorized project owner by the server. No guarantee of absolute security is made.
+
+16 · Personal information & data minimization
+FRONTVEX does not require your real identity or personal telephone number. Use a fictional username and virtual FRONTVEX number. Do not submit real names, personal phone numbers, home addresses, financial information, government-issued identification numbers or other sensitive personal information.
+These instructions reduce unnecessary disclosure; pseudonymous identifiers and technical data may still constitute personal data. If you have already used real personal information, contact contact@frontvex.com for assistance with correction or deletion.

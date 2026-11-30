@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "NFSU2.xyz Modern HUD \u2014 Public BETA",
+  "version": "0.12.8.3",
+  "description": "FRONTVEX independent gaming companion \u00b7 v0.12.8.3 Legal & Security RC",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "NFSU2 Modern HUD \u2014 settings",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://nfsu2.xyz/*",
+        "https://www.nfsu2.xyz/*"
+      ],
+      "js": [
+        "input-guard.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://nfsu2.xyz/*",
+        "https://www.nfsu2.xyz/*"
+      ],
+      "js": [
+        "storage-adapter.js",
+        "shift-logic.js",
+        "hotkeys.js",
+        "frontvex-resources.js",
+        "frontvex-sounds.js",
+        "frontvex-notifications.js",
+        "frontvex-communication.js",
+        "frontvex-smart-nav.js",
+        "frontvex-contacts.js",
+        "frontvex-updates.js",
+        "frontvex-driving-stats.js",
+        "frontvex-mycar.js",
+        "frontvex-racing-phase2.js",
+        "frontvex-racing.js",
+        "windshield-geometry.js",
+        "windshield-vision.js",
+        "windshield-universal.js",
+        "windshield-rain.js",
+        "windshield-engine.js",
+        "interior-rain-roof-asset.js",
+        "interior-rain-audio.js",
+        "frontvex-car-feed.js",
+        "frontvex-admin-pin.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://auth.frontvex.com/register*"
+      ],
+      "js": [
+        "frontvex-auth.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "https://api.frontvex.com/*",
+    "https://auth.frontvex.com/*",
+    "https://signal.frontvex.com/*",
+    "https://nfsu2.xyz/*",
+    "https://www.nfsu2.xyz/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "frontvex-registry-bg.js"
+  }
+}

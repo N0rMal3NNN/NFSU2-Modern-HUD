@@ -1,0 +1,6 @@
+v0.12.7.1 Phase 2 RC
+- Local Car Feed gate: online communication and number renewal require car:true within 15 seconds. Explicit car:false disconnects. Paused feed remains valid while frames arrive. Reconnect preserves Phase 1 cooldown. Local settings, recovery, backups and withdrawal remain available.
+- Existing WebSocket auth and ping carry optional client-declared feed capability; no extra periodic requests. Not independent proof of game membership.
+- Admin: username above number, sourced from registration acceptance snapshot; server PR adds username search.
+- Admin Player PIN and Abuse Monitor are deferred to their planned later phases.
+- Test in game before public release.
