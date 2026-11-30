@@ -1,5 +1,7 @@
 # FRONTVEX — Independent Gaming Companion
 
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md) are published for transparency while legal review is pending. The server now requires the new policy bundle; the older v0.12.5 download below may not connect to online services. Offline HUD functions remain available. The matching v0.12.8.3 RC download is not yet published here.
+
 > **Desktop v0.12.5 — Public Release Candidate (RC).**
 >
 > **Public RC — Frontvex online services are live for public testing.** This release introduces resource synchronization, optional Account Recovery and Cloud Backup / Restore, and updated Rules & Privacy. Services may be interrupted or restricted. Global Leaderboards are planned, not available yet. [What's new](RELEASE_NOTES_v0.12.5.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
