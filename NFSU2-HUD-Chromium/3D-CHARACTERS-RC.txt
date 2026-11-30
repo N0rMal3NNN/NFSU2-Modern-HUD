@@ -1,0 +1,5 @@
+v0.12.8.12 RC
+Settings within Phone > 3D Characters; independent calibration; GitHub Raw downloads use exact hashes; Delete removes cache, not calibration.
+Public: no model files or legacy head images bundled; downloads require the published assets on GitHub main.
+Web Admin Server Controls remain staging-only; this package does not deploy or change the server.
+Passenger reference fix: each model saves its parked camera-space reference locally and in JSON exports; initial capture waits for stable parked feed, manual recenter requires stopped vehicle. No automatic recalibration of an existing reference. Skyline only.

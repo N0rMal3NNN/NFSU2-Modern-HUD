@@ -4771,6 +4771,7 @@
                     <button type="button" class="fv-app" data-app="updates" aria-label="Software Update" title="Software Update"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="fv-notification-badge" hidden aria-hidden="true">!</span></span><span class="fv-name">Updates</span></button>
                     <button type="button" class="fv-app" data-app="phone" aria-label="Phone" title="Phone"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg></span><span class="fv-name">Phone</span></button>
                     <button type="button" class="fv-app" data-app="sounds" aria-label="Sounds" title="Sounds"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><span class="fv-name">Sounds</span></button>
+                    <button type="button" class="fv-app" data-app="characters" aria-label="3D Characters" title="3D Characters"><span class="fv-ico" style="--c1:#95a9f6;--c2:#5152a3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3M8 21v-3m8 3v-3"/></svg></span><span class="fv-name">3D Characters</span></button>
                     <button type="button" class="fv-app" data-app="resources" aria-label="Resources" title="Resources"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><span class="fv-name">Resources</span></button>
                     <button type="button" class="fv-app" data-app="about" aria-label="About FRONTVEX" title="About FRONTVEX"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg></span><span class="fv-name">About</span></button>
                   </div></div></div>
@@ -4787,6 +4788,7 @@
                 <div class="fv-sub" id="fvSub" hidden>
 <section class="fv-sec" data-sub="resources" hidden><div class="fc-card"><h3>Resource synchronization</h3><p id="fvResourcesStatus" role="status">Bundled fallback · checking cache…</p><dl class="wxp-list"><div><dt>Release</dt><dd id="fvResVersion">—</dd></div><div><dt>Cached files</dt><dd id="fvResCount">—</dd></div><div><dt>Cache size</dt><dd id="fvResSize">—</dd></div><div><dt>Source</dt><dd id="fvResSource">—</dd></div><div><dt>Last successful check</dt><dd id="fvResChecked">—</dd></div><div><dt>Next automatic check</dt><dd id="fvResNext">—</dd></div><div><dt>Downloaded last check</dt><dd id="fvResDownloaded">—</dd></div></dl><button class="fc-btn" id="fvResourcesCheck" type="button">Check resources</button><p>Automatic checks every 30 minutes while the game is open. Cached or bundled assets work when the server is unavailable. Local HUD settings are unchanged.</p></div></section>
 <section class="fv-sec" data-sub="sounds" hidden><div class="fc-card"><h3>Sound &amp; notifications</h3><div id="fvSoundSettings"></div></div><div class="fc-card"><h3>Interior rain audio</h3><button type="button" class="fc-btn" data-fv-link="rainaudio">Rain audio settings ›</button></div></section>
+<section class="fv-sec" data-sub="characters" hidden><div id="fvCharacters"></div></section>
 <section class="fv-sec fv-about" data-sub="about" hidden>
 <div class="fc-card"><h3>FRONTVEX</h3><p><b>Independent Gaming Companion</b></p><p>Installed version: <b id="fvAboutVersion">v0.12.7</b> · Experimental Public BETA</p><p>Free, independent, community-oriented fan project. FRONTVEX is not currently operated by a registered company.</p><p>Our long-term vision is to expand into a professional, independent gaming companion platform with broader compatibility, appropriate business registration and permissions or licensing where required.</p></div>
 <div class="fc-card"><h3>Resources</h3><button type="button" class="fc-btn" data-fv-link="resources">Open Resource synchronization</button></div><div class="fc-card"><h3>Compatibility &amp; independence</h3><p>Currently tested with NFSU2.xyz using publicly provided read-only telemetry interfaces. No other game compatibility is claimed. FRONTVEX does not modify game files or physics or distribute original game assets. Optional local driving-input effects are described in project documentation. Some HUD signals are estimates or simulations.</p><p>FRONTVEX is not affiliated with, approved by, sponsored by or endorsed by Electronic Arts (EA), its licensors, NFSU2.xyz or any other game publisher. Third-party names and trademarks belong to their respective owners.</p><p>We are committed to respecting intellectual property, privacy and platform rules.</p><div class="about-links"><a href="https://github.com/N0rMal3NNN/NFSU2-Modern-HUD" target="_blank" rel="noopener noreferrer">GitHub · Project documentation</a><a href="https://nfsu2.xyz/feeds.txt" target="_blank" rel="noopener noreferrer">Public telemetry feeds</a><a href="mailto:contact@frontvex.com">Contact: contact@frontvex.com</a></div></div>
@@ -10702,8 +10704,8 @@ void main(){
   const fvGridBtns=[...fvTrack.querySelectorAll(".fv-app")];                    // the icons are re-paged by fvRepage()
   const fvHandsIcon=[...fvHomeEl.querySelectorAll("[data-hand]")],fvHandsFace=[...fvSubEl.querySelectorAll("[data-hand]")];
   const fvBackBtn=mget("fvBack"),fvFwdBtn=mget("fvFwd"),fvHomeBtn=mget("fvHomeBtn"),fvSearch=mget("fvSearch");
-  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Markers",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",sounds:"Sounds",rainaudio:"Rain Audio",odometer:"Odometer"};
-  const FV_SUBS=new Set(["clock","calendar","weather","contacts","messages","updates","mycar","racing","about","resources","sounds"]);   // apps that are not settings pages
+  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Markers",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",characters:"3D Characters",sounds:"Sounds",rainaudio:"Rain Audio",odometer:"Odometer"};
+  const FV_SUBS=new Set(["clock","calendar","weather","contacts","messages","updates","mycar","racing","about","resources","sounds","characters"]);   // apps that are not settings pages
   const fvLogoNode=fvBarIco.firstElementChild;
   const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen});
   const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
@@ -10768,6 +10770,7 @@ void main(){
   mget("fvResourcesCheck")?.addEventListener("click",()=>void globalThis.FrontvexResources?.sync(true));
   mget("fvxCloudBackupOpen")?.addEventListener("click",()=>{chrome.runtime.sendMessage({type:"frontvex-backup-open"}).catch(()=>{});});
   function fvShow(view,query){
+    if(view!=="characters")globalThis.FrontvexCharactersCloseSettings?.();
     globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();
     if(!Object.prototype.hasOwnProperty.call(FV_TITLES,view))view="home";
     if(fvView!=="home"&&phoneActive)fvScroll[fvView]=(FV_SUBS.has(fvView)?fvSubEl:settingsPanel).scrollTop;
@@ -11942,7 +11945,7 @@ void main(){
     else if (!phoneLeave()) menuHost.style.display = "none";
     syncThrottleGuard();
     if (menuOpen) {phoneEnter();syncMenu();applyMenuPlacement();ssUpdateStatus();}
-    else {globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();menuShadow.activeElement?.blur();shortcutCaptureAction=null;flushChanges();}
+    else {globalThis.FrontvexCharactersCloseSettings?.();globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();menuShadow.activeElement?.blur();shortcutCaptureAction=null;flushChanges();}
   }
 
   function isInput(target) {
@@ -11953,7 +11956,7 @@ void main(){
   // The closed shadow root retargets page-level keyboard events to menuHost.
   // Read the real focused control here, instead of exposing the private root.
   function menuHasKeyboardInput() {
-    return menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && isInput(menuShadow.activeElement);
+    return menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && (isInput(menuShadow.activeElement)||globalThis.FrontvexCharactersIsEditing?.());
   }
   throttleGuard?.setMenuKeyboardGuard({
     isEditing:menuHasKeyboardInput,
@@ -12726,6 +12729,13 @@ void main(){
       if (latest?.car === true) scheduleRender();
     }
   },{passive:true});
+
+  // 3D characters; shared view-feed ownership, no writes to game state.
+  try { const head=globalThis.__frontvexDriverHeadRender.mount({setFeed:on=>vfSet("driver-head-render",on),getCanvas:()=>document.getElementById(vf.canvasId),isCalibrating:()=>false});
+    const staticPassenger=globalThis.FrontvexPassengerStatic.mount({setFeed:on=>vfSet("passenger-static",on)});
+    const animatedPassenger=globalThis.FrontvexPassengerAnimated.mount({setFeed:on=>vfSet("passenger-animated",on)});
+    globalThis.FrontvexCharacters.mount(mget("fvCharacters"),{head,static:staticPassenger,animated:animatedPassenger,closePhone:()=>{}});
+  } catch(e) { console.warn("[FRONTVEX] 3D Characters initialization failed",e?.message); }
 
   // Input guard is inert unless the user enables the Damage System and critical damage is active.
   syncThrottleGuard();
