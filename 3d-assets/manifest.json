@@ -1,0 +1,26 @@
+{
+  "release_tag": "3d-assets-v1",
+  "publication_status": "blocked_pending_license_verification",
+  "files": {
+    "passenger-animation.bin": {
+      "size": 9821196,
+      "sha256": "b589eb337b56120f932e61afd2b314089416359308bf2a93847d1b4f03e81173"
+    },
+    "head.glb": {
+      "size": 11234076,
+      "sha256": "20afd8d691026e24ca4be137041341de930ba56f628843e3685813d3ac27a906"
+    },
+    "passenger-animation.json": {
+      "size": 78,
+      "sha256": "26eb6d3a69a07392f8e455e3fa8fb0ff26509b9ab18e89b673e5a3e6b4b0656a"
+    },
+    "passenger-static.glb": {
+      "size": 27517772,
+      "sha256": "97d48d77de959efd37e3d430d945d8829c84a7cac41934ae97c9d9b39cb74e15"
+    },
+    "passenger-animated.glb": {
+      "size": 1347240,
+      "sha256": "01124edd26ad7ed91cb0b714d9dbe4fc27824c23bf7325e81d0f97504b66930a"
+    }
+  }
+}
