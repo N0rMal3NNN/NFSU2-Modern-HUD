@@ -9,6 +9,8 @@ Desktop Chromium release candidate, 30 November 2026. Mobile Userscript BETA 5 i
 - Animated passenger speed 100–200% (default 150%); render quality 80–150% (default 100%).
 - Experimental Skyline cockpit calibration; behavior on other cars, cameras and devices may vary.
 
+**Known issue — Driver Head / Look Back:** The optional 3D Driver Head may obstruct the view when using the game's Look Back camera. A fix is planned for the next version. Until then, disable Driver Head if it interferes with driving.
+
 ## Credits and licenses
 [Third-party model credits and licenses](3d-assets/LICENSES/CREDITS.txt). CC0 and CC BY 4.0 are asset-specific and do not change the software license. The model packages are free. The static model is split for GitHub browser upload; the client reconstructs and validates the original bytes.
 
