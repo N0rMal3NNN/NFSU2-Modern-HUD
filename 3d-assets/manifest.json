@@ -1,6 +1,5 @@
 {
-  "release_tag": "3d-assets-v1",
-  "publication_status": "blocked_pending_license_verification",
+  "publication_status": "ready_for_upload_pending_live_test",
   "files": {
     "passenger-animation.bin": {
       "size": 9821196,
@@ -16,11 +15,24 @@
     },
     "passenger-static.glb": {
       "size": 27517772,
-      "sha256": "97d48d77de959efd37e3d430d945d8829c84a7cac41934ae97c9d9b39cb74e15"
+      "sha256": "97d48d77de959efd37e3d430d945d8829c84a7cac41934ae97c9d9b39cb74e15",
+      "parts": [
+        {
+          "name": "passenger-static.glb.part1",
+          "size": 16777216,
+          "sha256": "1dc059feaee8fb845e12b956803d2bb537364e89cc020437af1c89667e59ed46"
+        },
+        {
+          "name": "passenger-static.glb.part2",
+          "size": 10740556,
+          "sha256": "78bb934c595d6cfeb37ee18ea0669442a631a43878a9db95eda9eeb33d8d03a9"
+        }
+      ]
     },
     "passenger-animated.glb": {
       "size": 1347240,
       "sha256": "01124edd26ad7ed91cb0b714d9dbe4fc27824c23bf7325e81d0f97504b66930a"
     }
-  }
+  },
+  "base_url": "https://raw.githubusercontent.com/N0rMal3NNN/NFSU2-Modern-HUD/main/3d-assets/"
 }

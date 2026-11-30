@@ -4,11 +4,11 @@
 
 **Phones and tablets:** Userscript BETA 5 (based on v0.11.26) — iPhone: Safari + Userscripts; Android: Microsoft Edge + Tampermonkey — see [Phones and tablets](#phones-and-tablets-userscript-beta-5) below.
 
-> **PC v0.12.8.3 — Public Release Candidate.** Online services are experimental; mobile BETA 5 is unchanged.
+> **PC v0.12.8.12 — Public Release Candidate.** Online services are experimental; mobile BETA 5 is unchanged.
 
 ## Download Latest
 
-**Current desktop version: v0.12.8.3 Public RC**
+**Current desktop version: v0.12.8.12 Public RC**
 
 **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)**
 
@@ -18,7 +18,8 @@ This permanent URL always points to the most recent public Chromium-only build. 
 
 | Version | Download | Release information |
 |---|---|---|
-| **v0.12.8.3 — Experimental Public RC (Latest)** | [Download v0.12.8.3](downloads/NFSU2_Modern_HUD_v0_12_8_3_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.3.md) |
+| **v0.12.8.12 — Experimental Public RC (Latest)** | [Download v0.12.8.12](downloads/NFSU2_Modern_HUD_v0_12_8_12_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.12.md) |
+| v0.12.8.3 — Experimental Public RC | [Download v0.12.8.3](downloads/NFSU2_Modern_HUD_v0_12_8_3_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.3.md) |
 | v0.12.5 — Public RC | [Download v0.12.5](downloads/NFSU2_Modern_HUD_v0_12_5_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.5.md) |
 | v0.11.91 — Experimental Public BETA | [Download v0.11.91](downloads/NFSU2_Modern_HUD_v0_11_91_Chromium.zip) | Rules & Privacy testing; limited online access |
 | v0.11.85 BETA | [Download v0.11.85](downloads/NFSU2_Modern_HUD_v0_11_85_Chromium.zip) | — |
