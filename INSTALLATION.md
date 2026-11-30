@@ -1,12 +1,12 @@
 # NFSU2 Modern HUD — Installation & Update Guide
 
-**Release: v0.12.8.3 Public Release Candidate — Chromium-based desktop browsers · Userscript BETA 5 for phones and tablets (based on v0.11.26)**
+**Release: v0.12.8.12 Public Release Candidate — Chromium-based desktop browsers · Userscript BETA 5 for phones and tablets (based on v0.11.26)**
 
 Unofficial NFSU2.xyz community browser HUD. The release ZIP contains one **`NFSU2-HUD-Chromium/`** folder for supported Chromium-based desktop browsers.
 
 **Downloads:** [Download Latest](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip) · [Choose Version](DOWNLOADS.md). GitHub's green **Code → Download ZIP** button downloads the entire source repository, not the latest extension package.
 
-> **Online services:** Rules & Privacy acceptance is required for supported online features. Registration and communication are available for public RC testing, subject to security checks and service availability. The local HUD does not require online access. Keep an independent local backup and save your optional recovery secret privately before uninstalling. Close all game tabs before Cloud Backup or Restore. [Release notes](RELEASE_NOTES_v0.12.8.3.md).
+> **Online services:** Rules & Privacy acceptance is required for supported online features. Registration and communication are available for public RC testing, subject to security checks and service availability. The local HUD does not require online access. Keep an independent local backup and save your optional recovery secret privately before uninstalling. Close all game tabs before Cloud Backup or Restore. [Release notes](RELEASE_NOTES_v0.12.8.12.md).
 
 ## Supported desktop browsers
 
@@ -224,3 +224,7 @@ Open the HUD settings and find **Android / Car Feed Debug**. It shows a local-on
 ## Notice
 
 This is an independent, unofficial visual extension. Car Feed data can be missing or stale and some indicators are estimated. It does not modify native car physics or the game's files.
+
+## Optional 3D Characters (v0.12.8.12)
+
+Open Phone → 3D Characters, select the model, press Download, then Enable. The assets are served from GitHub Raw and cached locally; download once per model. Settings are inside the phone. Park before setting the parked reference. See [credits and licenses](3d-assets/LICENSES/CREDITS.txt).
