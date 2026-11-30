@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "NFSU2.xyz Modern HUD \u2014 Public BETA",
-  "version": "0.12.8.3",
-  "description": "FRONTVEX independent gaming companion \u00b7 v0.12.8.3 Legal & Security RC",
+  "version": "0.12.8.12",
+  "description": "FRONTVEX Public \u00b7 v0.12.8.12 3D Characters RC",
   "permissions": [
     "storage"
   ],
@@ -50,6 +50,15 @@
         "interior-rain-audio.js",
         "frontvex-car-feed.js",
         "frontvex-admin-pin.js",
+        "frontvex-character-assets.js",
+        "head-webgl.js",
+        "frontvex-driver-head-render.js",
+        "passenger-tracking.js",
+        "passenger-static-webgl.js",
+        "passenger-animated-webgl.js",
+        "passenger-static.js",
+        "passenger-animated.js",
+        "frontvex-characters.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -71,7 +80,10 @@
     "https://signal.frontvex.com/*",
     "https://nfsu2.xyz/*",
     "https://www.nfsu2.xyz/*",
-    "https://raw.githubusercontent.com/*"
+    "https://raw.githubusercontent.com/*",
+    "https://github.com/*",
+    "https://release-assets.githubusercontent.com/*",
+    "https://objects.githubusercontent.com/*"
   ],
   "background": {
     "service_worker": "frontvex-registry-bg.js"
