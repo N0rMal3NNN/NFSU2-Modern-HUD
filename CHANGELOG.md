@@ -1,8 +1,14 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.3 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.12 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.12 — 3D Characters Public RC
+
+- Optional Driver Head and two passenger models with settings inside the phone.
+- GitHub-hosted downloads, SHA-256 verification and local cache; independent persistent parked references.
+- [Release notes](RELEASE_NOTES_v0.12.8.12.md) · [3D model credits and licenses](3d-assets/LICENSES/CREDITS.txt). Experimental Skyline calibration; mobile BETA 5 unchanged.
 
 ## v0.12.8.3 — Legal & Security Framework RC
 
