@@ -48,6 +48,8 @@ Thank you for being part of our journey.
 
 ## v0.12.8.12 — 3D Characters Public RC
 
+> **Known issue — Driver Head / Look Back:** The optional 3D Driver Head may obstruct the view when using the game's Look Back camera. A fix is planned for the next version. Until then, disable Driver Head if it interferes with driving.
+
 - Optional Driver Head and two passenger models with settings inside the phone.
 - GitHub-hosted downloads, SHA-256 verification and local cache; independent persistent parked references.
 - [Release notes](RELEASE_NOTES_v0.12.8.12.md) · [3D model credits and licenses](3d-assets/LICENSES/CREDITS.txt). Experimental Skyline calibration; mobile BETA 5 unchanged.
