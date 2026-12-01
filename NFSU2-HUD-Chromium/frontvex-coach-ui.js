@@ -30,7 +30,7 @@ function mount(root,storage,opts){
  const recText=p(local,'No recording.');const recActions=add(local,'div',undefined,'coach-actions');
  const start=btn(recActions,'Start Recording',()=>{if(recording||!loaded)return;run=null;last=null;reportBox.replaceChildren();runRace=race.value;recorder.start();recording=true;lastFeed=performance.now();status.textContent='Recording armed — close the phone and drive. Ctrl+Alt+D stops.';opts.close?.();sync();});
  const stop=btn(recActions,'Stop Recording',()=>finish());
- const referenceBtn=btn(recActions,'Use as Reference',()=>{if(!run)return;reference=run;refRoute=uuid();last=null;reportBox.replaceChildren();status.textContent='Session reference saved in RAM. Repeat this route in the same direction.';sync();});
+ const referenceBtn=btn(recActions,'Use as Reference',()=>{if(!run)return;reference=run;refRoute=run.id;last=null;reportBox.replaceChildren();status.textContent='Session reference saved in RAM. Repeat this route in the same direction.';sync();});
  const clearRef=btn(recActions,'Clear Reference',()=>{reference=null;refRoute=null;status.textContent='Reference cleared.';sync();});
  const analyse=btn(local,'Generate Local Report',()=>generate());const reportBox=add(local,'div',undefined,'coach-report');
  const advanced=panels.advanced;h(advanced,'Advanced AI Driving Coach');p(advanced,'Registered Frontvex players only. Planned: 4 reports/day, 30-second cooldown, 50 global/day. Local AI is unlimited.');p(advanced,'Unavailable in this development phase. No AI request will be sent.');
