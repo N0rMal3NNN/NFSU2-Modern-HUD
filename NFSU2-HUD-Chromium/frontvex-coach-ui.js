@@ -14,12 +14,14 @@ function mount(root,storage,opts){
  const p=(parent,t)=>add(parent,'p',t,'lab-note'),h=(parent,t)=>add(parent,'h3',t);
  let busy=false,alive=true,run=null,reference=null,refRoute=null,last=null,lastFeed=0,recording=false,loaded=false,dirtyCode=false,editorLoaded=false,currentRace='roam',currentGoal='consistency',currentGood='none',currentBad='none',runRace='roam';
  const recorder=core.recorder();
+ const home=root;root=add(home,'div',undefined,'coach-content');const expanded=globalThis.FrontvexCoachWindow.mount(home,root,storage);
  const status=p(root,'Loading local coach…');status.setAttribute('role','status');
  const controls=[];
  function btn(parent,t,fn,managed=true){const b=add(parent,'button',t,'fc-btn');b.type='button';if(managed)controls.push(b);b.addEventListener('click',e=>{if(!e.isTrusted||busy)return;Promise.resolve().then(fn).catch(err=>{status.textContent=err?.message||'Operation failed.';});});return b;}
  function select(parent,t,values,initial){const l=add(parent,'label',t),s=add(l,'select');for(const v of values){const o=add(s,'option',label(v));o.value=v;}s.value=initial;return s;}
  function checkbox(parent,t){const l=add(parent,'label'),c=add(l,'input');c.type='checkbox';l.append(doc.createTextNode(' '+t));return c;}
  function row(parent,t,value){const n=add(parent,'div',undefined,'line');add(n,'span',t);add(n,'b',String(value));}
+ btn(root,'Expand View',()=>expanded.open(),false);
  const sec=add(root,'div',undefined,'coach-tabs');const panels={},nav={};let selected='local';
  for(const [k,t] of [['local','Local AI'],['advanced','Advanced AI'],['history','AI History'],['settings','AI Settings'],['editor','Custom Local AI']]){
   const b=btn(sec,t,()=>open(k),false);nav[k]=b;const pane=add(root,'div');pane.hidden=k!=='local';panels[k]=pane;
@@ -28,7 +30,7 @@ function mount(root,storage,opts){
  const local=panels.local;h(local,'Local AI Driving Coach');p(local,'Free · No account required · Runs locally. Record a route, then repeat it for a comparison. Stop before leaving the driving state. Ctrl+Alt+D stops an active recording.');
  const race=select(local,'Race type',RACES,'roam'),goal=select(local,'Goal',GOALS,'consistency'),good=select(local,'What feels good?',TOPICS,'none'),bad=select(local,'What feels wrong?',TOPICS,'none');
  const recText=p(local,'No recording.');const recActions=add(local,'div',undefined,'coach-actions');
- const start=btn(recActions,'Start Recording',()=>{if(recording||!loaded)return;run=null;last=null;reportBox.replaceChildren();runRace=race.value;recorder.start();recording=true;lastFeed=performance.now();status.textContent='Recording armed — close the phone and drive. Ctrl+Alt+D stops.';opts.close?.();sync();});
+ const start=btn(recActions,'Start Recording',()=>{if(recording||!loaded)return;run=null;last=null;reportBox.replaceChildren();runRace=race.value;recorder.start();recording=true;lastFeed=performance.now();status.textContent='Recording armed — close the phone and drive. Ctrl+Alt+D stops.';expanded.close();opts.close?.();sync();});
  const stop=btn(recActions,'Stop Recording',()=>finish());
  const referenceBtn=btn(recActions,'Use as Reference',()=>{if(!run)return;reference=run;refRoute=run.id;last=null;reportBox.replaceChildren();status.textContent='Session reference saved in RAM. Repeat this route in the same direction.';sync();});
  const clearRef=btn(recActions,'Clear Reference',()=>{reference=null;refRoute=null;status.textContent='Reference cleared.';sync();});
@@ -76,6 +78,7 @@ function mount(root,storage,opts){
   if(matched){row(reportBox,'Approx. time difference',c.timeDelta.toFixed(2)+' s');row(reportBox,'Weather comparable',m.wetComparable?'Yes':'Unknown / different');}
   if(c&&!matched)p(reportBox,c.reason);
   for(const msg of result.recommendations)add(reportBox,'p',msg);
+  globalThis.FrontvexCoachMap.mount(reportBox,globalThis.FrontvexCoachMap.model(core.resample(run),r));
   const detail=add(reportBox,'details');add(detail,'summary','Corner breakdown (estimated)');for(const x of r.corners.slice(0,100)){const d=add(detail,'div',undefined,'lab-history');row(d,'Corner '+x.index,x.direction);row(d,'Entry / min / exit',Math.round(x.entrySpeed)+' / '+Math.round(x.minimumSpeed)+' / '+Math.round(x.exitSpeed)+' km/h');row(d,'Time',x.seconds.toFixed(2)+' s');}
   await mem.profile({goal:goal.value,good:good.value,bad:bad.value});const saved=await mem.save('local',entry);
   if(saved.local.some(x=>x.id===entry.id)){h(reportBox,'Was this helpful?');const correction=select(reportBox,'Correction / focus',TOPICS,'none');const vote=add(reportBox,'div',undefined,'coach-actions');for(const v of ['yes','partially','no'])btn(vote,label(v),async()=>{await withBusy(async()=>{await mem.feedback(entry.id,v,correction.value);status.textContent='Feedback saved locally.';});},false);}
