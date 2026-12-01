@@ -30,21 +30,21 @@ function mount(root,storage,opts){
  const local=panels.local;h(local,'Local AI Driving Coach');p(local,'Free · No account required · Runs locally. Record a route, then repeat it for a comparison. Stop before leaving the driving state. Ctrl+Alt+D stops an active recording.');
  const race=select(local,'Race type',RACES,'roam'),goal=select(local,'Goal',GOALS,'consistency'),good=select(local,'What feels good?',TOPICS,'none'),bad=select(local,'What feels wrong?',TOPICS,'none');
  const recText=p(local,'No recording.');const recActions=add(local,'div',undefined,'coach-actions');
- const start=btn(recActions,'Start Recording',()=>{if(recording||!loaded)return;run=null;last=null;reportBox.replaceChildren();runRace=race.value;runSetup=opts.coachSetup?.()||{};recorder.start();recording=true;lastFeed=performance.now();status.textContent='Recording armed — close the phone and drive. Ctrl+Alt+D stops.';expanded.close();opts.close?.();sync();});
+ const start=btn(recActions,'Start Recording',()=>{if(recording||!loaded)return;run=null;last=null;reportBox.replaceChildren();runRace=race.value;runSetup={};recorder.start();recording=true;lastFeed=performance.now();status.textContent='Recording armed — close the phone and drive. Ctrl+Alt+D stops.';expanded.close();opts.close?.();sync();});
  const stop=btn(recActions,'Stop Recording',()=>finish());
  const referenceBtn=btn(recActions,'Use as Reference',()=>{if(!run)return;reference=run;refRoute=run.id;last=null;reportBox.replaceChildren();status.textContent='Session reference saved in RAM. Repeat this route in the same direction.';sync();});
  const clearRef=btn(recActions,'Clear Reference',()=>{reference=null;refRoute=null;status.textContent='Reference cleared.';sync();});
  const analyse=btn(local,'Generate Local Report',()=>generate());const reportBox=add(local,'div',undefined,'coach-report');
  const advanced=panels.advanced;h(advanced,'Advanced AI Driving Coach');p(advanced,'Registered Frontvex players only. Game analysis only — no general chat. Local AI remains unlimited.');
  const advStatus=p(advanced,'Check your connection and AI credits.');advStatus.setAttribute('role','status');
- const advCredits=p(advanced,'Daily AI credits: —');let advBusy=false,advState=null,advWaitUntil=0,advCheckedAt=0,advLastCheck=0;
+ const advCredits=p(advanced,'Daily AI credits: —');let advBusy=false,advState=null,advWaitUntil=0,advCheckedAt=0,advLastCheck=0,advSession=null;
  const consent=checkbox(advanced,'I agree to send the selected game metrics and feedback to FRONTVEX and Cloudflare Workers AI for this report.');
  p(advanced,'No raw coordinates, account ID, previous AI text or custom code are sent to the model. The authenticated server enforces limits. A dispatched attempt can consume a credit even on provider failure. Reports are stored locally according to your settings.');
  const advPreview=add(advanced,'div'),advResult=add(advanced,'div',undefined,'coach-report');
  const bridge=()=>globalThis.__frontvexCommunication?.coach?.();
  const errors={AI_NOT_CONNECTED:'Connect a registered Frontvex account with an active Car Feed.',AI_DISABLED:'Advanced AI is disabled by the administrator.',AI_DAILY_LIMIT:'Daily credits exhausted.',AI_GLOBAL_LIMIT:'Global daily AI limit reached.',AI_COOLDOWN:'Wait before requesting another analysis.',AI_STATUS_COOLDOWN:'Wait 10 seconds before checking status again.',AI_UNAVAILABLE:'Provider unavailable. A dispatched attempt may have consumed one credit.',AI_RESPONSE_INVALID:'AI returned an invalid report. A dispatched attempt may have consumed one credit.',AI_TIMEOUT:'No reply received. Credit usage is unknown; check status before retrying.',AI_CONNECTION_LOST:'Connection lost. Credit usage is unknown; check status before retrying.',UNSUPPORTED_REPORT:'Unsupported game report. No AI request made.',AI_BUSY:'An AI request is already in progress.',AI_CONSENT_REQUIRED:'Consent is required.'};
  function showError(x){advStatus.textContent=errors[x?.code]||'Advanced AI unavailable.';}
- function advSync(){const now=Date.now(),connected=bridge()?.connected()===true,wait=Math.max(0,Math.ceil((advWaitUntil-now)/1000)),fresh=advState&&now-advCheckedAt<300000&&now<advState.resetAt;
+ function advSync(){const now=Date.now(),link=bridge(),connected=link?.connected()===true,session=link?.session?.()??null;if(!connected||session!==advSession){advState=null;advSession=session;advWaitUntil=0;}const wait=Math.max(0,Math.ceil((advWaitUntil-now)/1000)),fresh=advState&&now-advCheckedAt<300000&&now<advState.resetAt;
   advCredits.textContent=fresh?'Daily AI credits: '+advState.remaining+' / '+advState.dailyLimit+' · Reset '+new Date(advState.resetAt).toLocaleString()+(wait?' · Cooldown '+wait+'s':''):'Daily AI credits: —';
   checkAI.disabled=advBusy||!connected||now-advLastCheck<10000;
   generateAIButton.disabled=advBusy||busy||!connected||!last||!consent.checked||!fresh||!advState.enabled||!advState.globalAvailable||advState.remaining<=0||wait>0;
@@ -57,18 +57,18 @@ function mount(root,storage,opts){
  btn(advanced,'Preview Selected Context',async()=>{advPreview.replaceChildren();if(!last){p(advPreview,'Generate a local report first.');return;}const data=await mem.context(last);p(advPreview,data.length+' prior summaries selected. No account identifiers, raw route or AI text.');for(const x of data){row(advPreview,'Previous goal',label(x.goal));row(advPreview,'Distance',x.metrics.distanceM+' m');row(advPreview,'Feedback',x.helpful);}},false);
  const generateAIButton=btn(advanced,'Generate Advanced AI Report',async()=>{
   if(advBusy||busy||!last||!consent.checked||!bridge()?.connected()||generateAIButton.disabled)return;
-  const entry={...last,metrics:{...last.metrics}},connection=bridge();
+  const entry={...last,metrics:{...last.metrics}},connection=bridge(),session=connection.session(),started=Date.now();
   consent.checked=false;advBusy=true;advResult.replaceChildren();advStatus.textContent='Generating game analysis…';advSync();
   try{
    const history=await mem.context(entry);
    const report={schema:1,race:entry.race,goal:entry.goal,good:entry.good,bad:entry.bad,setup:entry.setup||{},metrics:entry.metrics,history};
-   const x=await connection.generate(report);const now=Date.now();
+   if(!connection.connected()||connection.session()!==session){advState=null;throw Error('Session changed');}const x=await connection.generate(report);const now=Date.now();
    if(x?.ok===true&&x.report&&['strengths','weaknesses','recommendations'].every(k=>Array.isArray(x.report[k])&&x.report[k].length<=4&&x.report[k].every(v=>typeof v==='string'&&v.length<=400))&&typeof x.report.caution==='string'&&x.report.caution.length<=400){
     h(advResult,'Advanced AI Report');for(const k of ['strengths','weaknesses','recommendations']){h(advResult,label(k));for(const msg of x.report[k])add(advResult,'p',msg);}p(advResult,x.report.caution);
     const summary=[...x.report.strengths,...x.report.weaknesses,...x.report.recommendations,x.report.caution].join('\n').slice(0,2000);
     try{await mem.save('advanced',{...entry,summary});advStatus.textContent='Report received. Local retention settings applied.';}catch{advStatus.textContent='Report received, but local storage failed.';}
    }else showError(x);
-   if(advState&&Number.isSafeInteger(x?.remaining)&&x.remaining>=0&&x.remaining<=advState.dailyLimit&&Number.isFinite(x.resetAt)){advState={...advState,remaining:x.remaining,resetAt:x.resetAt};advCheckedAt=now;advWaitUntil=now+Math.max(advState.cooldownSeconds*1000,x.retryAfterMs||0);}
+   if(advState&&Number.isSafeInteger(x?.remaining)&&x.remaining>=0&&x.remaining<=advState.dailyLimit&&Number.isFinite(x.resetAt)){advState={...advState,remaining:x.remaining,resetAt:x.resetAt};advCheckedAt=now;advWaitUntil=Math.max(started+advState.cooldownSeconds*1000,now+(Number.isFinite(x.retryAfterMs)?Math.max(0,x.retryAfterMs):0));}
    else{advState=null;if(Number.isFinite(x?.retryAfterMs))advWaitUntil=now+Math.max(0,x.retryAfterMs);}
   }catch{advState=null;advStatus.textContent='Request failed. Check credits before trying again.';}finally{advBusy=false;advSync();}
  },false);
@@ -121,7 +121,7 @@ function mount(root,storage,opts){
   status.textContent='Local report generated. No server request.';
  });}
  function feed(m,id){if(!recording)return;if(doc.hidden){interrupt('Recording cancelled: game tab hidden.');return;}if(!m||!id?.key){if(recorder.status().count)interrupt('Recording interrupted: driving feed unavailable.');return;}
-  lastFeed=performance.now();recorder.push({...m,carModel:id.model,carKey:id.key});const st=recorder.status();if(st.status==='interrupted'){interrupt(st.reason);return;}if(st.status==='complete')finish();
+  lastFeed=performance.now();if(!recorder.status().count)runSetup=opts.coachSetup?.(id.key)||{};recorder.push({...m,carModel:id.model,carKey:id.key});const st=recorder.status();if(st.status==='interrupted'){interrupt(st.reason);return;}if(st.status==='complete')finish();
  }
  function tick(){if(selected==='advanced')advSync();if(recording&&performance.now()-lastFeed>2500){interrupt('Recording interrupted: Car Feed stopped.');return;}if(recording)sync();}
  function key(e){if(!recording||!e.isTrusted||e.repeat||!e.ctrlKey||!e.altKey||e.shiftKey||e.metaKey||e.code!=='KeyD'||e.composedPath().some(x=>['INPUT','TEXTAREA','SELECT'].includes(x?.tagName)||x?.isContentEditable))return;e.preventDefault();e.stopImmediatePropagation();finish();}
