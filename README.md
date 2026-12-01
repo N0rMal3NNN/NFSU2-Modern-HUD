@@ -61,13 +61,20 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 ---
 
-## v0.12.8.19 — Driving Coach & Performance Workflow (Public LIVE BETA)
+## v0.12.8.19 — Driving Coach & Advanced AI Public LIVE BETA
 
-- **Local AI Driving Coach:** local driving analysis and reports based on game telemetry, with no Advanced AI account requirement.
-- **Advanced AI:** optional authenticated report generation, subject to available service and credits, with explicit report consent and a separate [privacy notice](legal/2026-12-01.1/Advanced-AI-Notice.txt).
-- **AI History:** review retained analysis reports; local analysis remains independent of Advanced AI availability.
-- **Performance Workflow:** explicit Run 1 / Run 2 pairing, setup confirmation and comparison; start a New Comparison without deleting existing history.
-- **Public LIVE services and updates:** production configuration, in-place account-preserving update guidance, automatic version checks every 60 minutes, and continued support for Account Recovery and Cloud Backup / Restore.
+**Released: December 2, 2026**
+
+- **Local AI Driving Coach:** free local analysis, session recording, route and corner analysis, reference runs, confidence warnings, adaptive feedback and upgrade/Dyno recommendations.
+- **Advanced AI Driving Coach:** Google Gemma 4 via Cloudflare Workers AI, explicit consent and data preview, structured report context, progress and notifications; initial allowance of four daily requests per registered player, subject to service limits.
+- **AI History & Memory:** up to 50 Local reports, 50 Advanced reports and 50 feedback entries; filtering, export, deletion and configurable memory.
+- **Custom Local AI:** declarative rule editor, template, testing and default algorithm restore; no arbitrary JavaScript execution.
+- **Vehicle Intelligence:** 34-vehicle reference catalog, extended physics and upgrade profiles, Unique availability and reference gear ratios.
+- **Dyno Setup:** manually declared tuning profiles, setup confirmation and integration with AI and Performance Tests.
+- **Performance Lab:** guided Run 1 / Run 2 workflow, setup comparisons, improved test conditions and G-force sample filtering.
+- **Interface & Quality of Life:** expandable movable/resizable Driving Coach window, UI scale, persistent My Car tabs and Keep Phone Within Screen.
+- **Software Update:** automatic 60-minute checks, five-minute manual cooldown, one notification per release/profile and safe manual update guidance.
+- **Privacy & Security:** separate optional [Advanced AI Privacy Notice](legal/2026-12-01.1/Advanced-AI-Notice.txt), explicit consent, structured metrics without account identifiers or raw location coordinates; mandatory online policy unchanged.
 
 [Full release notes](RELEASE_NOTES_v0.12.8.19.md) · [Installation & update guide](INSTALLATION.md). Experimental features and online services may have limitations; mobile Userscript BETA 5 is unchanged.
 
