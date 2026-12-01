@@ -44,6 +44,21 @@ Thank you for being part of our journey.
 
 **Do not use the green GitHub `Code → Download ZIP` button** to install the extension: it downloads the whole repository, including multiple old release packages. Use **Download Latest** above.
 
+## How to Update without losing your account
+
+**Do not uninstall FRONTVEX.** An in-place update uses the same extension folder and browser profile, preserving the existing extension ID and locally stored identity, contacts and settings.
+
+1. Before updating, securely save your Recovery Key (Account Security) and make a local safety backup (Cloud Backup & Restore). Never share your Recovery Key. If you cannot create a key, keep your current installation intact.
+2. Download the latest official Chromium ZIP using **Download Latest** above.
+3. Close all game tabs. Open the archive and copy the files from its extension folder (the folder containing `manifest.json`) into your **existing** FRONTVEX folder, replacing the files. Do not create a nested folder or change the folder path.
+4. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge). Enable Developer mode if needed and click **Reload** on the existing FRONTVEX entry. Do not click **Remove** or create another unpacked extension entry.
+5. Open the game again. Check the installed version and your existing FVX ID and contacts in My Profile.
+
+If your account appears missing, do not immediately register a new one. First verify the browser profile and existing extension folder; use Account Recovery if you have a Recovery Key. The built-in Software Update checker provides a notification and the official download link, but does not install the update automatically.
+
+For first-time installation, follow the [Installation & Upgrade Guide](INSTALLATION.md).
+
+
 ---
 
 ## v0.12.8.12 — 3D Characters Public RC
