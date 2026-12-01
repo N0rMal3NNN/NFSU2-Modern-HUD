@@ -1,8 +1,18 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.12 Public Release Candidate (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.19 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.19 — Driving Coach & Performance Workflow (Public LIVE BETA)
+
+- **Local AI Driving Coach:** local driving analysis and reports based on game telemetry, with no Advanced AI account requirement.
+- **Advanced AI:** optional authenticated report generation, subject to available service and credits, with explicit report consent and a separate [privacy notice](legal/2026-12-01.1/Advanced-AI-Notice.txt).
+- **AI History:** review retained analysis reports; local analysis remains independent of Advanced AI availability.
+- **Performance Workflow:** explicit Run 1 / Run 2 pairing, setup confirmation and comparison; start a New Comparison without deleting existing history.
+- **Public LIVE services and updates:** production configuration, in-place account-preserving update guidance, automatic version checks every 60 minutes, and continued support for Account Recovery and Cloud Backup / Restore.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.19.md) · [Installation & update guide](INSTALLATION.md). Experimental features and online services may have limitations; mobile Userscript BETA 5 is unchanged.
 
 ## v0.12.8.12 — 3D Characters Public RC
 
