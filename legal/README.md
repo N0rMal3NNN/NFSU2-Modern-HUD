@@ -16,3 +16,7 @@ FRONTVEX is an independent, free, non-commercial project operated by an individu
 The server requires the current policy bundle for online services. Older extension builds may be unable to connect until updated; offline HUD functions remain available. Optional game-map sharing and cloud backup are separate choices. Viewing this page is not an acceptance receipt.
 
 Privacy requests, support and private security reports: [contact@frontvex.com](mailto:contact@frontvex.com).
+
+## Optional Driving Coach — version 2026-12-01.1
+
+- [Advanced AI Privacy Notice](2026-12-01.1/Advanced-AI-Notice.txt) — separate optional per-request disclosure, prepared for the upcoming public Driving Coach release. Legal and deployment review remains pending. Existing registration policy 2026-11-30.3 and its acceptance receipts remain unchanged.
