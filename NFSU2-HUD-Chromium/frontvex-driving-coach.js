@@ -40,13 +40,17 @@ function resample(run){
   d+=ds;
  }
  if(d<50||out.length<11)throw Error('RUN_TOO_SHORT');
+ // Preserve the actual finish point and elapsed time, including a final partial 5m interval.
+ const finish={...a.at(-1),d};
+ if(d-out.at(-1).d>1e-6){if(out.length>=MAX_POINTS)throw Error('ROUTE_TOO_LONG');out.push(finish);}
+ else out[out.length-1]=finish;
  return {points:out,distance:d,car:a[0].car};
 }
 function corners(route){
  const p=route.points,found=[];let start=-1,sign=0,acc=0,last=-1;
  function finish(){
   if(start>=0&&last-start>=2&&Math.abs(acc)>=.30){
-   const e=Math.max(0,start-1),x=Math.min(p.length-1,last+1);
+   const e=Math.max(found.at(-1)?.endIndex??0,start-1),x=Math.min(p.length-1,last+1);if(x<=e){start=-1;sign=0;acc=0;last=-1;return;}
    let apex=e,brake=null;
    for(let i=e;i<=x;i++)if(p[i].speed<p[apex].speed)apex=i;
    for(let i=Math.max(0,e-8);i<=apex;i++)if(p[i].brake>=.2){brake=p[i].d;break;}
@@ -68,10 +72,11 @@ function compare(run,reference){
  if(dist(p[0].p,q[0].p)>12||dist(p.at(-1).p,q.at(-1).p)>12||Math.abs(a.distance-b.distance)>Math.max(15,b.distance*.15))return reject('Routes or start/finish differ');
  if(Math.abs(turn(angle(p[0].p,p[4].p),angle(q[0].p,q[4].p)))>Math.PI/3)return reject('Opposite or different direction');
  let prev=-1,offsets=[],map=[];
- const window=Math.max(5,Math.ceil(q.length*.08));
+ const window=Math.min(128,Math.max(5,Math.ceil(q.length*.08)));
  for(let i=0;i<p.length;i++){
   const center=Math.round(i*(q.length-1)/(p.length-1));let best=-1,err=Infinity;
-  for(let j=Math.max(prev,0,center-window);j<=Math.min(q.length-1,center+window);j++){
+  const lo=i===0?0:i===p.length-1?q.length-1:Math.max(prev,0,center-window),hi=i===0?0:i===p.length-1?q.length-1:Math.min(q.length-1,center+window);
+  for(let j=lo;j<=hi;j++){
    const e=dist(p[i].p,q[j].p);if(e<err){err=e;best=j;}
   }
   if(best<0||err>12)return reject('Route match outside tolerance');
@@ -82,16 +87,16 @@ function compare(run,reference){
  const comparableWeather=wetKnown&&Math.abs(p.reduce((s,x)=>s+x.wet,0)/p.length-q.reduce((s,x)=>s+x.wet,0)/q.length)<=.15;
  const results=corners(a).map(c=>{const u=map[c.startIndex],v=map[c.endIndex];return {...c,referenceSeconds:q[v].t-q[u].t,timeDelta:c.seconds-(q[v].t-q[u].t)};});
  const t=p.at(-1).t-p[0].t,r=q.at(-1).t-q[0].t;
- return {comparable:true,approximate:true,car:a.car,referenceCar:b.car,comparableWeather,seconds:t,referenceSeconds:r,timeDelta:t-r,meanLineSeparation:offsets.reduce((x,y)=>x+y,0)/offsets.length,corners:results,nonCornerDelta:(t-r)-results.reduce((x,y)=>x+y.timeDelta,0),line:p.map((x,i)=>({distance:x.d,position:x.p.slice(),referencePosition:q[map[i]].p.slice(),speed:x.speed,referenceSpeed:q[map[i]].speed}))};
+ return {comparable:true,approximate:true,car:a.car,referenceCar:b.car,comparableWeather,seconds:t,referenceSeconds:r,timeDelta:t-r,meanLineSeparation:offsets.reduce((x,y)=>x+y,0)/offsets.length,corners:results,nonCornerDelta:(t-r)-results.reduce((x,y)=>x+y.timeDelta,0),line:p.map((x,i)=>({distance:x.d,position:x.p.slice(),referencePosition:q[map[i]].p.slice(),speed:x.speed,referenceSpeed:q[map[i]].speed,elapsed:x.t-p[0].t,referenceElapsed:q[map[i]].t-q[0].t,brake:x.brake,referenceBrake:q[map[i]].brake}))};
 }
 function localReport(run,reference=null){
  const route=resample(run),cs=corners(route),points=route.points;
- const report={schema:1,car:route.car,distance:Math.round(route.distance),maxSpeed:Math.round(Math.max(...points.map(p=>p.speed))),corners:cs,comparison:null,recommendations:[]};
+ const report={schema:1,car:route.car,distance:Math.round(route.distance),maxSpeed:Math.round(Math.max(...points.map(p=>p.speed))),corners:cs,comparison:null,line:points.map(x=>({distance:x.d,position:x.p.slice(),speed:x.speed,elapsed:x.t-points[0].t,brake:x.brake})),recommendations:[]};
  if(!cs.length)report.recommendations.push('Not enough detected corners for handling assessment.');
  if(reference){
   const c=compare(run,reference);report.comparison=c;
   if(!c.comparable)report.recommendations.push('Repeat the same route and direction before comparing performance.');
-  else if(!c.comparableWeather||points.some(p=>p.airborne))report.recommendations.push('Repeat under comparable weather and without airborne sections before drawing conclusions.');
+  else if(!c.comparableWeather||points.some(p=>p.airborne)||reference.samples.some(p=>p.airborne))report.recommendations.push('Repeat under comparable weather and without airborne sections before drawing conclusions.');
   else{
    const lost=c.corners.filter(x=>x.timeDelta>.25);
    if(lost.length)report.recommendations.push('Review braking and exit speed in corners '+lost.map(x=>x.index).join(', ')+'.');
