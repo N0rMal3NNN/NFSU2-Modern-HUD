@@ -26,7 +26,7 @@ function recorder(){
 }
 function resample(run){
  if(run?.status!=='complete'||!Array.isArray(run.samples)||run.samples.length<3||run.samples.length>MAX_SAMPLES)throw Error('VALID_COMPLETE_RUN_REQUIRED');
- const a=run.samples;let d=0,next=STEP;const out=[{...a[0],d:0}];
+ const a=run.samples;if(a.some(x=>!x||!finite(x.t)||!Array.isArray(x.p)||x.p.length!==3||!x.p.every(finite)||!finite(x.speed)||x.speed<0||x.speed>720||!finite(x.brake)||!finite(x.throttle)||!(x.wet===null||finite(x.wet))))throw Error('INVALID_SAMPLE');let d=0,next=STEP;const out=[{...a[0],d:0}];
  for(let i=1;i<a.length;i++){
   const p=a[i-1],q=a[i],ds=dist(p.p,q.p);
   if(!finite(ds)||!finite(q.t)||q.t<=p.t||q.t-p.t>1||q.car!==a[0].car||q.key!==a[0].key||ds>Math.max(12,(Math.max(p.speed,q.speed)/3.6+15)*(q.t-p.t)))throw Error('DISCONTINUOUS_RUN');
@@ -50,7 +50,7 @@ function corners(route){
    let apex=e,brake=null;
    for(let i=e;i<=x;i++)if(p[i].speed<p[apex].speed)apex=i;
    for(let i=Math.max(0,e-8);i<=apex;i++)if(p[i].brake>=.2){brake=p[i].d;break;}
-   found.push({index:found.length+1,direction:sign>0?'left':'right',start:p[e].d,end:p[x].d,apex:p[apex].d,entrySpeed:p[e].speed,minimumSpeed:p[apex].speed,exitSpeed:p[x].speed,seconds:p[x].t-p[e].t,brakeStart:brake,airborne:p.slice(e,x+1).some(q=>q.airborne),startIndex:e,endIndex:x});
+   found.push({index:found.length+1,direction:sign>0?'left':'right',start:p[e].d,end:p[x].d,minimumSpeedPoint:p[apex].d,entrySpeed:p[e].speed,minimumSpeed:p[apex].speed,exitSpeed:p[x].speed,seconds:p[x].t-p[e].t,brakeStart:brake,airborne:p.slice(e,x+1).some(q=>q.airborne),startIndex:e,endIndex:x});
   }
   start=-1;sign=0;acc=0;last=-1;
  }
