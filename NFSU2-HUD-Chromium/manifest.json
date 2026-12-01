@@ -41,6 +41,8 @@
         "frontvex-driving-coach.js",
         "frontvex-coach-memory.js",
         "frontvex-custom-coach.js",
+        "frontvex-coach-map.js",
+        "frontvex-coach-window.js",
         "frontvex-coach-ui.js",
         "frontvex-mycar.js",
         "frontvex-racing-phase2.js",
