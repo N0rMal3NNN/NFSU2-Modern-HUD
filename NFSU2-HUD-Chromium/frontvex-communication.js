@@ -3,9 +3,10 @@
 'use strict';
 const PRESENCE_INTERVAL=15000,PRESENCE_TIMEOUT=15000,PRESENCE_BATCH=40, WATCH_MAX=200,WATCH_REFRESH=60000,WATCH_MIN=12000;
 const endpoint='wss://signal.frontvex.com/socket', idOK=x=>typeof x==='string'&&/^FVX-[a-f0-9]{64}$/.test(x), uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+let coachBridge=null;
 function create({profile,feedActive=()=>false,onPacket,onUpdate,onFriendOnline,onRegistryRejected,onPolicyRequired,onFriendEvent,onAdminPin}){
  const nextBackoff=n=>n<15000?15000:Math.min(300000,n*2);
- let lastLookupAt=0;
+ let lastLookupAt=0,aiSupported=false,aiPending=null;
  let ws=null,socketReservation='',ready=false,me='',myNumber='',backoff=5000,retryAt=0,stopped=false,enabled=false,authTimer=0,lastPing=0,lastPresence=0,presenceCursor=0,presenceBlockedUntil=0,presenceBackoff=60000,historyIdentity='';
  const peers=new Map(),online=new Set(),knownPresence=new Map(),lookups=new Map(),peerAttempts=new Map(),diagnostics=new Map();let status='Offline',presencePending=null;
  let pinEpoch=0,pinHoldSupported=false,pinSupported=false,removalSupported=false,pushSupported=false,watchPending=null,watchIds=[],watchKey='',lastWatch=0,desiredWatch=new Set();const onlineNoticeAt=new Map();
@@ -15,7 +16,7 @@ function create({profile,feedActive=()=>false,onPacket,onUpdate,onFriendOnline,o
  function send(m){if(!feedActive()||ws?.readyState!==1)return false;try{ws.send(JSON.stringify(m));return true;}catch{return false;}}
  function drop(p,why){if(!p)return;clearTimeout(p.timer);clearTimeout(p.disconnectTimer);if(peers.get(p.id)!==p)return;peers.delete(p.id);if(why)detail(p.id,why);try{p.pc.close();}catch{} }
  function setPresence(id,value){if(!idOK(id))return;const previous=knownPresence.get(id);knownPresence.set(id,value);if(value)online.add(id);else online.delete(id);if(previous===false&&value){const now=Date.now();if(now-(onlineNoticeAt.get(id)||0)>=30000){onlineNoticeAt.set(id,now);onFriendOnline?.(id);}}}
- function shutdown(preservePresence=false){pinHoldSupported=false;pinSupported=false;removalSupported=false;ready=false;socketReservation='';if(!preservePresence){knownPresence.clear();historyIdentity='';onlineNoticeAt.clear();presenceCursor=0;presenceBlockedUntil=0;presenceBackoff=60000;}presencePending=null;lastPresence=0;pushSupported=false;watchPending=null;watchIds=[];watchKey='';lastWatch=0;desiredWatch.clear();online.clear();diagnostics.clear();peerAttempts.clear();for(const p of [...peers.values()])drop(p);for(const v of lookups.values()){clearTimeout(v.timer);v.resolve(null);}lookups.clear();clearTimeout(authTimer);if(ws){const old=ws;ws=null;try{old.close();}catch{}}update('Offline');}
+ function shutdown(preservePresence=false){aiSupported=false;if(aiPending){const q=aiPending;aiPending=null;clearTimeout(q.timer);q.resolve({ok:false,code:'AI_CONNECTION_LOST'});}pinHoldSupported=false;pinSupported=false;removalSupported=false;ready=false;socketReservation='';if(!preservePresence){knownPresence.clear();historyIdentity='';onlineNoticeAt.clear();presenceCursor=0;presenceBlockedUntil=0;presenceBackoff=60000;}presencePending=null;lastPresence=0;pushSupported=false;watchPending=null;watchIds=[];watchKey='';lastWatch=0;desiredWatch.clear();online.clear();diagnostics.clear();peerAttempts.clear();for(const p of [...peers.values()])drop(p);for(const v of lookups.values()){clearTimeout(v.timer);v.resolve(null);}lookups.clear();clearTimeout(authTimer);if(ws){const old=ws;ws=null;try{old.close();}catch{}}update('Offline');}
  function requireFeed(){if(feedActive())return true;if(ws||ready)shutdown(true);if(enabled&&status!=='Waiting for Car Feed')update('Waiting for Car Feed');return false;}
  function connect(){if(!enabled||stopped||!requireFeed())return;const f=profile();if(!enabled||stopped||ws||Date.now()<retryAt||!idOK(f?.registry?.id)||!/^\d{3,15}$/.test(f?.number||''))return;
   if(f.registry.permanent!==true&&f.registry.expiresAt<=Date.now())return;
@@ -25,8 +26,9 @@ function create({profile,feedActive=()=>false,onPacket,onUpdate,onFriendOnline,o
     if(m.type==='challenge'&&!ready&&/^[a-f0-9]{64}$/.test(m.nonce)){const result=await chrome.runtime.sendMessage({type:'frontvex-communication-sign-v1',nonce:m.nonce,number:f.number});if(ws===socket&&result?.ok)send({type:'auth',number:f.number,publicKey:result.publicKey,signature:result.signature,feedProtocol:1,carFeed:true,friendRemove:1});else socket.close();return;}
     if(m.type==='policy_required'&&/^\d{4}-\d{2}-\d{2}\.\d+$/.test(m.version||'')){enabled=false;shutdown();update('Policy acceptance required');onPolicyRequired?.(m.version);return;}
     if(m.type==='ready'&&typeof m.policyVersion==='string'&&m.policyVersion!=='2026-11-30.3'){enabled=false;shutdown();update('Policy update required');onPolicyRequired?.(m.policyVersion);return;}
-    if(m.type==='ready'&&m.id===f.registry.id&&m.number===f.number){ready=true;pinEpoch++;pinSupported=m.adminPin===1;pinHoldSupported=m.adminPinHold===1;removalSupported=m.friendRemove===1;pushSupported=m.presencePush===1;me=m.id;myNumber=m.number;lastPing=Date.now();backoff=5000;clearTimeout(authTimer);update('Online');return;}
+    if(m.type==='ready'&&m.id===f.registry.id&&m.number===f.number){ready=true;aiSupported=m.aiCoach===1;pinEpoch++;pinSupported=m.adminPin===1;pinHoldSupported=m.adminPinHold===1;removalSupported=m.friendRemove===1;pushSupported=m.presencePush===1;me=m.id;myNumber=m.number;lastPing=Date.now();backoff=5000;clearTimeout(authTimer);update('Online');return;}
     if(!ready){if(m.type==='error'&&typeof m.code==='string'&&/^[A-Z_0-9]{1,50}$/.test(m.code)){socket.frontvexError=m.code;update('Authentication: '+m.code);}return;}
+    if(m.type==='ai_coach_result'||m.type==='ai_coach_status_result'){const q=aiPending;if(q&&q.request===m.request&&q.replyType===m.type){aiPending=null;clearTimeout(q.timer);q.resolve(m.result&&typeof m.result==='object'?m.result:{ok:false,code:'AI_RESPONSE_INVALID'});}return;}
     if(m.type==='admin_pin_status'){if(pinSupported)onAdminPin?.(m);return;}
     if(m.type==='friend_removed'||m.type==='friend_remove_result'){if(removalSupported)await onFriendEvent?.(m);return;}
     if(m.type==='lookup'){const pending=lookups.get(m.number);if(pending){lookups.delete(m.number);clearTimeout(pending.timer);if(idOK(m.id))setPresence(m.id,!!m.online);pending.resolve(idOK(m.id)?{id:m.id,online:!!m.online}:null);onUpdate?.();}return;}
@@ -70,8 +72,19 @@ function create({profile,feedActive=()=>false,onPacket,onUpdate,onFriendOnline,o
   if(ws&&(socketReservation!==key||verified))shutdown();
   if(!ws)connect();
  }
+ function coachRequest(type,report){
+  if(!ready||!feedActive()||!aiSupported)return Promise.resolve({ok:false,code:'AI_NOT_CONNECTED'});
+  if(aiPending)return Promise.resolve({ok:false,code:'AI_BUSY'});
+  const request=uid(),packet={type,request,...(type==='ai_coach'?{consent:true,report}:{})};
+  if(JSON.stringify(packet).length>10000)return Promise.resolve({ok:false,code:'UNSUPPORTED_REPORT'});
+  return new Promise(resolve=>{const timer=setTimeout(()=>{if(aiPending?.request===request){aiPending=null;resolve({ok:false,code:'AI_TIMEOUT'});}},type==='ai_coach'?190000:10000);
+   aiPending={request,replyType:type==='ai_coach'?'ai_coach_result':'ai_coach_status_result',resolve,timer};
+   if(!send(packet)){clearTimeout(timer);aiPending=null;resolve({ok:false,code:'AI_NOT_CONNECTED'});}
+  });
+ }
+ coachBridge=Object.freeze({connected:()=>ready&&aiSupported&&feedActive(),session:()=>ready&&aiSupported&&feedActive()?pinEpoch:null,status:()=>coachRequest('ai_coach_status'),generate:report=>coachRequest('ai_coach',report)});
  window.addEventListener('pagehide',()=>{stopped=true;shutdown();});
  return {setEnabled,reservationReady,tick,pinSupported:()=>ready&&pinSupported,pinHoldSupported:()=>ready&&pinHoldSupported,pinHold:()=>ready&&pinHoldSupported&&send({type:'admin_pin_hold',diag:1,consentVersion:'2026-11-30.3'}),pinContext:()=>enabled&&profile()?.registry?.id?profile().registry.id:null,pinSession:()=>ready?pinEpoch:null,pinSample:position=>ready&&pinSupported&&send({type:'admin_pin_sample',position,diag:1,consentVersion:'2026-11-30.3'}),removalSupported:()=>ready&&removalSupported,removeFriend:(x)=>ready&&removalSupported&&send({type:'friend_remove',to:x.peer,event:x.id,relationship:x.relationship??null}),ackRemoval:(x)=>ready&&removalSupported&&send({type:'friend_remove_ack',from:x.from,event:x.event}),feedChanged:()=>{if(enabled)requireFeed();},lookup,ensure,transmit,online:id=>ready&&online.has(id),ready:()=>ready,status:()=>status,closePeer:id=>drop(peers.get(id)),refresh:()=>{if(!lastPresence)presenceCursor=0;},retry:(id,number)=>{if(!ready||!idOK(id)||!online.has(id)||Date.now()-(peerAttempts.get(id)||0)<30000)return false;drop(peers.get(id));ensure(id,number);return true;},connected:id=>peers.get(id)?.ch?.readyState==='open',diagnostic:id=>diagnostics.get(id)||(online.has(id)?'Online · waiting for direct P2P':'Waiting for peer online')};
 }
-Object.defineProperty(globalThis,'__frontvexCommunication',{value:Object.freeze({create}),writable:false,configurable:false});
+Object.defineProperty(globalThis,'__frontvexCommunication',{value:Object.freeze({create,coach:()=>coachBridge}),writable:false,configurable:false});
 })();
