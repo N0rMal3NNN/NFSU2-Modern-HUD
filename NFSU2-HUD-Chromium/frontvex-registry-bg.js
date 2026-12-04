@@ -94,6 +94,7 @@ async function poll(msg,tabId){
 }
 chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
   if(sender.id!==chrome.runtime.id)return;
+  // Recovery and backup handlers enforce the original extension-page and origin boundaries.
   if(fvxRecovery.handle(msg,sender,reply))return true;
   if(fvxBackup.handle(msg,sender,reply))return true;
   if(!Number.isInteger(sender.tab?.id))return;
@@ -102,8 +103,8 @@ chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
   if(game&&msg?.type==='frontvex-registry-diagnostic-v1'){(async()=>{const result={ok:false,challenge:'NOT_CHECKED',privacy:'NOT_CHECKED'};try{await challenge();result.challenge='OK';}catch(e){result.challenge=failure(e).code;}try{await post('/v1/privacy',{});result.privacy='UNEXPECTED_RESPONSE';}catch(e){result.privacy=failure(e).code;}result.ok=result.challenge==='OK';return result;})().then(reply,()=>reply({ok:false}));return true;}
   if(game&&msg?.type==='frontvex-character-assets-v1'){fvxCharacterAssets.handle(msg).then(reply,e=>reply({ok:false,error:String(e?.message||'Storage error').slice(0,160)}));return true;}
   if(game&&msg?.type==='frontvex-resources-cache-v1'){fvxResources.snapshot().then(reply,()=>reply({ok:false}));return true;}
-  if(game&&msg?.type==='frontvex-resources-sync-v1'){fvxResources.synchronize(msg.force===true).then(reply,()=>reply({ok:false}));return true;}
-  if(game&&msg?.type==='frontvex-update-check-v1'){fvxUpdate.check(msg.manual===true).then(reply,()=>reply({ok:false}));return true;}
+  if(game&&msg?.type==='frontvex-resources-sync-v1'){fvxResources.synchronize(msg.manual===true).then(reply,()=>reply({ok:false}));return true;}
+  if(game&&msg?.type==='frontvex-update-check-v1'){fvxUpdate.check(msg.manual===true).then(reply,()=>reply({ok:false,installed:chrome.runtime.getManifest().version}));return true;}
   if(game&&msg?.type==='frontvex-update-open-v1'){fvxUpdate.open(msg.which).then(reply,()=>reply({ok:false}));return true;}
   const auth=sender.frameId>0&&typeof sender.documentId==='string'&&url.origin===AUTH&&url.pathname==='/register';
   if(auth&&msg?.type==='frontvex-auth-ready-v4'){
