@@ -63,7 +63,7 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 ## v0.12.8.20 — Communication & Responsive Display Update
 
-**Release date: December 4, 2026 (planned)**
+**Released: December 4, 2026**
 
 - **P2P Split Communication:** stays connected in the Garage, Main Menu and Free Roam without an active Car Feed when the server enables the new protocol. Friends, online presence and notifications remain available; driving services still require Car Feed. Legacy protocol fallback is retained.
 - **Responsive Phone Size:** viewport-based scaling for larger displays, manual range 50–300%, and existing Keep Phone Within Screen limits.
