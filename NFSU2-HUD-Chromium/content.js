@@ -281,7 +281,7 @@
     phoneGlare: true, phoneAnimation: true, phoneScalePct: 100, phoneX: 0, phoneY: 0,
     phoneWallpaper: "aurora", phoneWallFit: "fill", phoneWallDim: 20, phoneTimeFormat: "system", phoneHomeRows: "auto", phoneIconSize: 100, phoneWeatherScale: 100,
     // v0.11.31 phone position + sunlight on the phone (both default to the old behaviour / OFF)
-    phonePlacement: "hands", phoneCornerX: 0, phoneCornerY: 0, phoneCornerAvoid: true, phoneSunlight: false, phoneSunStrength: "normal",
+    phonePlacement: "hands", phoneCornerX: 0, phoneCornerY: 0, phoneCornerAvoid: true, phoneKeepOnScreen: true, phoneSunlight: false, phoneSunStrength: "normal",
     // v0.11.32 hybrid 3D phone (default: the flat art phone)
     phoneRender: "2d", phoneRotateMode: "right", phoneRotateKey: "Shift", phoneTheme: "default",
     // v0.11.30 Pin Markers (default OFF)
@@ -347,7 +347,7 @@
   });
   const SHORTCUT_KEYS = Object.keys(Hotkeys.DEFAULTS);
   const allowedPositions = new Set(["bottom-right", "bottom-left", "top-right", "top-left"]);
-  const boolKeys = ["interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
+  const boolKeys = ["interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
   const WSH_RAIN_RANGES={interiorRainAudioVolume:[0,100],windshieldDryingSpeed:[25,200],windshieldRainIntensity:[0,150],windshieldRainSize:[40,200],windshieldRainOpacity:[0,100],windshieldRainFlow:[0,250],windshieldRainLife:[25,200],windshieldRainMargin:[0,20],windshieldRainFps:[15,60],windshieldRainSearch:[1,13]};
   const WSH_PCT_KEYS = ["windshieldReflPct","windshieldDustPct","windshieldWiperPct","windshieldSunPct","windshieldCracksPct","windshieldLimpPct","windshieldClearZonePct"];
   const WSH_KEYS = ["windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldEnabled","windshieldReflEnabled","windshieldDustEnabled","windshieldWiperEnabled","windshieldSunEnabled",...WSH_PCT_KEYS,"windshieldHitDv","windshieldFadeSeconds","windshieldSunColor"];
@@ -737,7 +737,7 @@
     if (key === "phoneSunStrength") return ["subtle", "normal", "strong"].includes(val) ? val : DEFAULTS[key];
     if (key === "phoneCornerX") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -1500, 1500) : DEFAULTS[key];
     if (key === "phoneCornerY") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -800, 1000) : DEFAULTS[key];
-    if (key === "phoneScalePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), 50, 160) : DEFAULTS[key];
+    if (key === "phoneScalePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), 50, 300) : DEFAULTS[key];
     if (key === "phoneX") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -1500, 1500) : DEFAULTS[key];
     if (key === "phoneY") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -800, 1000) : DEFAULTS[key];
     if (key === "skinThemes") return thSerialize(thClean(val));
@@ -3642,7 +3642,8 @@
       .panel.menu-single-page .sections-grid > fieldset{display:block;max-width:660px;}
       .panel.in-phone.menu-single-page .sections-grid > fieldset{max-width:none;}
       /* Phone app navigation stays directly under the title; the scrollport starts below the title. */
-      .fv-sub .mc-tabs,.fv-sub .fc-nav{position:sticky;top:0;z-index:5;background:#0d1820;padding:8px 0 6px;margin:0 0 6px;flex-shrink:0;box-shadow:0 3px 0 #0d1820;}
+      .fv-sub .fc-nav{position:sticky;top:0;z-index:5;background:#0d1820;padding:8px 0 6px;margin:0 0 6px;flex-shrink:0;box-shadow:0 3px 0 #0d1820;}
+      .fv-sub .mc-tabs{position:sticky;top:0;z-index:5;background:none;padding:0;margin:0 0 6px;flex-shrink:0;box-shadow:none;}
 
 
       input:disabled {opacity:.4;cursor:not-allowed;}
@@ -3822,6 +3823,7 @@
       .fv-mycar h3{font-size:14px;color:#e0f5f2;margin:14px 0 8px;}.fv-mycar p{margin:6px 0;color:#b6ced4;font-size:12px;line-height:1.4}.fv-mycar .line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:7px 0;border-bottom:1px solid #ffffff14;font-size:12px}.fv-mycar .line span{color:#b6ced4}.fv-mycar .line b{color:#f3ffff;text-align:right;font-variant-numeric:tabular-nums}.fv-mycar button.fc-btn{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid #438b81;background:#184f48;color:#e5fff8;font-weight:700}.fv-mycar button:disabled{opacity:.5}.fv-mycar [hidden]{display:none!important}.fv-mycar select{width:100%;margin:4px 0 8px;} .fv-mycar .mc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.fv-mycar .mc-tabs button{font:700 11px/1.25 system-ui,sans-serif;min-width:0;white-space:normal;padding:9px 4px;border:1px solid #ffffff30;border-radius:9px;background:#162c36;color:#bad1d8;cursor:pointer}.fv-mycar .mc-tabs button[aria-selected="true"]{background:#18584f;border-color:#58c8b5;color:#e5fff8}.fv-mycar .mc-danger{color:#ffc3c3!important;border-color:#9c5555!important;background:#502b30!important}.fv-mycar .mc-switch{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:12px;color:#cde9ea}
       .ph-screen [data-app="updates"]{--c1:#58c9e8;--c2:#2864bc;}
       .fvx-update .fvx-update-hero{text-align:center;padding:16px 0 12px;}
+      .fvx-update-help{margin:10px 0;padding:10px;border:1px solid #53778a;border-radius:10px;background:#152b3b;color:#eefaff;line-height:1.5}.fvx-update-help summary{cursor:pointer;font-weight:650;padding:4px;color:#a7ecf3}.fvx-update-help ol{padding-left:20px;margin:8px 0}.fvx-update-help li{margin:7px 0}.fvx-update-warning{padding:10px;border:1px solid #b68b50;border-radius:7px;background:#342c22;color:#ffda91}.fvx-update-warning p{margin:6px 0;overflow-wrap:anywhere}
       .fvx-update-hero svg{display:block;margin:0 auto 10px;width:44px;height:44px;fill:none;stroke:#78ddeb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
       .fvx-update-hero h3{margin:0 0 8px;font-size:18px;color:#e8f8ff;}.fvx-update-hero p{margin:0;color:#b5cdd9;}
       .ph-screen .fvx-update button.fc-btn{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid #53778a;background:#203c50;color:#eefaff;cursor:pointer;font:600 13px system-ui,sans-serif;}
@@ -3959,7 +3961,7 @@
 
       .fv-sub[hidden],.fv-sec[hidden]{display:none;}
       .fv-sub > .fv-sec:not(.fv-mycar):not(.fc-root){padding-top:10px;}
-      .fv-sub .fv-mycar > .mc-tabs{margin:0 0 6px;}
+      .fv-sub .fv-mycar > .mc-tabs{margin:8px 0 6px;}
       .panel.in-phone .menu-section-nav{top:0;}
       .ck-face{display:block;width:196px;height:196px;margin:4px auto 12px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));}
       .ck-digital{text-align:center;font:300 42px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
@@ -4138,7 +4140,7 @@
       </fieldset>
       <fieldset><legend>Phone Menu — Size &amp; Position</legend>
         <div class="space" style="margin-top:10px"><label for="phoneScalePct">Phone size</label><b class="value" id="phoneScalePctValue">100%</b></div>
-        <input id="phoneScalePct" type="range" min="50" max="160" step="1">
+        <input id="phoneScalePct" type="range" min="50" max="300" step="1"><div class="help">Size follows the game viewport automatically. Adjust 50–300% of the responsive base; Keep within screen limits the actual size.</div><label class="line"><input type="checkbox" id="phoneKeepOnScreen"> Keep phone within screen</label>
         <div id="phonePosHands">
         <div class="space"><label for="phoneX">Move horizontally (X)</label><input id="phoneXNumber" type="number" min="-1500" max="1500" step="1"></div>
         <input id="phoneX" type="range" min="-700" max="700" step="1">
@@ -4811,7 +4813,7 @@
                   <section class="fv-sec fvx-update" data-sub="updates" id="fvUpdates" hidden>
                     <div class="fvx-update-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><h3 data-update="title" role="status">Checking for updates…</h3><p data-update="description"></p></div>
                     <dl class="wxp-list"><div><dt>Installed version</dt><dd data-update="installed">—</dd></div><div><dt>Latest version</dt><dd data-update="latest">—</dd></div><div><dt>Release date</dt><dd data-update="date">—</dd></div><div><dt>Last checked</dt><dd data-update="checked">—</dd></div><div><dt>Platform</dt><dd>Desktop Chromium</dd></div><div><dt>Channel</dt><dd>Public BETA</dd></div></dl>
-                    <button type="button" class="fc-btn fvx-update-primary" data-update="download" hidden>Download Update</button><button type="button" class="fc-btn" data-update="notes">What's New</button><button type="button" class="fc-btn" data-update="check">Check for Updates</button>
+                    <button type="button" class="fc-btn fvx-update-primary" data-update="download" hidden>Download Update</button><button type="button" class="fc-btn" data-update="notes">What's New</button><button type="button" class="fc-btn" data-update="check">Check for Updates</button><details class="fvx-update-help" data-update="help"><summary>How to Update</summary><ol><li>Save your Recovery Key and make a local safety backup before updating.</li><li>Download the latest ZIP from the official GitHub repository.</li><li>Close all game tabs. Extract the ZIP into your existing FRONTVEX extension folder, replacing the files. Keep the same folder and browser profile.</li><li>Open <code>chrome://extensions</code> (Chrome) or <code>edge://extensions</code> (Edge). Enable Developer mode if needed, then click <strong>Reload</strong> on your existing FRONTVEX extension.</li><li>Open the game again. Check your version, profile and contacts.</li></ol><div class="fvx-update-warning"><strong>Important — Do not uninstall!</strong><p>Do not click Remove or load the update from a different folder. Removing the extension may erase locally stored identity keys, contacts, settings and reports. A normal in-place update retains the existing extension ID and data.</p><p>Keep your Recovery Key private. A new installation is not an update.</p></div></details>
                     <p class="wxp-note">Update checks use official public release metadata. No automatic code installation.</p>
                   </section>
                   <section class="fv-sec fc-root" data-sub="contacts" id="fvContacts" hidden></section>
@@ -9844,7 +9846,7 @@
   };
   menuResizeGrip.addEventListener("pointerup",finishResize);
   menuResizeGrip.addEventListener("pointercancel",finishResize);
-  window.addEventListener("resize",()=>{if(menuOpen){phoneRefresh();applyMenuPlacement();syncHudOffsetControls();}},{passive:true});
+  window.addEventListener("resize",()=>{if(menuOpen){phoneRefresh();applyMenuPlacement();syncHudOffsetControls();}},{passive:true});document.addEventListener("fullscreenchange",()=>{if(menuOpen)phoneLayoutSoon();});
   mget("damageReset").addEventListener("click",()=>resetDamage({preserveCounters:true}));
 
   // ===================== v0.11.30 shared View Feed link =====================
@@ -9920,7 +9922,8 @@
     return {caseW,fw,bz,topX,botX,sbh,homeH,barH,R,ring,bw:PH_W+2*ring,bh:PH_H+2*ring+topX+botX,
       rc:R+caseW,rf:R,rb:Math.max(8,R-fw),rs:Math.max(8,R-fw-bz+4)};
   }
-  const phoneFit=d=>Math.min(1,(innerHeight-6)/(d.bh+PH_LIFT),(innerWidth-10)/d.bw);
+  const phoneViewportScale=()=>Math.max(1,Math.min(innerWidth/1920,innerHeight/1080));
+  const phoneFit=d=>Math.min(phoneViewportScale(),(innerHeight-6)/(d.bh+PH_LIFT),(innerWidth-10)/d.bw);
   // ---- v0.11.31 phone position: "hands" (held in the hands, centred) or "corner" (rises at the right edge beside the speedometer, GTA 5 style) ----
   const PH_CORNER_H=.55,PH_CORNER_MIN=.42,PH_CORNER_M=18,PH_CORNER_B=14,PH_CORNER_GAP=12;
   const phoneCorner=()=>settings.phonePlacement==="corner";
@@ -9930,10 +9933,11 @@
   const phoneFits=()=>{const d=phoneDims();return phoneCorner()?phoneBaseScale(d)>=PH_CORNER_MIN:phoneFit(d)>=PH_MIN_FIT;};
   const phoneNum=v=>Math.round(v*10)/10+"px";
   function phonePosition(d,s){
-    const corner=phoneCorner(),sc=phoneBaseScale(d)*s.phoneScalePct/100;
+    const corner=phoneCorner(),requested=phoneBaseScale(d)*s.phoneScalePct/100,sc=s.phoneKeepOnScreen?Math.min(requested,Math.max(.01,(innerWidth-10)/d.bw),Math.max(.01,(innerHeight-10)/d.bh)):requested;
+    function bound(tx,ty,lift){if(!s.phoneKeepOnScreen)return {tx,ty};const half=d.bw*sc/2;return {tx:clamp(tx,5+half-innerWidth/2,innerWidth/2-5-half),ty:clamp(ty,5-innerHeight+(d.bh+lift)*sc,lift*sc-5)};}
     if(!corner){
       phoneBase.tx=0;phoneBase.ty=0;
-      return {corner:false,sc,tx:s.phoneX,ty:s.phoneY,lift:PH_LIFT,off:Math.ceil((d.bh+PH_LIFT)*sc+80)};
+      return {corner:false,sc,...bound(s.phoneX,s.phoneY,PH_LIFT),lift:PH_LIFT,off:Math.ceil((d.bh+PH_LIFT)*sc+80)};
     }
     const pw=d.bw*sc,ph=d.bh*sc;
     let right=innerWidth-PH_CORNER_M,bottom=innerHeight-PH_CORNER_B;       // right / bottom edge of the phone, in window pixels
@@ -9949,7 +9953,7 @@
     }
     phoneBase.tx=right-pw/2-innerWidth/2;phoneBase.ty=bottom-innerHeight;
     const cy=s.phoneCornerY;
-    return {corner:true,sc,tx:phoneBase.tx+s.phoneCornerX,ty:phoneBase.ty+cy,lift:0,off:Math.ceil(ph+(innerHeight-bottom-cy)+40)};
+    return {corner:true,sc,...bound(phoneBase.tx+s.phoneCornerX,phoneBase.ty+cy,0),lift:0,off:Math.ceil(ph+(innerHeight-bottom-cy)+40)};
   }
   let phoneLayoutRaf=0;
   function phoneLayoutSoon(){
@@ -10709,7 +10713,7 @@ void main(){
   const fvLogoNode=fvBarIco.firstElementChild;
   const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen});
   const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
-  globalThis.__frontvexSmartNav.mount(mget("fvMyCar").querySelector(".mc-tabs"));
+  // My Car uses its own simplified visible navigation; Racing retains SmartNav.
   const racingIcon=fvHomeEl.querySelector('.fv-app[data-app="racing"]');
   const racingBadge=document.createElement('span');racingBadge.className='fv-notification-badge';racingBadge.hidden=true;racingBadge.setAttribute('aria-hidden','true');racingIcon?.querySelector('.fv-ico')?.append(racingBadge);
   function racingInviteCount(n){racingBadge.hidden=!n;racingBadge.textContent=n?String(n):'';racingIcon?.setAttribute('aria-label','Racing'+(n?' · '+n+' pending invitations':''));}
@@ -10726,6 +10730,7 @@ void main(){
     isVisible:()=>phoneActive&&menuOpen&&(fvView==="messages"||fvView==="contacts"),
     compactHelp,
     carFeedActive:()=>fvCarFeedGate.active(),
+    splitCommunicationTest:true,
     adminPin:fvAdminPin,
     openMessages:id=>{fvGo("messages");void fvContacts.open("messages",id);},
     onPolicyRequired:()=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}if(document.hidden)return;if(settings.menuStyle==='phone'&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo('contacts');}else showSaveToast('FRONTVEX online services locked — open Contacts to review Rules & Privacy',true);};setTimeout(reopen,0);},
@@ -11374,16 +11379,16 @@ void main(){
     if(!phoneActive||event.button!==0)return;
     if(event.target.closest&&event.target.closest("button,input,select,textarea"))return;
     event.preventDefault();event.stopPropagation();
-    const pk=phoneKeys();
-    phoneDrag={id:event.pointerId,x:event.clientX,y:event.clientY,kx:pk[0],ky:pk[1],sx:settings[pk[0]],sy:settings[pk[1]],el:event.currentTarget};
+    const pk=phoneKeys(),pos=phonePosition(phoneDims(),settings);
+    phoneDrag={id:event.pointerId,x:event.clientX,y:event.clientY,kx:pk[0],ky:pk[1],sx:pos.tx-phoneBase.tx,sy:pos.ty-phoneBase.ty,el:event.currentTarget};
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function phoneDragMove(event){
     if(!phoneDrag||event.pointerId!==phoneDrag.id)return;
     event.preventDefault();
     const x=clamp(Math.round(phoneDrag.sx+event.clientX-phoneDrag.x),-1500,1500),y=clamp(Math.round(phoneDrag.sy+event.clientY-phoneDrag.y),-800,1000);
-    phRig.style.setProperty("--tx",phoneNum(phoneBase.tx+x));phRig.style.setProperty("--ty",phoneNum(phoneBase.ty+y));
-    phoneDrag.nx=x;phoneDrag.ny=y;
+    const pos=phonePosition(phoneDims(),{...settings,[phoneDrag.kx]:x,[phoneDrag.ky]:y});phRig.style.setProperty("--tx",phoneNum(pos.tx));phRig.style.setProperty("--ty",phoneNum(pos.ty));
+    phoneDrag.nx=Math.round(pos.tx-phoneBase.tx);phoneDrag.ny=Math.round(pos.ty-phoneBase.ty);
   }
   function phoneDragEnd(event){
     if(!phoneDrag||event.pointerId!==phoneDrag.id)return;
@@ -11397,7 +11402,7 @@ void main(){
     });
     el.addEventListener("pointermove",phoneDragMove);
     el.addEventListener("pointerup",phoneDragEnd);
-    el.addEventListener("pointercancel",phoneDragEnd);
+    el.addEventListener("pointercancel",phoneDragEnd);el.addEventListener("lostpointercapture",phoneDragEnd);
   }
   // Page Up / Page Down scroll the menu (never the game) while it is open and no text field has the focus.
   window.addEventListener("keydown",event=>{
@@ -11956,11 +11961,11 @@ void main(){
   // The closed shadow root retargets page-level keyboard events to menuHost.
   // Read the real focused control here, instead of exposing the private root.
   function menuHasKeyboardInput() {
-    return menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && (isInput(menuShadow.activeElement)||globalThis.FrontvexCharactersIsEditing?.());
+    return globalThis.FrontvexCoachWindow?.isOpen()===true || (menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && (isInput(menuShadow.activeElement)||globalThis.FrontvexCharactersIsEditing?.()));
   }
   throttleGuard?.setMenuKeyboardGuard({
     isEditing:menuHasKeyboardInput,
-    onEscape:()=>helpDialog.open?closeHelpPopup():globalThis.__frontvexSmartNav.closeAll(true)||toggleMenu(false)
+    onEscape:()=>globalThis.FrontvexCoachWindow?.closeActive()|| (helpDialog.open?closeHelpPopup():globalThis.__frontvexSmartNav.closeAll(true)||toggleMenu(false))
   });
   const saveToast=document.createElement("div");
   saveToast.id="nfsu2-modern-hud-save-toast";
@@ -12025,6 +12030,7 @@ void main(){
     });
   }
   function handleShortcut(event) {
+    if(event.key==="Escape"&&globalThis.FrontvexCoachWindow?.closeActive()){event.preventDefault();event.stopImmediatePropagation();return;}
     if (shortcutCaptureAction) {
       if(event.repeat)return;
       if(event.code==="Escape"){
@@ -12388,7 +12394,7 @@ void main(){
     const m = event.data;
     if (!m || typeof m !== "object") return;
     if (m.nfsu2 === "feed-ready") {feedReady = true; return;}
-    if(m.nfsu2==="car"){fvCarFeedGate.observe(m);try{fvAdminPin.feed(m);}catch(e){console.warn("[FRONTVEX PIN] Car Feed handler",e?.name||"Error");}if(m.car!==true)fvContacts.feedChanged();}
+    if(m.nfsu2==="car"){const hadFeed=fvCarFeedGate.active();fvCarFeedGate.observe(m);if(hadFeed!==fvCarFeedGate.active()||m.car!==true)fvContacts.feedChanged();try{fvAdminPin.feed(m);}catch(e){console.warn("[FRONTVEX PIN] Car Feed handler",e?.name||"Error");}}
     if(m.nfsu2==="car"){try{fvRacing.feed(m,readCarIdentity(m));}catch(_racingError){/* Isolate Racing. */}}
     if(m.nfsu2==="car"){try{fvMyCar.feed(m,readCarIdentity(m));}catch(_myCarError){/* My Car must not interrupt the main HUD. */}}
     if (m.nfsu2 !== "car" || m.car !== true || m.state?.driving === false) {

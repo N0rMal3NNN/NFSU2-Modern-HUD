@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "NFSU2.xyz Modern HUD \u2014 Public BETA",
-  "version": "0.12.8.12",
-  "description": "FRONTVEX Public \u00b7 v0.12.8.12 3D Characters RC",
+  "name": "FRONTVEX NFSU2 Modern HUD",
+  "version": "0.12.8.20",
+  "description": "FRONTVEX community gaming companion for NFSU2.xyz. HUD, contacts, driving analysis and racing.",
   "permissions": [
     "storage"
   ],
   "action": {
-    "default_title": "NFSU2 Modern HUD \u2014 settings",
+    "default_title": "FRONTVEX NFSU2 Modern HUD",
     "default_popup": "popup.html"
   },
   "content_scripts": [
@@ -38,6 +38,19 @@
         "frontvex-contacts.js",
         "frontvex-updates.js",
         "frontvex-driving-stats.js",
+        "frontvex-driving-coach.js",
+        "frontvex-coach-memory.js",
+        "frontvex-custom-coach.js",
+        "frontvex-coach-map.js",
+        "frontvex-coach-window.js",
+        "frontvex-vehicle-reference.js",
+        "frontvex-vehicle-intelligence.js",
+        "frontvex-coach-tuning.js",
+        "frontvex-coach-comparison.js",
+        "frontvex-coach-insights.js",
+        "frontvex-coach-contract-v2.js",
+        "frontvex-coach-advanced-v2.js",
+        "frontvex-coach-ui.js",
         "frontvex-mycar.js",
         "frontvex-racing-phase2.js",
         "frontvex-racing.js",
@@ -87,5 +100,6 @@
   ],
   "background": {
     "service_worker": "frontvex-registry-bg.js"
-  }
+  },
+  "version_name": "0.12.8.20 Public BETA"
 }
