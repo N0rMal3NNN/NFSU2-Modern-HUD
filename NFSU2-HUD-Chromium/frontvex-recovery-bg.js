@@ -1,4 +1,4 @@
-/* STAGING recovery. Secrets are accepted only from the extension-origin account page. */
+/* Account recovery. Secrets are accepted only from the extension-origin account page. */
 const fvxRecovery=(()=>{
  const KEY='frontvexRecoveryPendingV1',PROFILE='nfsu2FrontvexContactsV1';
  const secretOK=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);

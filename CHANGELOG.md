@@ -1,8 +1,19 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.19 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.20 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.20 — Communication & Responsive Display Update
+
+**Release date: December 4, 2026 (planned)**
+
+- **P2P Split Communication:** stays connected in the Garage, Main Menu and Free Roam without an active Car Feed when the server enables the new protocol. Friends, online presence and notifications remain available; driving services still require Car Feed. Legacy protocol fallback is retained.
+- **Responsive Phone Size:** viewport-based scaling for larger displays, manual range 50–300%, and existing Keep Phone Within Screen limits.
+- **Version label:** corrected the Chromium extension and popup version labels.
+- **Privacy:** direct P2P messages remain without server-side message storage. Existing registration and privacy requirements apply.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.20.md) · [Installation & update guide](INSTALLATION.md). Online services remain experimental; mobile Userscript BETA 5 is unchanged.
 
 ## v0.12.8.19 — Driving Coach & Advanced AI Public LIVE BETA
 

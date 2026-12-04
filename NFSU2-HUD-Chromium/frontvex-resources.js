@@ -1,4 +1,4 @@
-/* STAGING data-only resource synchronization. Runs independently of phone/HUD UI. */
+/* Public data-only resource synchronization. Runs independently of phone/HUD UI. */
 (()=>{'use strict';if(window.top!==window)return;
  const PERIOD=60*60*1000,RETRY=[300000,600000,900000,1800000,3600000];
  let state={version:'bundled',assets:{},source:'bundled',checked:0},busy=null,timer=0,next=0,failures=0,lastError='',lastDownloaded=0;const listeners=new Set();

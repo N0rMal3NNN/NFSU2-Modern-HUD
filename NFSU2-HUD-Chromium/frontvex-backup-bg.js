@@ -1,4 +1,4 @@
-/* Opt-in STAGING backup. Only the extension-origin page can send or restore data. */
+/* Opt-in Account backup. Only the extension-origin page can send or restore data. */
 const fvxBackup=(()=>{
  const MAX=256*1024,ACTIVE='nfsu2HudActiveSettingsV2',PROFILE='nfsu2FrontvexContactsV1';
  const fixed=new Set([ACTIVE,'nfsu2HudProfilesV1','nfsu2HudCarStyleLinksV1','nfsu2HudOdometersV2','nfsu2HudOdometersV3','nfsu2HudSelectedCarV1','nfsu2MyCarJumpHudV1','nfsu2MyCarPerformanceHUDV1']);
