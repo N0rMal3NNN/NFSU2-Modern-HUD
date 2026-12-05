@@ -1,0 +1,9 @@
+FRONTVEX — Security Policy · 2026-11-30.3
+
+17 · Security incidents & limitation of liability
+FRONTVEX uses technical and organizational security measures intended to protect user information against unauthorized access, disclosure, alteration and misuse. No online service can guarantee absolute security or complete protection against cyberattacks, malicious third-party activity, software vulnerabilities or unforeseen security incidents.
+FRONTVEX is not liable for damages resulting from circumstances beyond its reasonable control, to the extent permitted by applicable law. Nothing in these rules excludes or limits liability or user rights that cannot lawfully be excluded or limited.
+If a security incident occurs, FRONTVEX will take appropriate steps to investigate, contain and mitigate it, and notify affected users and relevant authorities where legally required. Report suspected security vulnerabilities or incidents privately to contact@frontvex.com; do not access, copy or disclose other users’ information.
+
+Security reporting
+Report suspected vulnerabilities privately to contact@frontvex.com with a minimal description and steps to reproduce using your own account or authorized test data. Do not access, retain or disclose other users’ information, disrupt services or test accounts without permission.

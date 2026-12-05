@@ -1,0 +1,25 @@
+FRONTVEX — Third-party 3D asset credits
+
+Driver Head — 3D Low Poly Head
+Creator: zakariya el onsri
+Source: https://zakariya-el-onsri.itch.io/3d-low-poly-head
+License: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Source page requests that the asset not be offered for sale. FRONTVEX distributes this asset free of charge.
+Changes: rendering integration and positioning/calibration.
+
+Passenger 3D — Contemplation in Pink
+Creator: restore50
+Source: https://sketchfab.com/3d-models/contemplation-in-pink-0e48f24bf558457196fb3e7babbc0327
+License: CC BY 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Source labels the model AI-generated.
+Changes: rendering integration and positioning/calibration; transport split into two parts, reconstructed without changing the model bytes.
+
+Passenger 3D Animation — Green Shirt Girl Sitting
+Creator: technowizardsfll
+Source: https://skfb.ly/oNyE9
+License: CC BY 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Changes: GLB conversion, baked/quantized animation data, adjustable playback speed and positioning/calibration.
+
+Third-party asset licenses are separate from the FRONTVEX software license. No creator endorsement is implied. Preserve attribution and modification notices when redistributing CC BY assets. Licenses are supplied in this directory.
+
+Source and license evidence supplied by project maintainer on 2026-11-30. Source pages not all independently accessible.
