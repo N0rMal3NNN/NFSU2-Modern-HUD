@@ -1,4 +1,4 @@
-/* NFSU2 Modern HUD v0.12.8.3 LIVE — Rules & Privacy notice before registration; v0.11.85 — Click Popup Navigation; v0.11.79 — smooth roof rain and drying; v0.11.78.1 — interior roof rain audio; v0.11.77 — independent impact and Limp Mode glass effects; v0.11.76 — BETA: simplified windshield controls and automatic acquisition; v0.11.75 — BETA: compact app section navigation; v0.11.72 — BETA: Dynamic Windshield Engine (automatic cockpit detection, rain and glass effects); v0.11.68.2 — Racing gates, countdown and predictive navigation; v0.11.64.1 — Racing 3D START/FINISH; v0.11.64 — Racing Phase 2; v0.11.63 — Racing Track Creator and manual turbo setup; v0.11.62 — My Car Driving Statistics; v0.11.61 — My Car Performance Monitor; v0.11.60 — Software Update; v0.11.59 — Pin marker management; v0.11.58 — Embedded Frontvex verification; v0.11.52 — Compact help popups and same-tab verification; v0.11.51 — Storage context recovery and HUD selection at top; v0.11.50 — Automatic speedometer by car model and manual HUD by individual Car ID; v0.11.49 — Notification sounds and badges; Contacts app (local profile, friends, requests, messages and privacy settings); v0.11.36 — rounded WebGL keys, shell-integrated rear logo and bottom USB-C; v0.11.35 — rear logo in both themes, transparent Frontvex screen logo, USB-C port, resizable weather card and rounder side buttons; v0.11.34 — transparent Frontvex screen logo and rear branding in both themes; v0.11.33 — manual 360° phone rotation, rear triple camera, Frontvex theme and city-labelled pins; v0.11.32 — optional 3D phone (own WebGL body and case, no hands; the screen stays the live menu; light from the game's sun); v0.11.31 — phone position option (right corner beside the speedometer, GTA 5 style) and optional sunlight on the phone (from the game's View Feed); v0.11.30 — Pin Markers (a key plants speed pins in the world, drawn from the View Feed) and an adjustable icon size on the phone; v0.11.29 — Frontvex phone menu: the settings menu is a phone held in the player's hands (live weather from the game's View Feed, ticking clock, calendar, swipeable home screen, Clock / Calendar / Weather apps); v0.11.26 — the sudden-brake estimate is gone from the tyre lamp (it now only shows real wheel slip; BRAKE is a plain text label); v0.11.25 — Speed Sensation streaks/fog now follow the live Car Feed (independent of the main HUD toggle) + live status line; v0.11.24 — Honda Integra Type R (DC2) and Subaru Impreza RS analogue clusters on a smooth hood frame; Impreza = twin dials with a centre display (gear, nitro, odometer, warning lights) and the TURBO gauge under it; Colors & Materials and a game / real speed scale for both; v0.11.22 — windshield dust also on GRASS (Bayview reports grass as GRASS, the Most Wanted map as DIRT); v0.11.21 — the windshield dust is clearly visible now (tan film + smudges + grains) and the menu shows which surface the game reports under the wheels; v0.11.20 — windshield dust lasts 20 s after the dirt, only the last 5 s fade; v0.11.19 — windshield cracks follow the side of the impact, dust only after driving on DIRT, Colors & Materials for the Honda S2000 style, the Photo/Drone/Skate/Replay auto-hide is removed; v0.11.18 — handbrake lamp follows the game's own handbrake (Car Feed), optional auto-hide in Photo / Drone / Skate / Replay, Honda Integra Type R and Subaru Impreza 2.5 RS added to the car list; v0.11.17 — Drink: the ladder keeps its place when you sober up (a late press while the look fades goes on), Honda S2000 added to the car list; v0.11.16 — Honda S2000 (AP1) digital-cluster HUD style (LED bar tachometer, 7-segment speed, odometer + TRIP A); v0.11.15 — Drink ladder fix: drink 3 is a sip with the drunk look + the police warning, the messages follow the drunk look; v0.11.14 — Drink (a bottle of beer or whisky in a gloved hand, police warning, drunk look and optional controls effect; default OFF); v0.11.10 — per-style whole-HUD X/Y and live-only standalone indicators; v0.11.9 — native menu keyboard input protection; v0.11.8 — independent windshield collision detection; v0.11.7 — multi-wheel Car Feed slip confirmation; v0.11.6 — further stricter tyre slip detection; v0.11.5 — stricter tyre slip detection; v0.11.4 — Cigarette (3D, forward-pointing, with ember glow + animated smoke; position / size / smoke / puff / speed lean / behind or in front of the HUD); v0.11.3 — Helmet View: second 3D model 'Open-Face Sport' + model selector, 'Opening size 100%' is drawn 5 % larger; v0.11.2 — Helmet View (two 3D-shaded helmets: GT Full-Face / Open-Face Sport; behind the HUD or in front of it (covers part of it); optional shake on impact); v0.11.1 — Windshield glass: custom sun-strip colour, varied cracks (line / star / web), new defaults (OFF); v0.11.0 — Windshield glass (wiper marks, sun strip, impact cracks, Limp shatter); v0.10.8 — TYRES lamp needs 5 % more spin/slide; Chromium-only (Chrome, Edge, Brave, Opera, Vivaldi); v0.10.7 — RX-7 four icons 2+2 around the RPM dial; numerals never sit on a tick; status lamps instead of TYRES/ENGINE/SUSP/HAND captions (GT-R, Corolla); Civic linear warning row + code names; adjustable blue fog; irregular engine misfire / impact idle reset simulation; official read-only Car Feed HUD.
+/* FRONTVEX NFSU2 Modern HUD v0.12.8.21 Public BETA — public feature port.
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -239,7 +239,74 @@
     gold:     {name:"Gold Edition",   frame:"normal", material:"gold",      body:"#D9B25F", bezel:"#0A0806", accent:"#F2D58A", case:"none",   cutout:"notch"},
     leather:  {name:"Leather Folio",  frame:"thick",  material:"leather",   body:"#6B3F26", bezel:"#080605", accent:"#D9A066", case:"bumper", cutout:"notch"}
   });
-  const DEFAULTS = Object.freeze({
+  const LAPTOP_DESIGNS = Object.freeze({
+    lap_graphite:{name:"Graphite Pro",frame:"normal",material:"matte",body:"#292D35",bezel:"#080A0E",accent:"#B8C4D0"},
+    lap_silver:{name:"Silver Studio",frame:"slim",material:"aluminium",body:"#B5BDC7",bezel:"#12151B",accent:"#E2E8EF"},
+    lap_carbon:{name:"Carbon Business",frame:"slim",material:"carbon",body:"#25282D",bezel:"#090B0F",accent:"#BFC7D1"},
+    lap_racer:{name:"Racing Black",frame:"thick",material:"matte",body:"#171C25",bezel:"#090C12",accent:"#ED4555"},
+    lap_ice:{name:"Ice Blue",frame:"slim",material:"aluminium",body:"#647C90",bezel:"#101721",accent:"#72D4DD"},
+    lap_bronze:{name:"Bronze Executive",frame:"normal",material:"aluminium",body:"#8C7462",bezel:"#13100E",accent:"#DDBB8C"}
+  });
+  const deviceDensity = s=>({standard:1,hd:1.5,fhd:2,qhd:2.667})[s.phoneDisplayQuality]||1.5;
+  // v0.12.8.26: freeform Home layout in relative workspace units; legacy grid JSON migrates on read.
+  const LAP_HOME_IDS = ["live","weather","mycar","friends","messages","map","racing"];
+  const LAP_HOME_DEF = {live:[1,1,2,3],weather:[3,1,1,3],mycar:[1,4,1,2],friends:[2,4,1,2],messages:[3,4,1,2],map:[1,6,2,3],racing:[3,6,1,3]};
+  const LAP_HOME_MIN = {live:[25,15],weather:[17,15],mycar:[17,12],friends:[17,12],messages:[17,12],map:[18,15],racing:[17,12]};
+  const LAP_HOME_MAX_Y=300;
+  const lapRound=n=>Math.round(n*1000)/1000;
+  function lapHomeParse(val) {
+    let raw={};try{const p=typeof val==="string"&&val?JSON.parse(val):null;if(p&&typeof p==="object"&&!Array.isArray(p))raw=p;}catch(_){}
+    const modern=raw.version===2,o=modern&&raw.cards&&typeof raw.cards==="object"?raw.cards:raw,out={};
+    const num=(v,d)=>typeof v==="number"&&Number.isFinite(v)?v:d;
+    for(const [i,id] of LAP_HOME_IDS.entries()){
+      const d=LAP_HOME_DEF[id],c=o[id]&&typeof o[id]==="object"?o[id]:{},[mw,mh]=LAP_HOME_MIN[id];
+      const old={x:(num(c.x,d[0])-1)*34,y:(num(c.y,d[1])-1)*12.75,w:num(c.w,d[2])*34-2,h:num(c.h,d[3])*12.75-2};
+      const def={x:(d[0]-1)*34,y:(d[1]-1)*12.75,w:d[2]*34-2,h:d[3]*12.75-2};
+      const a=modern?c:old,w=clamp(num(a.w,def.w),mw,100),h=clamp(num(a.h,def.h),mh,100);
+      out[id]={x:lapRound(clamp(num(a.x,def.x),0,100-w)),y:lapRound(clamp(num(a.y,def.y),0,LAP_HOME_MAX_Y-h)),w:lapRound(w),h:lapRound(h),z:clamp(Math.round(num(c.z,i+1)),1,LAP_HOME_IDS.length),v:c.v!==false};
+    }
+    return lapHomeResolve(out);
+  }
+  function lapHomeResolve(L){const R={};for(const id of LAP_HOME_IDS)R[id]={...L[id]};const order=[...LAP_HOME_IDS].sort((a,b)=>R[a].z-R[b].z||LAP_HOME_IDS.indexOf(a)-LAP_HOME_IDS.indexOf(b));order.forEach((id,i)=>R[id].z=i+1);return R;}
+  function lapHomeSerialize(L){return JSON.stringify({version:2,cards:L});}
+  function lapHomeClean(val){const R=lapHomeSerialize(lapHomeParse(val));return R===lapHomeSerialize(lapHomeParse(""))?"":R;}
+  // v0.12.8.27: independent Home layouts; legacy card settings stay untouched.
+  const LAP_SHORTCUTS = {driving:"Driving",status:"Status HUD",cars:"Cars HUD",colors:"Colors",effects:"Effects",mycar:"My Car",racing:"Racing",messages:"Messages",contacts:"Contacts",markers:"Map & Pins",weather:"Weather",calendar:"Calendar",clock:"Clock",profiles:"Profiles",keys:"Shortcuts",wallpaper:"Wallpaper",characters:"3D Characters",sounds:"Sounds",resources:"Resources",phone:"Laptop",updates:"Updates",settings:"Settings",about:"About"};
+  const LAP_SHORTCUT_IDS=Object.keys(LAP_SHORTCUTS).map(k=>"i_"+k);
+  const LAP_ICON_DEFAULT=["mycar","markers","messages","contacts","racing","weather","effects","settings"];
+  const LAP_MIXED_DEFAULT=["mycar","messages","contacts","racing","settings"];
+  function lapHomeMode(){return settings.laptopHomeStyle||"cards";}
+  function lapHomeKey(mode=lapHomeMode()){return mode==="icons"?"laptopHomeIcons":mode==="mixed"?"laptopHomeMixed":"laptopHome";}
+  function lapHomeIds(mode=lapHomeMode()){return mode==="cards"?LAP_HOME_IDS:mode==="icons"?LAP_SHORTCUT_IDS:[...LAP_HOME_IDS,...LAP_SHORTCUT_IDS];}
+  function lapHomeMin(id){return LAP_HOME_MIN[id]||[8,12];}
+  function lapHomeName(id){return LAP_HOME_NAMES[id]||LAP_SHORTCUTS[id.slice(2)]||id;}
+  function lapHomeNewParse(val,mode){
+    if(mode==="cards")return lapHomeParse(val);
+    let raw={};try{const p=JSON.parse(val||"{}");if(p?.version===2&&p.cards&&typeof p.cards==="object")raw=p.cards;}catch(_){}
+    const ids=lapHomeIds(mode),cards=lapHomeParse(""),out={};
+    const preferred=mode==="mixed"?LAP_MIXED_DEFAULT:LAP_ICON_DEFAULT;
+    const ordered=[...preferred,...Object.keys(LAP_SHORTCUTS).filter(k=>!preferred.includes(k))];
+    const num=(v,d)=>typeof v==="number"&&Number.isFinite(v)?v:d;
+    for(const [i,id] of ids.entries()){
+      const icon=id.startsWith("i_"),idx=ordered.indexOf(id.slice(2)),[mw,mh]=lapHomeMin(id);
+      const def=icon?{x:(idx%5)*20+1,y:(mode==="mixed"?39:1)+Math.floor(idx/5)*20,w:18,h:18,z:i+1,v:preferred.includes(id.slice(2))}:{...cards[id],v:["live","weather","map"].includes(id)};
+      const c=raw[id]&&typeof raw[id]==="object"?raw[id]:{},w=clamp(num(c.w,def.w),mw,100),h=clamp(num(c.h,def.h),mh,100);
+      out[id]={x:lapRound(clamp(num(c.x,def.x),0,100-w)),y:lapRound(clamp(num(c.y,def.y),0,LAP_HOME_MAX_Y-h)),w:lapRound(w),h:lapRound(h),z:clamp(Math.round(num(c.z,def.z)),1,ids.length),v:typeof c.v==="boolean"?c.v:def.v};
+    }
+    [...ids].sort((a,b)=>out[a].z-out[b].z||ids.indexOf(a)-ids.indexOf(b)).forEach((id,i)=>out[id].z=i+1);
+    return out;
+  }
+  function lapHomeNewClean(val,mode){const r=lapHomeSerialize(lapHomeNewParse(val,mode));return r===lapHomeSerialize(lapHomeNewParse("",mode))?"":r;}
+  function lapHomeCurrent(){const mode=lapHomeMode();return lapHomeNewParse(settings[lapHomeKey(mode)],mode);}
+  function lapHomeSave(L){changeSetting(lapHomeKey(),lapHomeSerialize(L));}
+  function lapHomeResetMode(){changeSetting(lapHomeKey(),"");}
+  // v0.12.8.22: the phone and the laptop each remember their own look, size and position.
+  // The "phone*" keys always hold the values of the device that is shown; the other device's values wait in "alt_phone*"
+  // and are swapped in when Menu style changes (so every reader of settings.phone* keeps working unchanged).
+  const PHONE_DEV_KEYS = ["phoneDesign","phoneFrame","phoneMaterial","phoneBodyColor","phoneBezelColor","phoneAccentColor","phoneGlare","phoneAnimation","phoneDisplayQuality","phoneBrightness","phoneContrast","phoneSharpUI","phoneHighContrastMap","phoneCutout",
+    "phoneSunlight","phoneSunStrength","phoneTheme","phoneWeatherScale","phoneScalePct","phoneKeepOnScreen","phoneX","phoneY","phonePlacement",
+    "phoneCornerX","phoneCornerY","phoneCornerAvoid","phoneWallFit","phoneWallDim"];
+  const DEFAULTS_BASE = ({
     hudEnabled: true, hudMode: "full", hudStyle: "modern", autoSpeedometer: false, speedUnit: "kmh", speedDepth: "subtle",
     hudPerformanceMode: "balanced", shiftMode: "auto", manualGreenLead: 100,
     shortcutMenu: Hotkeys.DEFAULTS.shortcutMenu, shortcutToggleHud: Hotkeys.DEFAULTS.shortcutToggleHud, shortcutSaveAll: Hotkeys.DEFAULTS.shortcutSaveAll,
@@ -278,13 +345,14 @@
     // v0.11.29 Phone menu (default: the Frontvex phone; the classic panel stays available)
     menuStyle: "phone", phoneDesign: "flagship", phoneFrame: "normal", phoneMaterial: "gloss", phoneBodyColor: "#1D2128", phoneBezelColor: "#04060A", phoneAccentColor: "#C7D0DA",
     phoneCase: "none", phoneCutout: "pill", phoneHands: "gloves", phoneHandMode: "both", phoneGloveColor: "#2E3138", phoneSkinColor: "#D9A57E",
-    phoneGlare: true, phoneAnimation: true, phoneScalePct: 100, phoneX: 0, phoneY: 0,
-    phoneWallpaper: "aurora", phoneWallFit: "fill", phoneWallDim: 20, phoneTimeFormat: "system", phoneHomeRows: "auto", phoneIconSize: 100, phoneWeatherScale: 100,
+    phoneGlare: false, phoneDisplayQuality:"hd", phoneBrightness:100, phoneContrast:100, phoneSharpUI:true, phoneHighContrastMap:true, phoneAnimation: true, phoneScalePct: 100, phoneX: 0, phoneY: 0,
+    phoneWallpaper: "aurora", laptopWallpaper: "aurora", phoneWallFit: "fill", phoneWallDim: 20, phoneTimeFormat: "system", phoneHomeRows: "auto", phoneIconSize: 100, phoneWeatherScale: 100,
     // v0.11.31 phone position + sunlight on the phone (both default to the old behaviour / OFF)
     phonePlacement: "hands", phoneCornerX: 0, phoneCornerY: 0, phoneCornerAvoid: true, phoneKeepOnScreen: true, phoneSunlight: false, phoneSunStrength: "normal",
     // v0.11.32 hybrid 3D phone (default: the flat art phone)
     phoneRender: "2d", phoneRotateMode: "right", phoneRotateKey: "Shift", phoneTheme: "default",
     // v0.11.30 Pin Markers (default OFF)
+    mapVersion:"original", mapUpdateRate:30, mapHudEnabled:false, mapHudCustomOnly:false, mapHudHideGameRace:false, mapHudShape:"rounded", mapHudStyle:"modern", mapHudMaterial:"matte", mapHudFrameColor:"#608597", mapHudFrameThickness:2, mapHudFrameOpacity:100, mapHudRoadOpacity:100, mapHudCarbonRoadThickness:100, mapHudCarbonBackground:85, mapHudFrontvexBackground:90, mapShowShopIcons:true, mapShopAnimation:true, mapShopNames:false, mapShopIconSize:100, mapShopMiniSize:100, mapShopPhoneSize:75, mapShopLaptopSize:90, mapShopShadow:true, mapHudArrowColor:"#ecffff", mapHudArrowSize:100, mapHudCompass:false, mapHudStyleRoute:false, mapHudSize:300, mapHudHeight:180, mapHudOpacity:85, mapHudBackground:70, mapHudZoom:6, mapHudFollow:true, mapHudRotate:true, mapHudTitle:false, mapHudLocked:true, mapHudClickThrough:true, mapHudX:24, mapHudY:100, mapShowPersonal:true, mapShowShared:true, mapPinOpacity:100, mapCoordinateScale:1000, mapRotation:0, mapMirrorX:false, mapOffsetX:0, mapOffsetY:0,
     markersEnabled: false, markersCity: "Bayview", markersMode: "press", markersPolicy: "best", markersRadius: 25, markersHideM: 1000, markersColor: "#FFB020", markersScale: 100, markersEdgeArrows: false,
     markersKeyDelete: "nearest", shortcutMarker: "NumpadDecimal", shortcutMarkerDelete: "Ctrl+Alt+NumpadDecimal",
     analogTurboOffsetX: 0, analogTurboOffsetY: 0,
@@ -339,15 +407,18 @@
     imprezaTurboSizePct: 100, imprezaRpmSizePct: 100, imprezaSpeedSizePct: 100,
     dialSpeedScale: "game",
     analogOdometerEnabled: true,
+    odometerFollowCar: true,   // v0.12.8.23: the mileage counter follows the car the game reports
+    laptopHome: "", laptopHomeSnap:false, laptopHomeGrid:false, laptopHomeStyle:"cards", laptopHomeIcons:"", laptopHomeMixed:"", laptopCardOpacity:84, laptopIconOpacity:100, laptopIconSize:100, laptopIconLabels:true,           // v0.12.8.23: laptop Home cards (empty = the default layout)
     analogNeedleColor: "#F4F2EF", analogNumbersColor: "#FFA334", analogTickColor: "#F49B31",
     analogGlowPercent: 0, analogDepthEnabled: false, glassPct: 50, gtrHousing: true,
     tyreSlipThreshold: 3.4, tyreSlipHoldMs: 550, impactYellowThreshold: 4.5, impactRedThreshold: 9.0,
     turboStartMode: "default", turboStartRpm: 1000, turboResponseMs: 1000, turboReleaseMs: 200,
     ...DEFAULT_COLORS
   });
+  const DEFAULTS = Object.freeze({...DEFAULTS_BASE, phoneDevice: "phone", ...Object.fromEntries(PHONE_DEV_KEYS.map(k => ["alt_" + k, DEFAULTS_BASE[k]]))});
   const SHORTCUT_KEYS = Object.keys(Hotkeys.DEFAULTS);
   const allowedPositions = new Set(["bottom-right", "bottom-left", "top-right", "top-left"]);
-  const boolKeys = ["interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
+  const boolKeys = ["laptopIconLabels","laptopHomeSnap","laptopHomeGrid","phoneSharpUI","phoneHighContrastMap","mapHudEnabled","mapHudCustomOnly","mapHudHideGameRace","mapHudCompass","mapHudStyleRoute","mapHudFollow","mapHudRotate","mapHudTitle","mapHudLocked","mapHudClickThrough","mapShowPersonal","mapShowShared","mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapMirrorX","interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "odometerFollowCar", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
   const WSH_RAIN_RANGES={interiorRainAudioVolume:[0,100],windshieldDryingSpeed:[25,200],windshieldRainIntensity:[0,150],windshieldRainSize:[40,200],windshieldRainOpacity:[0,100],windshieldRainFlow:[0,250],windshieldRainLife:[25,200],windshieldRainMargin:[0,20],windshieldRainFps:[15,60],windshieldRainSearch:[1,13]};
   const WSH_PCT_KEYS = ["windshieldReflPct","windshieldDustPct","windshieldWiperPct","windshieldSunPct","windshieldCracksPct","windshieldLimpPct","windshieldClearZonePct"];
   const WSH_KEYS = ["windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldEnabled","windshieldReflEnabled","windshieldDustEnabled","windshieldWiperEnabled","windshieldSunEnabled",...WSH_PCT_KEYS,"windshieldHitDv","windshieldFadeSeconds","windshieldSunColor"];
@@ -475,11 +546,18 @@
     if(settings.hudStyle!==style)changeSetting("hudStyle",style);
     else syncCarIdentityMenu();
   }
-  function handleCarIdentity(m){
-    const car=readCarIdentity(m);
+  function handleCarIdentity(m,car=readCarIdentity(m)){
     if(!car){if(activeCarIdentity){activeCarIdentity=null;lastCarSelection="";syncCarIdentityMenu();}return;}
     if(activeCarIdentity?.signature===car.signature){refreshCarHud();return;}
-    activeCarIdentity=car;refreshCarHud(true);
+    activeCarIdentity=car;refreshCarHud(true);odoFollowCar();
+  }
+  // v0.12.8.23: the mileage counter follows the car the game reports (when the option is ON, the default). A manual choice in the list sticks until the game's car changes.
+  function odoFollowCar(){
+    const car=activeCarIdentity;
+    if(!settings.odometerFollowCar||!settingsReady||!odometerReady||!car||!car.model||!ODOMETER_CAR_IDS.has(car.model))return;
+    if(odoFollowed===car.model)return;
+    odoFollowed=car.model;
+    selectOdometerCar(car.model);
   }
   function userSelectCarHud(style){
     if(settings.autoSpeedometer)return;
@@ -565,7 +643,7 @@
   let settingsReady = false;
   // Car mileage is separate from both game's save files and visual HUD profiles.
   // One total per chosen MODEL; multiple owned cars of same model share a total.
-  let odometerKm = 0;
+  let odometerKm = 0, odoFollowed = "";
   let odometers = Object.create(null), savedOdometers = Object.create(null);
   let selectedOdometerCar = "";
   let odometerReady = false, odometerDirty = false, odometerSaving = false, odometerSaveQueued = false;
@@ -625,6 +703,8 @@
   const dirtyKeys = new Set();
 
   function normalize(key, val) {
+    if (key.startsWith("alt_")) return normalize(key.slice(4), val);   // the other device's copy follows the same rules
+    if (key === "phoneDevice") return val === "laptop" ? "laptop" : "phone";
     if (SHORTCUT_KEYS.includes(key)) return Hotkeys.canonical(val) || Hotkeys.DEFAULTS[key];
     if (WSH_RAIN_RANGES[key]){const [a,b]=WSH_RAIN_RANGES[key];return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),a,b):DEFAULTS[key];}
     if (boolKeys.includes(key)) return typeof val === "boolean" ? val : DEFAULTS[key];
@@ -660,7 +740,7 @@
     if (ANALOG_SIZE_KEYS.includes(key)||COROLLA_SIZE_KEYS.includes(key)||CIVIC_SIZE_KEYS.includes(key)||RX7_SIZE_KEYS.includes(key)||AUDI_SIZE_KEYS.includes(key)||NISSAN_SIZE_KEYS.includes(key)||RALLY_SIZE_KEYS.includes(key)||SPORT_SIZE_KEYS.includes(key)||S2000_SIZE_KEYS.includes(key)||INTEGRA_SIZE_KEYS.includes(key)||IMPREZA_SIZE_KEYS.includes(key)||key==='rx7NitroSizePct') return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 50, 160) : DEFAULTS[key];
     if (key === "analogGlowPercent") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5,0,100) : DEFAULTS[key];
     if (key === "speedDepth") return ["off","subtle","medium"].includes(val) ? val : "subtle";
-    if (key === "hudPerformanceMode") return ["eco","balanced","smooth"].includes(val) ? val : "balanced";
+    if (key === "hudPerformanceMode") return ["eco","balanced","smooth","high"].includes(val) ? val : "balanced";
     if (key === "speedSensationIntensity" || key === "impactFeedbackIntensity") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 0, 100) : DEFAULTS[key];
     if (key === "speedSensationFogPercent") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), 0, 100) : DEFAULTS[key];
     if (key === "speedSensationStartKmh") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 140, 300) : DEFAULTS[key];
@@ -682,7 +762,7 @@
     if(key === "statusHudX" || key === "statusHudY")return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),-2000,2000):DEFAULTS[key];
     if(key === "statusHudOpacity")return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),0,100):DEFAULTS[key];
     if (key === "hudBackgroundOpacity" || key === "hudTextOpacity") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), 0, 100) : DEFAULTS[key];
-    if (key === "hudUpdateFps") return [10,15,20,25,30].includes(Number(val)) ? Number(val) : 20;
+    if (key === "hudUpdateFps") return [10,15,20,25,30,60].includes(Number(val)) ? Number(val) : 20;
     if (key === "tyreSlipThreshold") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)*10)/10, 1, 8) : DEFAULTS[key];
     if (key === "tyreSlipHoldMs") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/50)*50, 250, 1000) : DEFAULTS[key];
     if (key === "impactYellowThreshold") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)*2)/2, 1, 8) : DEFAULTS[key];
@@ -706,21 +786,43 @@
     if (key === "helmetOpacityPct" || key === "helmetShakePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 0, 100) : DEFAULTS[key];
     if (key === "helmetSizePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 90, 130) : DEFAULTS[key];
     if (key === "windshieldFadeSeconds") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/10)*10, 20, 600) : DEFAULTS[key];
-    if (key === "menuStyle") return val === "classic" ? "classic" : "phone";
-    if (key === "phoneDesign") return (val === "custom" || (typeof val === "string" && Object.prototype.hasOwnProperty.call(PHONE_DESIGNS, val))) ? val : DEFAULTS[key];
+    if (key === "laptopHome") return lapHomeClean(val);
+    if (key === "laptopHomeIcons" || key === "laptopHomeMixed") return lapHomeNewClean(val,key==="laptopHomeIcons"?"icons":"mixed");
+    if (key === "laptopHomeStyle") return ["cards","icons","mixed"].includes(val)?val:"cards";
+    if (key === "laptopCardOpacity" || key === "laptopIconOpacity") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),20,100):DEFAULTS[key];
+    if (key === "laptopIconSize") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),50,150):100;
+    if (key === "menuStyle") return val === "laptop" ? "laptop" : "phone";   // v0.12.8.23: no "classic" choice any more; an old saved "classic" becomes "phone"
+    if (key === "phoneDesign") return (val === "custom" || (typeof val === "string" && (Object.prototype.hasOwnProperty.call(PHONE_DESIGNS, val)||Object.prototype.hasOwnProperty.call(LAPTOP_DESIGNS,val)))) ? val : DEFAULTS[key];
+    if (key === "phoneDisplayQuality") return ["standard","hd","fhd","qhd"].includes(val)?val:"hd";
+    if (key === "phoneContrast") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),80,150):100;
+    if (key === "phoneBrightness") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),50,150):100;
     if (key === "phoneMaterial") return PHONE_MATERIALS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneFrame") return PHONE_FRAMES.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneCase") return PHONE_CASES.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneCutout") return PHONE_CUTOUTS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneHands") return PHONE_HANDS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneHandMode") return PHONE_HAND_MODES.includes(val) ? val : DEFAULTS[key];
-    if (key === "phoneWallpaper") return PHONE_WALLPAPERS.includes(val) ? val : DEFAULTS[key];
+    if (key === "phoneWallpaper" || key === "laptopWallpaper") return PHONE_WALLPAPERS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneWallFit") return PHONE_WALL_FITS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneTimeFormat") return PHONE_TIME_FORMATS.includes(val) ? val : DEFAULTS[key];
     if (key === "phoneHomeRows") return ["auto", "1", "2"].includes(String(val)) ? String(val) : DEFAULTS[key];
     if (key === "phoneWallDim") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), 0, 70) : DEFAULTS[key];
     if (key === "phoneWeatherScale") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),70,140) : DEFAULTS[key];
     if (key === "phoneIconSize") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/10)*10, 70, 130) : DEFAULTS[key];
+    if (key === "mapVersion") return val==="extended"?"extended":"original";
+    if (key === "mapUpdateRate") return [10,20,30,60].includes(Number(val))?Number(val):30;
+    if (key === "mapHudShape") return ["rounded","square","circle","wide"].includes(val)?val:"rounded";
+    if (key === "mapHudStyle") return ["modern","urban","retro","carbon","minimal"].includes(val)?val:"modern";
+    if (key === "mapHudMaterial") return ["matte","carbon","metal","glass","neon","frameless"].includes(val)?val:"matte";
+    if (["mapHudFrameColor","mapHudArrowColor"].includes(key)) return /^#[0-9a-f]{6}$/i.test(String(val))?val:DEFAULTS[key];
+    if (["mapHudCarbonRoadThickness","mapShopIconSize","mapShopMiniSize","mapShopPhoneSize","mapShopLaptopSize"].includes(key)) return Number.isFinite(Number(val))?clamp(Math.round(Number(val)/5)*5,50,150):DEFAULTS[key];
+    if (key==="mapHudCarbonBackground"||key==="mapHudFrontvexBackground") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)/5)*5,0,100):DEFAULTS[key];
+    if (key==="mapHudArrowSize") return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),50,200):DEFAULTS[key];
+    if (["mapHudFrameThickness","mapHudFrameOpacity","mapHudRoadOpacity"].includes(key)) return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),0,key==="mapHudFrameThickness"?8:100):DEFAULTS[key];
+    if (["mapHudSize","mapHudHeight","mapHudBackground","mapHudZoom","mapHudOpacity","mapHudX","mapHudY","mapPinOpacity","mapCoordinateScale","mapRotation","mapOffsetX","mapOffsetY"].includes(key)) {
+      const bounds={mapHudSize:[180,650],mapHudHeight:[120,400],mapHudBackground:[0,100],mapHudZoom:[1,35],mapHudOpacity:[20,100],mapHudX:[0,10000],mapHudY:[0,10000],mapPinOpacity:[0,100],mapCoordinateScale:[100,10000],mapRotation:[-180,180],mapOffsetX:[-20000,20000],mapOffsetY:[-20000,20000]}[key];
+      return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),...bounds):DEFAULTS[key];
+    }
     if (key === "markersMode") return val === "wait" ? "wait" : "press";
     if (key === "markersPolicy") return ["best", "last", "first"].includes(val) ? val : DEFAULTS[key];
     if (key === "markersKeyDelete") return ["nearest", "last", "all"].includes(val) ? val : DEFAULTS[key];
@@ -3716,7 +3818,7 @@
       .ph-frame{position:relative;width:100%;height:100%;padding:var(--fwt) var(--fw) var(--fwb);border-radius:var(--rf);
         background:linear-gradient(145deg,var(--b2),var(--b) 55%,var(--b3));}
       .ph-bezel{position:relative;width:100%;height:100%;padding:var(--bzp);border-radius:var(--rb);background:var(--bzc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);}
-      .ph-screen{position:relative;width:360px;height:694px;border-radius:var(--rs);overflow:hidden;background:#0d1820;}
+      .ph-screen{position:relative;width:var(--sw,360px);height:var(--sh,694px);border-radius:var(--rs);overflow:hidden;background:#0d1820;}
       /* materials (front frame; the case uses the accent colour) */
       .ph-rig[data-mat="gloss"] .ph-frame{background:linear-gradient(118deg,rgba(255,255,255,.46) 0,rgba(255,255,255,.05) 24%,rgba(255,255,255,0) 52%,rgba(255,255,255,.16) 100%),linear-gradient(145deg,var(--b2),var(--b) 48%,var(--b3));}
       .ph-rig[data-mat="titanium"] .ph-frame{background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.10) 1px 2px),linear-gradient(145deg,var(--b2),var(--b) 35%,var(--b3) 65%,var(--b2));}
@@ -3749,6 +3851,185 @@
       .ph-rig[data-cut="retro"] .ph-speaker::before{content:"";position:absolute;left:-26px;top:-1px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#34588c,#0a1424 70%);}
       .ph-rig[data-cut="retro"] .ph-homebtn{display:block;cursor:pointer;bottom:8px;width:38px;height:38px;margin-left:-19px;border-radius:50%;border:1.5px solid rgba(0,0,0,.55);background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.25),rgba(255,255,255,0) 60%),rgba(0,0,0,.12);box-shadow:0 1px 0 rgba(255,255,255,.2);}
       .ph-rig[data-cut="retro"] .ph-homebtn::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:3px;border:1.5px solid rgba(0,0,0,.5);}
+      /* ---- v0.12.8.21 Frontvex laptop: a desktop-software window on the lid (title bar with search and window buttons, navigation pane, dashboard cards, status bar) ---- */
+      .ph-rig[data-dev="laptop"] .ph-phone{transform-origin:50% calc(50% + var(--pivy,0px)) var(--pivz,0px);}
+      .ph-rig[data-render="3d"][data-dev="laptop"] .ph-case{box-shadow:none!important;}
+      .ph-rig[data-dev="laptop"] .ph-btn,.ph-rig[data-dev="laptop"] .ph-port,.ph-rig[data-dev="laptop"] .ph-bump,.ph-rig[data-dev="laptop"] .ph-speaker,.ph-rig[data-dev="laptop"] .ph-homebtn,.ph-rig[data-dev="laptop"] .ph-cut{display:none!important;}
+      .ph-rig[data-dev="laptop"] .ph-bezel::before{content:"";position:absolute;left:50%;top:calc(var(--bzp) / 2 - 3px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#34588c,#0a1424 70%);box-shadow:0 0 0 1.5px rgba(255,255,255,.05);}
+      .fv-side,.fv-lap-head,.fv-lap-card,.fv-win,.fv-lap-kbd,.fv-side-key{display:none;}
+      .ph-status .fv-lap-info,.ph-status .fv-lap-ver{display:none;}
+      /* title bar: back / home / forward, logo + window title, search in the middle, close on the right */
+      .ph-rig[data-dev="laptop"] .ph-screen,.ph-rig[data-dev="laptop"] .ph-screen[data-view="home"]{--barh:38px;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-bar{gap:9px;padding:0 0 0 118px;background:rgba(8,16,22,.97);border-bottom:1px solid #1d3540;font:600 12.5px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-bar #fvTitle{letter-spacing:0;font-weight:600;opacity:1;text-shadow:none;white-space:nowrap;flex:0 1 auto;min-width:0;max-width:176px;overflow:hidden;text-overflow:ellipsis;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-bico{width:20px;height:20px;border-radius:6px;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-bico svg{width:13px;height:13px;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-close{width:46px;height:var(--barh);padding:0;border:0;border-radius:0;background:transparent;font-size:19px;color:#dbeaf0;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-close:hover{background:#c42b1c;color:#fff;}
+      .ph-rig[data-dev="laptop"] .fv-bar .fv-search{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:290px!important;height:26px;margin:0;border-radius:6px;background:#0d1c25;border:1px solid #223d49;}
+      .ph-rig[data-dev="laptop"] .fv-bar .fv-search:focus-within{border-color:#72d4dd;background:#091821;}
+      .ph-rig[data-dev="laptop"] .ph-home.fv-nav{left:0;right:auto;top:0;bottom:auto;width:112px;height:var(--barh);padding:0 0 0 8px;justify-content:flex-start;gap:2px;background:transparent;border:0;z-index:4;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-nav button{width:32px;height:28px;border-radius:6px;}
+      .ph-rig[data-dev="laptop"] .fv-nav svg{width:17px;height:17px;}
+      /* navigation pane */
+      .ph-rig[data-dev="laptop"] .fv-side{display:flex;flex-direction:column;position:absolute;left:0;top:var(--barh);bottom:var(--navh);width:var(--navw);z-index:2;box-sizing:border-box;overflow:hidden;background:rgba(7,15,21,.97);border-right:1px solid #1d3540;font:13px/1.2 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#d3e6ec;}
+      .ph-rig[data-dev="laptop"] .fv-side-scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:1px;padding:6px 8px 8px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c4856 transparent;}
+      .ph-rig[data-dev="laptop"] .fv-side-foot{flex:none;display:flex;flex-direction:column;gap:1px;padding:6px 8px 8px;border-top:1px solid #1d3540;}
+      .ph-rig[data-dev="laptop"] .fv-side-h{flex:none;padding:13px 10px 5px;font:700 10px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#6f8d99;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-side-item{position:relative;display:flex;align-items:center;gap:11px;flex:none;height:29px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#d3e6ec;font:inherit;text-align:left;cursor:pointer;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-side-item:hover{background:rgba(255,255,255,.07);}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-side-item[aria-current="page"]{background:rgba(114,212,221,.15);color:#fff;}
+      .ph-rig[data-dev="laptop"] .fv-side-item[aria-current="page"]::before{content:"";position:absolute;left:-3px;top:7px;bottom:7px;width:3px;border-radius:2px;background:#72d4dd;}
+      .ph-rig[data-dev="laptop"] .fv-side-item svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+      .ph-rig[data-dev="laptop"] .fv-side-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .ph-rig[data-dev="laptop"] .fv-side-badge{flex:none;min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#27d3a5;color:#04211b;font:700 10.5px/17px system-ui,sans-serif;text-align:center;font-style:normal;}
+      .ph-rig[data-dev="laptop"] .fv-side-badge[hidden]{display:none;}
+      /* status bar */
+      .ph-rig[data-dev="laptop"] .ph-screen .ph-status{top:auto;bottom:0;height:var(--navh);padding:0 14px;gap:16px;justify-content:flex-start;background:#070e13;border-top:1px solid #1b323d;color:#a9c3cc;font:500 11px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;z-index:4;}
+      .ph-rig[data-dev="laptop"] .ph-status .ph-sig,.ph-rig[data-dev="laptop"] .ph-status .ph-net{display:none;}
+      .ph-rig[data-dev="laptop"] .ph-status .fv-lap-info{display:inline-flex;margin-right:auto;gap:7px;}
+      .ph-rig[data-dev="laptop"] .ph-status .fv-lap-info::before{content:"";width:7px;height:7px;border-radius:50%;background:#37d6a3;box-shadow:0 0 6px #37d6a380;}
+      .ph-rig[data-dev="laptop"] .ph-status .fv-lap-ver{display:inline-flex;}
+      /* apps open to the right of the navigation pane */
+      .ph-rig[data-dev="laptop"] .fv-sub{inset:var(--barh) 0 var(--navh) var(--navw);padding:6px 24px 16px;}
+      .ph-rig[data-dev="laptop"] .panel.in-phone{padding:8px 24px 14px;}
+      .ph-rig[data-dev="laptop"] .panel.in-phone .sections-grid{column-count:1;column-width:auto;}
+      .ph-rig[data-dev="laptop"] .panel.in-phone .sections-grid > fieldset,.ph-rig[data-dev="laptop"] .panel.in-phone.menu-single-page .sections-grid > fieldset{max-width:640px;}
+      /* window buttons (minimize / maximize) and keyboard hints */
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-win{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:var(--barh);padding:0;border:0;border-radius:0;background:transparent;color:#dbeaf0;cursor:pointer;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-win:hover{background:rgba(255,255,255,.1);}
+      .ph-rig[data-dev="laptop"] .fv-win svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+      .ph-rig[data-dev="laptop"] .fv-lap-kbd{display:inline-block;flex:none;padding:3px 6px;border-radius:4px;border:1px solid #2b4756;background:#0a1a22;color:#8fb0bb;font:600 10px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;}
+      .ph-rig[data-dev="laptop"] .fv-search:focus-within .fv-lap-kbd,.ph-rig[data-dev="laptop"] .fv-search.has .fv-lap-kbd{display:none;}
+      .ph-rig[data-dev="laptop"] .fv-side-key{display:inline-block;flex:none;font:500 10px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-style:normal;color:#5f808c;}
+      /* Home: header + dashboard cards (no phone-style icon grid on the laptop) */
+      .ph-rig[data-dev="laptop"] .fv-home[hidden]{display:none;}
+      /* v0.12.8.23: one wallpaper under every page; the apps are dark glass over it (same colours on every click) */
+      .ph-rig[data-dev="laptop"] .ph-screen>.fv-wall{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+      .ph-rig[data-dev="laptop"] .fv-home{background:transparent;}
+      .ph-rig[data-dev="laptop"][data-theme] .panel.in-phone,.ph-rig[data-dev="laptop"] .panel.in-phone,.ph-rig[data-dev="laptop"] .fv-sub{background:rgba(7,13,19,.76);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);}
+      .ph-rig[data-dev="laptop"] .ph-sunv{display:none!important;}
+      /* v0.12.8.23 laptop Home: hide / move / resize the cards */
+      .ph-rig[data-dev="laptop"] .fv-home.lap-scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#35586a transparent;}
+      .ph-rig[data-dev="laptop"] .fv-home [hidden]{display:none!important;}
+      .ph-rig[data-dev="laptop"] .fv-lap-head{position:relative;}
+      .ph-rig[data-dev="laptop"] .fv-lap-tools{position:absolute;right:0;top:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;max-width:74%;}
+      .ph-rig[data-dev="laptop"] .fv-lap-tray{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-tool{height:26px;padding:0 11px;border-radius:7px;border:1px solid #2b4c5a;background:rgba(8,17,23,.9);color:#d3e6ec;font:600 12px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;cursor:pointer;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-tool:hover:not(:disabled){background:rgba(114,212,221,.2);border-color:#72d4dd;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-tool:disabled{opacity:.45;cursor:default;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-tool.add{border-style:dashed;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-tool[aria-pressed="true"]{background:#72d4dd;border-color:#72d4dd;color:#04212a;}
+      .fv-lap-ed{display:none;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-card,.ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-wxwrap{position:relative;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-card>*:not(.fv-lap-ed),.ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-wxwrap>*:not(.fv-lap-ed){pointer-events:none;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-ed{display:block;position:absolute;inset:0;z-index:6;box-sizing:border-box;border-radius:12px;background:rgba(6,16,26,.94);outline:2px dashed rgba(114,212,221,.85);outline-offset:-2px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;overflow:hidden;}
+      .fv-lap-ed .ed-name{color:#eaf6fa;font:700 14px/1.1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;pointer-events:none;}
+      .fv-lap-ed .ed-dim{color:#8fb7c2;font:500 11px/1.1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;pointer-events:none;}
+      .ph-screen .fv-lap-ed button.ed-eye{position:absolute;right:7px;top:5px;height:22px;padding:0 8px;border-radius:6px;border:1px solid #2b4c5a;background:#06101a;color:#d3e6ec;font:600 11px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;cursor:pointer;}
+      .ph-screen .fv-lap-ed button.ed-eye:hover{background:#7a2a2a;border-color:#c95a5a;}
+      .fv-lap-ed .ed-grip{position:absolute;right:2px;bottom:2px;width:22px;height:22px;cursor:nwse-resize;border-radius:0 0 10px 0;background:linear-gradient(135deg,transparent 52%,#72d4dd 52% 60%,transparent 60% 72%,#72d4dd 72% 80%,transparent 80%);}
+      .lh-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:7px 0;}
+      .lh-row .line{margin:0;}
+      .lh-num{display:inline-flex;gap:8px;flex-wrap:wrap;}
+      .lh-n{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#9db8c2;}
+      .lh-n input{width:48px;}
+      /* v0.12.8.23 search results under the search field, and the flash on a found setting */
+      .ph-screen .fv-sres{position:absolute;z-index:40;box-sizing:border-box;overflow-y:auto;padding:5px;border-radius:10px;background:#06101a;border:1px solid #2b4c5a;box-shadow:0 12px 30px rgba(0,0,0,.6);font:13px/1.25 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#e4f1f5;scrollbar-width:thin;scrollbar-color:#35586a transparent;}
+      .ph-screen .fv-sres[hidden]{display:none;}
+      .ph-screen .fv-sres button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+      .ph-screen .fv-sres button.on,.ph-screen .fv-sres button:hover{background:rgba(114,212,221,.17);}
+      .ph-screen .fv-sres .t{display:block;max-width:100%;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .ph-screen .fv-sres .s{display:block;max-width:100%;font-size:11px;color:#86a7b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .ph-screen .fv-sres button.all .t{color:#72d4dd;}
+      .ph-screen .fv-sres .none{padding:10px 12px;color:#9db8c2;}
+      .fv-found{outline:2px solid #72d4dd;outline-offset:3px;border-radius:7px;animation:fvfound 2.4s ease-out;}
+      @keyframes fvfound{0%{background:rgba(114,212,221,.38);}100%{background:rgba(114,212,221,0);}}
+      .ph-rig[data-dev="laptop"] .fv-home{display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:calc(var(--barh) + 14px) 20px calc(var(--navh) + 14px) calc(var(--navw) + 20px);}
+      .ph-rig[data-dev="laptop"] .fv-lap-head{display:block;flex:none;z-index:10;}
+      .fv-lap-workspace{display:none;}
+      .ph-rig[data-dev="laptop"] .fv-lap-workspace{position:relative;display:block;flex:none;width:100%;min-height:1px;isolation:isolate;}
+      .ph-rig[data-dev="laptop"] .fv-lap-workspace>.fv-lap-card,.ph-rig[data-dev="laptop"] .fv-lap-workspace>.fv-wxwrap,.ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-workspace>.fv-lap-card,.ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-workspace>.fv-wxwrap{position:absolute;box-sizing:border-box;margin:0;min-width:0;min-height:0;transition:none;}
+      .fv-lap-workspace[data-grid="1"]{background-image:linear-gradient(to right,#83dce533 1px,transparent 1px),linear-gradient(to bottom,#83dce533 1px,transparent 1px);background-size:2% var(--grid-y,10px);}
+      .fv-lap-ed .ed-grip[data-dir]{position:absolute;touch-action:none;z-index:4;background:#72d4dd;border-radius:2px;width:14px!important;height:14px!important;}
+      .fv-lap-ed .ed-grip[data-dir="nw"]{left:0;top:0;cursor:nwse-resize;}.fv-lap-ed .ed-grip[data-dir="ne"]{right:0;top:0;left:auto;bottom:auto;cursor:nesw-resize;}.fv-lap-ed .ed-grip[data-dir="sw"]{left:0;bottom:0;right:auto;top:auto;cursor:nesw-resize;}.fv-lap-ed .ed-grip[data-dir="se"]{right:0;bottom:0;left:auto;top:auto;cursor:nwse-resize;}
+      .fv-lap-ed .ed-grip[data-dir="n"]{left:50%;top:0;bottom:auto;right:auto;cursor:ns-resize;}.fv-lap-ed .ed-grip[data-dir="s"]{left:50%;bottom:0;top:auto;right:auto;cursor:ns-resize;}.fv-lap-ed .ed-grip[data-dir="w"]{left:0;top:50%;bottom:auto;right:auto;cursor:ew-resize;}.fv-lap-ed .ed-grip[data-dir="e"]{right:0;top:50%;bottom:auto;left:auto;cursor:ew-resize;}
+      .fv-lap-ed .ed-size{max-width:100%;}.fv-lap-ed .ed-layer{display:flex;gap:4px;}.fv-lap-ed .ed-layer button{font-size:10px;padding:3px 5px;}
+      .fv-lap-tools .fv-lap-tool[hidden]{display:none!important;}
+      .ph-rig[data-dev="laptop"] .fv-lap-head h2{margin:0;font:700 24px/1.15 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2faff;text-shadow:0 1px 6px rgba(0,0,0,.6);}
+      .ph-rig[data-dev="laptop"] .fv-lap-head p{margin:3px 0 0;font:500 12.5px/1.3 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#c3d9e0;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+      .ph-rig[data-dev="laptop"] .fv-pages,.ph-rig[data-dev="laptop"] .fv-dots,.ph-rig[data-dev="laptop"] .fv-dock,.ph-rig[data-dev="laptop"] .fv-wxcap{display:none;}
+      .ph-rig[data-dev="laptop"] .fv-wxwrap{grid-column:3;grid-row:2;align-self:stretch;display:flex;flex-direction:column;margin:0;min-width:0;}
+      .ph-rig[data-dev="laptop"] .fv-wxwrap .fv-wx{flex:1 1 auto;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card{display:flex;flex-direction:column;min-width:0;min-height:0;box-sizing:border-box;padding:10px 14px 12px;border-radius:12px;background:rgba(8,17,23,.84);border:1px solid #1f3a46;backdrop-filter:blur(8px);color:#d3e6ec;font:13px/1.25 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;overflow:hidden;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="live"]{grid-column:1 / 3;grid-row:2;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="mycar"]{grid-column:1;grid-row:3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="friends"]{grid-column:2;grid-row:3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="messages"]{grid-column:3;grid-row:3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="map"]{grid-column:1 / 3;grid-row:4;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="racing"]{grid-column:3;grid-row:4;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card>header{flex:none;display:flex;align-items:center;gap:8px;height:22px;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card>header>svg{flex:none;width:16px;height:16px;fill:none;stroke:#72d4dd;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card h3{margin:0;flex:none;font:700 12.5px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#eaf6fa;white-space:nowrap;}
+      .ph-rig[data-dev="laptop"] .fv-lap-meta{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-meta[data-live="1"]{color:#37d6a3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-meta[data-live="1"]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#37d6a3;vertical-align:1px;box-shadow:0 0 6px #37d6a380;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-open{flex:none;height:20px;padding:0 9px;border:1px solid #274553;border-radius:6px;background:transparent;color:#a9d6de;font:600 11px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;cursor:pointer;}
+      .ph-rig[data-dev="laptop"] .ph-screen button.fv-lap-open:hover{background:rgba(114,212,221,.15);color:#fff;}
+      .ph-rig[data-dev="laptop"] .fv-lap-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;min-width:0;}
+      /* Live drive */
+      .ph-rig[data-dev="laptop"] .lv-body{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding-top:6px;}
+      .ph-rig[data-dev="laptop"] .lv-left{display:flex;flex-direction:column;justify-content:center;min-width:0;}
+      .ph-rig[data-dev="laptop"] .lv-speed{font:700 50px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:-1px;color:#f2faff;font-variant-numeric:tabular-nums;}
+      .ph-rig[data-dev="laptop"] .lv-unit{margin-top:4px;font:600 12px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .lv-top{display:block;margin-top:8px;min-height:11px;font:500 11px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#72d4dd;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card.idle .lv-speed{color:#5d7a86;}
+      .ph-rig[data-dev="laptop"] .lv-right{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:0;}
+      .ph-rig[data-dev="laptop"] .lv-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;align-items:baseline;}
+      .ph-rig[data-dev="laptop"] .lv-lab{font:700 10px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#6f8d99;}
+      .ph-rig[data-dev="laptop"] .lv-val{justify-self:end;font:600 11.5px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#d3e6ec;font-variant-numeric:tabular-nums;}
+      .ph-rig[data-dev="laptop"] .lv-bar{grid-column:1 / -1;height:6px;border-radius:3px;background:#12242d;overflow:hidden;}
+      .ph-rig[data-dev="laptop"] .lv-bar i{display:block;width:100%;height:100%;border-radius:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2aa6b8,#72d4dd);transition:transform .2s linear;}
+      .ph-rig[data-dev="laptop"] .lv-bar i.red{background:linear-gradient(90deg,#e0902b,#ff4d4d);}
+      .ph-rig[data-dev="laptop"] .lv-bar i.nit{background:linear-gradient(90deg,#3a7bff,#8fb8ff);}
+      .ph-rig[data-dev="laptop"] .lv-two{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;}
+      .ph-rig[data-dev="laptop"] .lv-gear{display:flex;flex-direction:column;gap:4px;}
+      .ph-rig[data-dev="laptop"] .lv-gear b{font:700 24px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2faff;}
+      .ph-rig[data-dev="laptop"] .lv-sparkwrap{position:relative;flex:1;min-height:0;}
+      .ph-rig[data-dev="laptop"] .lv-spark{position:absolute;inset:0;width:100%;height:100%;}
+      /* My Car / Friends online / Messages / Racing */
+      .ph-rig[data-dev="laptop"] .cd-big{font:700 15px/1.2 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2faff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .ph-rig[data-dev="laptop"] .cd-sub{display:block;margin-top:3px;font:500 12px/1.2 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .cd-row{flex-direction:row;align-items:center;gap:12px;}
+      .ph-rig[data-dev="laptop"] .cd-row .cd-sub{margin:0;}
+      .ph-rig[data-dev="laptop"] .cd-num{font:700 34px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2faff;font-variant-numeric:tabular-nums;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="messages"].has .cd-num{color:#27d3a5;}
+      .ph-rig[data-dev="laptop"] .fr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+      .ph-rig[data-dev="laptop"] .fr-list li{display:flex;align-items:center;gap:7px;height:16px;font:500 12px/16px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#d3e6ec;}
+      .ph-rig[data-dev="laptop"] .fr-list li i{flex:none;width:7px;height:7px;border-radius:50%;background:#46606b;}
+      .ph-rig[data-dev="laptop"] .fr-list li.on i{background:#37d6a3;box-shadow:0 0 6px #37d6a380;}
+      .ph-rig[data-dev="laptop"] .fr-list li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .ph-rig[data-dev="laptop"] .fr-list li em{flex:none;font:500 10.5px/16px system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-style:normal;color:#6f8d99;}
+      .ph-rig[data-dev="laptop"] .fr-list li.on em{color:#37d6a3;}
+      .ph-rig[data-dev="laptop"] .fr-list li.none{color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .rc-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;}
+      .ph-rig[data-dev="laptop"] .rc-stat{display:flex;flex-direction:column;gap:6px;min-width:0;}
+      .ph-rig[data-dev="laptop"] .rc-stat b{font:700 32px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#f2faff;font-variant-numeric:tabular-nums;}
+      .ph-rig[data-dev="laptop"] .rc-stat span{font:500 11px/1.25 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .fv-lap-card[data-card="racing"].has .rc-stat:nth-child(2) b{color:#27d3a5;}
+      /* Pin map */
+      .ph-rig[data-dev="laptop"] .mp-body{padding-top:6px;}
+      .ph-rig[data-dev="laptop"] .mp-wrap{position:relative;flex:1;min-height:0;border-radius:8px;background:#06111a;border:1px solid #17303b;overflow:hidden;}
+      .ph-rig[data-dev="laptop"] .mp-cv{position:absolute;inset:0;width:100%;height:100%;}
+      .ph-rig[data-dev="laptop"] .mp-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 18px;text-align:center;font:500 12px/1.3 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#86a7b3;}
+      .ph-rig[data-dev="laptop"] .mp-empty[hidden]{display:none;}
+      .ph-rig[data-dev="laptop"] .mp-legend{position:absolute;left:9px;bottom:6px;display:flex;gap:11px;font:500 10px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#9bb8c2;}
+      .ph-rig[data-dev="laptop"] .mp-legend span::before{content:"";display:inline-block;box-sizing:border-box;width:7px;height:7px;margin-right:4px;border-radius:50%;}
+      .ph-rig[data-dev="laptop"] .mp-legend span[data-k="own"]::before{background:#ffb02e;}
+      .ph-rig[data-dev="laptop"] .mp-legend span[data-k="shared"]::before{background:#0b2a35;border:2px solid #72d4dd;}
+      .ph-rig[data-dev="laptop"] .mp-legend span[data-k="car"]::before{background:#fff;}
+      /* v0.12.8.22: controls that only exist on the phone */
+      .ph-rig[data-dev="laptop"] .ph-only{display:none!important;}
       /* screen furniture */
       .ph-status{position:absolute;left:0;right:0;top:0;height:var(--sbh);z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:#0d1820;color:#e9f4f8;font:700 12px/1 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;pointer-events:none;}
       .ph-status span{display:inline-flex;align-items:center;gap:5px;}
@@ -3765,6 +4046,47 @@
       .ph-bat[data-chg="1"] b{background:#5be37a;}
       .ph-glare{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.085) 0,rgba(255,255,255,.025) 33%,transparent 34%);}
       .ph-rig[data-glare="off"] .ph-glare{display:none;}
+      /* Render live HTML at a larger CSS zoom, then fit it back inside the unchanged bezel. Native inputs remain interactive. */
+      .ph-screen{zoom:var(--display-density,1);transform:scale(var(--display-inverse,1));transform-origin:0 0;}
+      .ph-rig[data-brightness="adjusted"] .ph-screen{filter:brightness(var(--display-brightness,1)) contrast(var(--display-contrast,1));}
+      .ph-rig[data-sharp="on"] .ph-screen{ -webkit-font-smoothing:auto;text-rendering:geometricPrecision; }
+      .ph-rig[data-sharp="on"] .ph-screen .fv-lap-card{background:#0c1821;backdrop-filter:none;-webkit-backdrop-filter:none;}
+      .ph-rig[data-sharp="on"][data-dev] .ph-screen .panel.in-phone,.ph-rig[data-sharp="on"][data-dev] .ph-screen .fv-sub{background:#0d1922;backdrop-filter:none;-webkit-backdrop-filter:none;}
+      .ph-rig[data-sharp="on"] .ph-screen .fv-side,.ph-rig[data-sharp="on"] .ph-screen .fv-bar,.ph-rig[data-sharp="on"] .ph-screen .ph-status{backdrop-filter:none;-webkit-backdrop-filter:none;}
+      .ph-rig[data-sharp="on"] .ph-screen :is(label,legend,button,input,select,.fv-lap-card h3){text-shadow:none;}
+      .ph-rig[data-dev="laptop"] .ph-bezel::before{content:"";position:absolute;z-index:9;pointer-events:none;left:50%;top:4px;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#526784,#101722 55%,#000 80%);}
+      .ph-rig[data-dev="laptop"][data-cut="pill"] .ph-bezel::before{width:30px;border-radius:6px;background:radial-gradient(circle at 70% 50%,#425b80,#080b12 4px,#05070a 5px);}
+      .ph-rig[data-dev="laptop"][data-cut="notch"] .ph-bezel::before{width:42px;height:10px;border-radius:0 0 5px 5px;background:radial-gradient(circle,#425b80,#05070a 5px);}
+      .ph-rig[data-dev="laptop"][data-cut="retro"] .ph-bezel::before{width:26px;height:5px;background:#07090d;border-radius:3px;}
+      .ph-rig[data-dev="laptop"][data-cut="none"] .ph-bezel::before{display:none;}
+      .preset-wrap [hidden]{display:none!important;}
+      .ph-rig[data-dev="laptop"] .fv-lap-tools{position:relative;max-width:none;justify-content:flex-end;z-index:8;pointer-events:auto;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-card>*:not(.fv-lap-ed) *, .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-wxwrap>*:not(.fv-lap-ed) *{pointer-events:none!important;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-ed,.ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-ed *{pointer-events:auto;}
+      .ph-rig[data-dev="laptop"] .fv-lap-ed .ed-grip{width:34px;height:34px;}
+      .fv-lap-ed .ed-size{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;z-index:2;}
+      .ph-screen .fv-lap-ed .ed-size button{padding:3px 7px;font:600 11px system-ui;min-height:24px;color:#eef8fb;border:1px solid #527380;background:#152b38;border-radius:5px;cursor:pointer;}
+      .ph-screen .fv-lap-ed .ed-size button:hover:not(:disabled){background:#34606e;}
+      .ph-screen .fv-lap-ed .ed-size button:disabled{opacity:.35;cursor:default;}
+      .ph-rig[data-dev="laptop"] .fv-lap-ed .ed-eye{top:2px;right:3px;}
+      /* Home style: separate background alpha, crisp foreground, no forced opaque cards in sharp mode. */
+      .ph-rig[data-dev="laptop"] .fv-lap-workspace>.fv-lap-card:not(.fv-lap-shortcut){background:rgba(8,17,23,var(--lap-card-alpha,.84));}
+      .ph-rig[data-dev="laptop"][data-sharp="on"] .ph-screen .fv-lap-workspace>.fv-lap-card:not(.fv-lap-shortcut){background:rgba(12,24,33,var(--lap-card-alpha,.84));}
+      .ph-rig[data-dev="laptop"] .fv-lap-workspace .fv-wx{background:linear-gradient(165deg,color-mix(in srgb,var(--wx1) calc(var(--lap-card-alpha,.84)*100%),transparent),color-mix(in srgb,var(--wx2) calc(var(--lap-card-alpha,.84)*100%),transparent));}
+      .ph-rig[data-dev="laptop"][data-theme="frontvex"] .fv-lap-workspace .fv-wx{background:linear-gradient(150deg,color-mix(in srgb,#25333a calc(var(--lap-card-alpha,.84)*100%),transparent),color-mix(in srgb,#081921 calc(var(--lap-card-alpha,.84)*100%),transparent) 48%,color-mix(in srgb,#0b2a35 calc(var(--lap-card-alpha,.84)*100%),transparent));}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-lap-workspace>.fv-lap-shortcut{padding:0;background:transparent;border:0;backdrop-filter:none;overflow:visible;}
+      .ph-screen .fv-lap-shortcut>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;padding:2px;border:0;background:transparent;cursor:pointer;color:#f0f7fb;overflow:hidden;text-align:center;}
+      .fv-lap-shortcut .lap-app-tile{position:relative;display:grid;place-items:center;flex:none;width:min(86%,calc(38px * var(--lap-icon-size,1)));height:auto;aspect-ratio:1;max-height:65%;background:linear-gradient(145deg,color-mix(in srgb,var(--c1,#32677e) calc(var(--lap-icon-alpha,1)*100%),transparent),color-mix(in srgb,var(--c2,#142d40) calc(var(--lap-icon-alpha,1)*100%),transparent));border:1px solid #91b6c477;border-radius:10px;box-shadow:0 3px 9px #0004;}
+      .fv-lap-shortcut .lap-app-tile svg{width:61%;height:61%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+      .fv-lap-shortcut .lap-app-title{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 11px/1.2 system-ui;text-shadow:0 1px 4px #000;}
+      .fv-lap-workspace[data-labels="off"] .lap-app-title{display:none;}
+      .fv-lap-shortcut .lap-app-badge{position:absolute;right:-5px;top:-4px;padding:1px 4px;border-radius:7px;background:#b83245;color:white;font:600 10px system-ui;}
+      .ph-rig[data-dev="laptop"] .fv-home[data-lap-edit] .fv-lap-shortcut .fv-lap-ed{gap:2px;border-radius:8px;}
+      .fv-lap-shortcut .ed-name{font-size:11px;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .fv-lap-shortcut .ed-dim,.fv-lap-shortcut .ed-size,.fv-lap-shortcut .ed-layer{display:none;}
+      .ph-rig[data-dev="laptop"] .fv-lap-shortcut .ed-grip[data-dir]{width:8px!important;height:8px!important;}
+      .ph-rig[data-dev="laptop"] .ph-screen .fv-lap-shortcut .ed-eye{top:1px;right:10px;height:16px;font-size:9px;padding:0 3px;}
+      .fv-lap-style,.fv-lap-add-select{max-width:145px;height:26px;padding:2px 5px;font:600 11px system-ui;color:#d3e6ec;background:#10232f;border:1px solid #355769;border-radius:6px;}
       /* hands */
       .ph-hand{position:absolute;top:calc(100% - 430px);width:340px;height:1100px;overflow:visible;pointer-events:none;}
       .ph-hand.b{z-index:1;}.ph-hand.f{z-index:4;}
@@ -3872,7 +4194,7 @@
       .fv-pages{position:relative;flex:1 1 auto;min-height:0;margin:6px -14px 0;overflow:hidden;touch-action:pan-y;}
       .fv-track{display:flex;height:100%;width:100%;will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1);}
       .fv-track.drag{transition:none;}
-      .fv-page{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 14px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:max-content;align-content:start;gap:9px 2px;}
+      .fv-page{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 14px;display:grid;grid-template-columns:repeat(var(--fvc,4),1fr);grid-auto-rows:max-content;align-content:start;gap:9px 2px;}
       .fv-dots{flex:none;display:flex;align-items:center;justify-content:center;gap:9px;height:16px;margin-top:2px;}
       .fv-dots.off{visibility:hidden;}
       .ph-screen button.fv-dot{position:relative;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;}
@@ -4043,7 +4365,7 @@
       .mk-btn2{margin:4px 0 9px;}
     </style>
     <section class="panel" id="settingsPanel" aria-label="Modern HUD in-game settings" role="dialog" aria-modal="false">
-      <div class="top" id="dragHandle" title="Drag menu with mouse"><h2>Modern HUD <span style="color:#72d4dd">v0.12.7</span></h2><button class="x" id="close" type="button" aria-label="Close settings">×</button></div>
+      <div class="top" id="dragHandle" title="Drag menu with mouse"><h2>Modern HUD <span id="panelVersion" style="color:#72d4dd"></span></h2><button class="x" id="close" type="button" aria-label="Close settings">×</button></div>
       <p id="menuIntro">Drag the header to move the menu. Drag the bottom-left corner to resize its width and height. Changes apply live and are saved.</p>
       <div class="menu-nav">
         <label>Find a setting<input type="search" id="menuSearch" autocomplete="off" placeholder="e.g. opacity, ODO, shift..."></label>
@@ -4077,7 +4399,7 @@
 
       <fieldset id="phoneMenuSettings"><legend>Phone Menu — Design &amp; Materials</legend>
         <label for="menuStyle" style="display:block;margin:2px 0 6px">Menu style</label>
-        <select id="menuStyle" aria-label="Menu style"><option value="phone">Frontvex phone (in hand)</option><option value="classic">Classic panel</option></select>
+        <select id="menuStyle" aria-label="Menu style"><option value="phone">Frontvex phone (in hand)</option><option value="laptop">Frontvex laptop (3D, beta)</option></select>
         <div class="help" id="phoneFitHelp"></div>
         <div class="help" style="margin-top:9px">Design — pick one, then change any part below:</div>
         <div class="preset-wrap" id="phoneDesignButtons"></div>
@@ -4091,14 +4413,23 @@
         <div class="space" style="margin-top:10px"><label for="phoneBodyColor">Body / material color</label><input id="phoneBodyColor" type="color"></div>
         <div class="space"><label for="phoneBezelColor">Screen border color</label><input id="phoneBezelColor" type="color"></div>
         <div class="space"><label for="phoneAccentColor">Accent color (case, buttons)</label><input id="phoneAccentColor" type="color"></div>
-        <label for="phoneCase" style="display:block;margin:6px 0">Case</label>
-        <select id="phoneCase" aria-label="Phone case"><option value="none">No case</option><option value="bumper">Bumper</option><option value="rugged">Rugged</option></select>
+        <label for="phoneCase" class="ph-only" style="display:block;margin:6px 0">Case</label>
+        <select id="phoneCase" class="ph-only" aria-label="Phone case"><option value="none">No case</option><option value="bumper">Bumper</option><option value="rugged">Rugged</option></select>
         <label for="phoneCutout" style="display:block;margin:9px 0 6px">Front camera / buttons</label>
         <select id="phoneCutout" aria-label="Phone front camera style"><option value="pill">Pill cutout</option><option value="hole">Punch hole</option><option value="notch">Notch</option><option value="retro">Retro (speaker + home button)</option><option value="none">None</option></select>
       </fieldset>
+      <fieldset><legend>Phone Menu — Display Quality</legend>
+        <label for="phoneDisplayQuality" class="mk-lab">Display Quality</label><select id="phoneDisplayQuality"><option value="standard">Standard (1×)</option><option value="hd">HD+ (1.5×, Default)</option><option value="fhd">Full HD+ (2×)</option><option value="qhd">QHD+ (2.67×)</option></select>
+        <div class="help">Render density for the live HTML screen and canvas graphics; physical size is unchanged. Actual sharpness depends on browser/GPU and viewing angle.</div>
+        <div class="space"><label for="phoneBrightness">Screen Brightness</label><b id="phoneBrightnessValue">100%</b></div><input type="range" id="phoneBrightness" min="50" max="150" step="5">
+        <div class="space"><label for="phoneContrast">Screen Contrast</label><b id="phoneContrastValue">100%</b></div><input type="range" id="phoneContrast" min="80" max="150" step="5">
+        <label class="line"><input type="checkbox" id="phoneSharpUI"> Sharp Text &amp; UI</label>
+        <label class="line"><input type="checkbox" id="phoneHighContrastMap"> High Contrast Map</label>
+        <div class="help">Each device saves its own quality, brightness and contrast.</div>
+      </fieldset>
       <fieldset><legend>Phone Menu — 3D, Theme &amp; Hands</legend>
-        <label for="phoneRender" class="mk-lab">Phone look</label>
-        <select id="phoneRender" aria-label="Phone look"><option value="2d">Standard (flat art, in your hands)</option><option value="3d">3D (real phone body, no hands)</option></select>
+        <label for="phoneRender" class="mk-lab ph-only">Phone look</label>
+        <select id="phoneRender" class="ph-only" aria-label="Phone look"><option value="2d">Standard (flat art, in your hands)</option><option value="3d">3D (real phone body, no hands)</option></select>
         <div id="phoneRotationRows"><label for="phoneRotateMode" class="mk-lab">3D rotation control</label>
         <select id="phoneRotateMode"><option value="right">Right mouse + drag (Default)</option><option value="key">Hold key + left mouse drag</option></select>
         <div id="phoneRotateKeyRow"><label for="phoneRotateKey" class="mk-lab">Hold key for rotation</label><select id="phoneRotateKey"><option value="Shift">Shift (Default)</option><option value="Control">Ctrl</option><option value="Alt">Alt</option><option value="KeyA">A</option><option value="KeyB">B</option><option value="KeyC">C</option><option value="KeyD">D</option><option value="KeyE">E</option><option value="KeyF">F</option><option value="KeyG">G</option><option value="KeyH">H</option><option value="KeyI">I</option><option value="KeyJ">J</option><option value="KeyK">K</option><option value="KeyL">L</option><option value="KeyM">M</option><option value="KeyN">N</option><option value="KeyO">O</option><option value="KeyP">P</option><option value="KeyQ">Q</option><option value="KeyR">R</option><option value="KeyS">S</option><option value="KeyT">T</option><option value="KeyU">U</option><option value="KeyV">V</option><option value="KeyW">W</option><option value="KeyX">X</option><option value="KeyY">Y</option><option value="KeyZ">Z</option><option value="Digit0">0</option><option value="Digit1">1</option><option value="Digit2">2</option><option value="Digit3">3</option><option value="Digit4">4</option><option value="Digit5">5</option><option value="Digit6">6</option><option value="Digit7">7</option><option value="Digit8">8</option><option value="Digit9">9</option></select></div>
@@ -4121,19 +4452,30 @@
       <fieldset><legend>Phone Menu — Home Screen &amp; Clock</legend>
         <label for="phoneTimeFormat" style="display:block;margin:9px 0 6px">Clock format</label>
         <select id="phoneTimeFormat" aria-label="Clock format"><option value="system">System default</option><option value="24h">24-hour</option><option value="12h">12-hour (AM / PM)</option></select>
-        <label for="phoneHomeRows" style="display:block;margin:9px 0 6px">Home screen icon rows</label>
-        <select id="phoneHomeRows" aria-label="Home screen icon rows"><option value="auto">Automatic (as many as fit)</option><option value="2">2 rows (swipe for more)</option><option value="1">1 row (swipe for more)</option></select>
-        <div class="space mk-gap"><label>Icon size on the home screen</label><b class="value" id="phoneIconSizeValue">100%</b></div>
-        <div class="fv-sizer"><button type="button" id="phoneIconMinus" aria-label="Smaller icons">−</button><button type="button" id="phoneIconPlus" aria-label="Larger icons">+</button><button type="button" id="phoneIconReset" aria-label="Reset the icon size">100%</button></div>
+        <label for="phoneHomeRows" class="ph-only" style="display:block;margin:9px 0 6px">Home screen icon rows</label>
+        <select id="phoneHomeRows" class="ph-only" aria-label="Home screen icon rows"><option value="auto">Automatic (as many as fit)</option><option value="2">2 rows (swipe for more)</option><option value="1">1 row (swipe for more)</option></select>
+        <div class="space mk-gap ph-only"><label>Icon size on the home screen</label><b class="value" id="phoneIconSizeValue">100%</b></div>
+        <div class="fv-sizer ph-only"><button type="button" id="phoneIconMinus" aria-label="Smaller icons">−</button><button type="button" id="phoneIconPlus" aria-label="Larger icons">+</button><button type="button" id="phoneIconReset" aria-label="Reset the icon size">100%</button></div>
         <div class="space" style="margin-top:10px"><label for="phoneWeatherScale">Weather panel size</label><b class="value" id="phoneWeatherScaleValue">100%</b></div>
         <input id="phoneWeatherScale" type="range" min="70" max="140" step="1">
+      </fieldset>
+      <fieldset id="laptopHomeSettings" hidden><legend>Laptop Menu — Home Screen Cards &amp; Icons</legend>
+        <label for="laptopHomeStyle">Home Screen Style</label><select id="laptopHomeStyle"><option value="cards">Cards (Default)</option><option value="icons">Icons</option><option value="mixed">Mixed</option></select>
+        <div class="space"><label for="laptopCardOpacity">Card Opacity</label><b class="value" id="laptopCardOpacityValue">84%</b></div><input type="range" id="laptopCardOpacity" min="20" max="100" step="1">
+        <div class="space"><label for="laptopIconSize">Icon Size</label><b class="value" id="laptopIconSizeValue">100%</b></div><input type="range" id="laptopIconSize" min="50" max="150" step="1">
+        <div class="space"><label for="laptopIconOpacity">Icon Opacity</label><b class="value" id="laptopIconOpacityValue">100%</b></div><input type="range" id="laptopIconOpacity" min="20" max="100" step="1">
+        <label class="line"><input type="checkbox" id="laptopIconLabels"> Show Icon Labels</label>
+        <div class="help">Each style remembers its own layout. Card opacity changes backgrounds only; Sharp Text &amp; UI stays independent.</div>
+        <div class="help">Freeform layout: X/Y are relative positions, W/H are relative sizes (percent of the base workspace), and Z is layer order. Y can extend below the visible page. Press <b>Customize</b> to move or resize with the mouse. Changes save automatically.</div>
+        <label class="line"><input type="checkbox" id="laptopHomeSnap"> Snap to Grid (2%)</label><label class="line"><input type="checkbox" id="laptopHomeGrid"> Show Grid while editing</label><div id="lapHomeRows"></div>
+        <div class="two"><button id="lapHomeArrange" type="button">Arrange on the Home screen</button><button id="lapHomeReset" type="button">Reset Home layout</button></div>
       </fieldset>
       <fieldset><legend>Phone Menu — Colors &amp; Lighting</legend>
         <div class="space" id="phoneGloveRow" style="margin-top:10px"><label for="phoneGloveColor">Glove color</label><input id="phoneGloveColor" type="color"></div>
         <div class="space" id="phoneSkinRow" style="margin-top:10px"><label for="phoneSkinColor">Skin tone</label><input id="phoneSkinColor" type="color"></div>
         <label class="line"><input type="checkbox" id="phoneGlare"> Glass reflection on the screen</label>
         <label class="line"><input type="checkbox" id="phoneAnimation"> Pull-out animation</label>
-        <label class="line"><input type="checkbox" id="phoneSunlight"> Sunlight on the phone (follows the game's sun)</label>
+        <label class="line"><input type="checkbox" id="phoneSunlight"> Day &amp; night sunlight on the phone (follows the game's weather)</label>
         <div id="phoneSunRow"><label for="phoneSunStrength" class="mk-lab">Sunlight strength</label>
         <select id="phoneSunStrength" aria-label="Sunlight strength"><option value="subtle">Subtle</option><option value="normal">Normal</option><option value="strong">Strong</option></select></div>
         <div class="help" id="phoneSunHelp"></div>
@@ -4153,12 +4495,12 @@
         <div class="space"><label for="phoneCornerY">Move vertically (Y)</label><input id="phoneCornerYNumber" type="number" min="-800" max="1000" step="1"></div>
         <input id="phoneCornerY" type="range" min="-500" max="500" step="1">
         </div>
-        <div class="help">Positive X moves the phone right, positive Y moves it down. You can also drag the phone by its header or its frame. <b>Tab</b> moves between controls, <b>Page Up / Page Down</b> scroll the menu when no text field is selected, <b>Esc</b> puts the phone away.</div>
+        <div class="help" id="phPosHelp">Positive X moves the phone right, positive Y moves it down. You can also drag the phone by its header or its frame. <b>Tab</b> moves between controls, <b>Page Up / Page Down</b> scroll the menu when no text field is selected, <b>Esc</b> puts the phone away.</div>
         <button id="phoneReset" type="button" style="width:100%">Reset phone size / position</button>
-        <div class="help" style="margin-top:9px">Frontvex 1.0 — the software on this phone. The weather card shows the game's weather (read when the phone opens; the round button refreshes it). Swipe the home screen left / right, or use the arrow keys, when the icons need more than one page. <b>‹</b> / <b>›</b> go back and forward, the middle button goes Home.</div>
+        <div class="help" id="phAppHelp" style="margin-top:9px">Frontvex 1.0 — the software on this phone. The weather card shows the game's weather (read when the phone opens; the round button refreshes it). Swipe the home screen left / right, or use the arrow keys, when the icons need more than one page. <b>‹</b> / <b>›</b> go back and forward, the middle button goes Home.</div>
       </fieldset>
-      <fieldset id="phoneWallSettings"><legend>Wallpaper — Frontvex</legend>
-        <div class="help" style="margin:0 0 9px">Pick the wallpaper of the Frontvex home screen. Tip: hold an empty spot on the home screen to open this page (right-click also works unless assigned to 3D rotation).</div>
+      <fieldset id="phoneWallSettings"><legend id="phoneWallLegend">Wallpaper — Frontvex</legend>
+        <div class="help" id="phoneWallIntro" style="margin:0 0 9px">Pick the wallpaper of the Frontvex home screen. Tip: hold an empty spot on the home screen to open this page (right-click also works unless assigned to 3D rotation).</div>
         <div class="fv-thumbs" id="phoneWallThumbs"></div>
         <input id="phoneWallFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" hidden>
         <div class="two" style="margin:12px 0 0"><button id="phoneWallChoose" type="button">Choose picture…</button><button id="phoneWallRemove" type="button">Remove picture</button></div>
@@ -4168,14 +4510,70 @@
         <input id="phoneWallDim" type="range" min="0" max="70" step="1">
         <div class="help" id="phoneWallHelp"></div>
       </fieldset>
-      <fieldset id="markersSettings"><legend>Pin Markers — Manage Pins</legend>
+      <fieldset id="markersSettings"><legend>Pin Markers — Map &amp; Pins</legend>
+        <div id="worldMapPhone"></div>
         <label class="line"><input type="checkbox" id="markersEnabled"> Pin Markers ON/OFF</label>
         <label for="markersCity" class="mk-lab">Current city (manual selection)</label><select id="markersCity"><option>Bayview</option><option>Rockport</option><option>Palmont</option></select><div class="help">The feed does not identify the city. Select the city when changing maps; only its pins are shown and recorded.</div>
         <div class="help">Press the pin key while driving to plant a pin that keeps a speed record. The pin is drawn over the game: a softly rounded label with the speed, and a thin line down to the spot. Pins stay saved on this computer. Default OFF.</div>
-        <button id="markerDrop" type="button" class="mk-btn mk-btn0">Plant a pin here</button>
+        <button id="markerDrop" type="button" class="mk-btn mk-btn0">Plant a pin here</button><div class="help" id="markerDropShortcut">Shortcut: Numpad . (while driving, menu closed)</div>
         <div class="three"><button id="markerDelLast" type="button">Delete last</button><button id="markerDelNear" type="button">Delete nearest</button><button id="markerDelAll" type="button">Delete all</button></div>
         <div class="mk-list" id="markersList" role="list" aria-label="Pins"></div>
         <div class="help" id="markersStatus" aria-live="polite">—</div>
+      </fieldset>
+      <fieldset><legend>Pin Markers — Map Settings</legend>
+        <label for="mapVersion" class="mk-lab">Map Version</label><select id="mapVersion"><option value="original">Original NFSU2 (Default Bayview)</option><option value="extended">NFSU2.xyz (Extended Bayview — TEST)</option></select><div class="help">Original is the installation default. Extended includes the original road network plus 1 surveyed NFSU2.xyz street in the wide-road style. Original stays unchanged. A local owner survey can be previewed before export. Road alignment remains under test.</div>
+        <label for="mapUpdateRate" class="mk-lab">Map &amp; Pins update rate</label><select id="mapUpdateRate"><option value="10">10 Hz — Eco</option><option value="20">20 Hz — Balanced</option><option value="30">30 Hz — Smooth (default)</option><option value="60">60 Hz — Ultra Smooth</option></select>
+        <div class="help">Shared by Laptop, Phone and standalone HUD. Only visible maps render; road geometry is cached. The game feed may update at a different rate.</div>
+        <label class="line"><input type="checkbox" id="mapShowPersonal"> Show personal pins on maps</label>
+        <label class="line"><input type="checkbox" id="mapShowShared"> Show shared pins on maps</label>
+        <label for="mapPinOpacity" class="mk-lab">Map pin opacity (%)</label><input id="mapPinOpacity" type="range" min="0" max="100" step="5">
+        <label class="line"><input type="checkbox" id="mapHudEnabled"> Use FRONTVEX Minimap in Free Roam</label><div class="help">Independent external HUD. Requires a fresh Car Feed. Bayview Map + Custom Race can show it temporarily even when Free Roam is off.</div>
+        <label class="line"><input type="checkbox" id="mapHudCustomOnly"> Show Only During Custom Races</label><div class="help">Overrides Free Roam visibility and uses the Bayview map with the recorded route during active custom race navigation. Requires fresh Car Feed and Show Racing Overlay. Other cities retain the Classic Racing HUD. Turn off to restore your saved display preferences.</div>
+        <label class="line"><input type="checkbox" id="mapHudHideGameRace"> Hide During Game Races (Career / Quick Race)</label><div class="help">Hides the standalone minimap during native game races, not FRONTVEX custom races in free roam. The official feed does not distinguish Career from Quick Race.</div>
+        <label for="mapHudSize" class="mk-lab">Map HUD width (px)</label><input id="mapHudSize" type="range" min="180" max="650" step="5">
+        <label for="mapHudHeight" class="mk-lab">Map HUD height (px)</label><input id="mapHudHeight" type="range" min="120" max="400" step="5">
+        <label for="mapHudX" class="mk-lab">Position X (px)</label><input id="mapHudX" type="range" min="0" max="10000" step="1"><input id="mapHudXNumber" aria-label="Exact X position" type="number" min="0" max="10000" step="1">
+        <label for="mapHudY" class="mk-lab">Position Y (px)</label><input id="mapHudY" type="range" min="0" max="10000" step="1"><input id="mapHudYNumber" aria-label="Exact Y position" type="number" min="0" max="10000" step="1">
+        <label for="mapHudZoom" class="mk-lab">Map HUD zoom</label><input id="mapHudZoom" type="range" min="1" max="35" step="1">
+        <label for="mapHudOpacity" class="mk-lab">Map HUD opacity (%)</label><input id="mapHudOpacity" type="range" min="20" max="100" step="5">
+        <div id="mapHudLegacyBackgroundControl"><label for="mapHudBackground" class="mk-lab">Background opacity (%)</label><input id="mapHudBackground" type="range" min="0" max="100" step="5"></div><div id="mapHudFrontvexBackgroundControl"><label for="mapHudFrontvexBackground" class="mk-lab">Background opacity (%)</label><input id="mapHudFrontvexBackground" type="range" min="0" max="100" step="5"></div>
+        <label class="line"><input type="checkbox" id="mapHudFollow"> Follow Player</label>
+        <label class="line"><input type="checkbox" id="mapHudRotate"> Vehicle Up (rotate map) — off: North Up</label>
+        <label class="line"><input type="checkbox" id="mapHudTitle"> Show HUD Title</label>
+        <label class="line"><input type="checkbox" id="mapHudLocked"> Lock Position &amp; Size</label>
+        <label class="line"><input type="checkbox" id="mapHudClickThrough"> Click Through</label>
+        <div class="help">Customize HUD enables dragging and free resize. Click Done on the HUD to exit. Turn off Click Through for map pan and zoom.</div><button type="button" id="mapHudCustomize">Customize HUD</button><span class="help" id="mapHudCustomizeStatus" aria-live="polite"></span><button type="button" id="mapHudReset">Reset HUD layout</button>
+        <details open><summary>Minimap Appearance</summary>
+        <label for="mapHudShape" class="mk-lab">Frame Shape</label><select id="mapHudShape"><option value="rounded">Rounded Rectangle</option><option value="square">Square</option><option value="circle">Circle</option><option value="wide">Rectangle</option></select>
+        <label for="mapHudStyle" class="mk-lab">Map Style</label><select id="mapHudStyle"><option value="modern">FRONTVEX Style</option><option value="urban">Urban Navigation</option><option value="retro">Retro Navigation</option><option value="carbon">Legacy Carbon Racing</option><option value="minimal">Minimal HUD</option></select><div class="help">FRONTVEX Style uses outlined grey roads, a cyan arrow, circular dotted frame and yellow race route. Other independent presets remain available.</div>
+        <label for="mapHudMaterial" class="mk-lab">Frame Material</label><select id="mapHudMaterial"><option value="matte">Matte</option><option value="carbon">Carbon Fiber</option><option value="metal">Brushed Metal</option><option value="glass">Glass</option><option value="neon">Neon</option><option value="frameless">Frameless</option></select>
+        <label for="mapHudFrameColor" class="mk-lab">Frame Color</label><input id="mapHudFrameColor" type="color">
+        <label for="mapHudFrameThickness" class="mk-lab">Frame Thickness (px)</label><input id="mapHudFrameThickness" type="range" min="0" max="8" step="1">
+        <label for="mapHudFrameOpacity" class="mk-lab">Frame Opacity (%)</label><input id="mapHudFrameOpacity" type="range" min="0" max="100" step="5">
+        <label for="mapHudRoadOpacity" class="mk-lab">Road Opacity (%)</label><input id="mapHudRoadOpacity" type="range" min="0" max="100" step="5">
+        <div id="mapHudCarbonControls" hidden><label for="mapHudCarbonRoadThickness" class="mk-lab">Road Thickness (%)</label><input id="mapHudCarbonRoadThickness" type="range" min="50" max="150" step="5"><button type="button" id="mapHudCarbonReset">Reset FRONTVEX Style Defaults</button><div class="help">The default player arrow color becomes cyan in FRONTVEX Style; custom colors and size still apply.</div></div>
+        <label for="mapHudArrowColor" class="mk-lab">Player Arrow Color (all Bayview maps)</label><input id="mapHudArrowColor" type="color">
+        <label for="mapHudArrowSize" class="mk-lab">Player Arrow Size (%)</label><input id="mapHudArrowSize" type="range" min="50" max="200" step="5">
+        <button type="button" id="mapHudArrowReset">Reset Player Arrow to Default</button>
+        <label class="line"><input id="mapHudStyleRoute" type="checkbox"> Use map style race route color (off: Racing color)</label>
+        <label class="line"><input id="mapHudCompass" type="checkbox"> Show Compass</label>
+        <button type="button" id="mapHudAppearanceReset">Reset Appearance</button></details>
+        <details open><summary>Shop Icons</summary>
+        <label class="line"><input type="checkbox" id="mapShowShopIcons"> Show Shop Icons</label>
+        <label class="line"><input type="checkbox" id="mapShopAnimation"> Shop Icon Animation</label>
+        <label class="line"><input type="checkbox" id="mapShopNames"> Show Shop Names</label>
+        <label class="line"><input type="checkbox" id="mapShopShadow"> Original Shop Colors — Soft Shadow</label>
+        <label for="mapShopMiniSize" class="mk-lab">Mini Map Icon Size (%)</label><input id="mapShopMiniSize" type="range" min="50" max="150" step="5">
+        <label for="mapShopPhoneSize" class="mk-lab">Phone Map Icon Size (%)</label><input id="mapShopPhoneSize" type="range" min="50" max="150" step="5">
+        <label for="mapShopLaptopSize" class="mk-lab">Laptop Map Icon Size (%)</label><input id="mapShopLaptopSize" type="range" min="50" max="150" step="5">
+        <button type="button" id="mapShopReset">Reset Shop Defaults</button><div class="help">Original Bayview reference-map positions (estimated; verify in game). Icons stay upright. Animation pauses during races, on hidden maps, and without fresh Car Feed. Personal/shared GPS pins are unchanged.</div></details>
+        <details><summary>Bayview coordinate calibration (TEST)</summary><div class="help">Original route centerlines; alignment with NFSU2.xyz must be verified. Road types are width estimates, elevation not decoded. Leave the default values unless calibration is needed.</div>
+        <label for="mapRotation" class="mk-lab">Rotation (degrees)</label><input id="mapRotation" type="number" min="-180" max="180" step="1">
+        <label class="line"><input id="mapMirrorX" type="checkbox"> Mirror X axis</label>
+        <label for="mapCoordinateScale" class="mk-lab">Coordinate scale (1000 = 1:1)</label><input id="mapCoordinateScale" type="number" min="100" max="10000" step="1">
+        <label for="mapOffsetX" class="mk-lab">Map X offset</label><input id="mapOffsetX" type="number" min="-20000" max="20000" step="1">
+        <label for="mapOffsetY" class="mk-lab">Map Y offset</label><input id="mapOffsetY" type="number" min="-20000" max="20000" step="1">
+        <button id="mapCalibrationReset" type="button">Reset calibration</button></details>
       </fieldset>
       <fieldset><legend>Pin Markers — Recording &amp; Appearance</legend>
         <label for="markersMode" class="mk-lab mk-lab1">How a pin records</label>
@@ -4283,10 +4681,10 @@
         <div id="hudTextOpacityControls"><div class="space"><label for="hudTextOpacity">Text / numbers opacity</label><span class="value" id="hudTextOpacityValue">100%</span></div>
         <input type="range" id="hudTextOpacity" min="0" max="100" step="5"></div>
         <label for="hudUpdateFps" style="display:block;margin:7px 0 5px">HUD update rate (FPS-friendly)</label>
-        <select id="hudUpdateFps"><option value="10">10 Hz (lowest use)</option><option value="15">15 Hz (Eco)</option><option value="20">20 Hz (Default)</option><option value="25">25 Hz (Balanced)</option><option value="30">30 Hz (Smoother)</option></select>
+        <select id="hudUpdateFps"><option value="10">10 Hz — minimal</option><option value="15">15 Hz — light</option><option value="20">20 Hz — standard</option><option value="25">25 Hz — fluid</option><option value="30">30 Hz — fast</option><option value="60">60 Hz — maximum</option></select>
         <label for="hudPerformanceMode" style="display:block;margin:10px 0 5px">Performance 2.0</label>
-        <select id="hudPerformanceMode"><option value="eco">Eco — max 15 Hz, no warning pulse animation</option><option value="balanced">Balanced (default)</option><option value="smooth">Smooth — use selected refresh rate</option></select>
-        <div class="help">The HUD renders only after new Car Feed messages, skips unnecessary DOM writes and pauses updates when the tab is hidden. Eco reduces cosmetic animations; this does not change the game's FPS cap.</div>
+        <select id="hudPerformanceMode"><option value="eco">Eco — capped at 15 Hz, no warning pulse</option><option value="balanced">Balanced — uses the rate above (default)</option><option value="smooth">Smooth — same rate, quicker icon updates</option><option value="high">High Performance — locked to 60 Hz</option></select>
+        <div class="help">The HUD redraws only after new Car Feed messages, skips unnecessary DOM writes and pauses while the tab is hidden. The rate is a ceiling, not a promise: the real speed is the lowest of the game's feed, your monitor's refresh rate and this setting, and 60 Hz costs more CPU. Eco lowers the ceiling to 15 Hz and drops cosmetic animation; High Performance forces 60 Hz whatever the rate above says. None of this changes the game's own FPS. Defaults: 20 Hz and Balanced.</div>
       </fieldset>
       <fieldset><legend>Visual Effects — Speed Sensation</legend>
         <label class="line"><input type="checkbox" id="speedSensationEnabled"> Enable Speed Sensation</label>
@@ -4535,10 +4933,11 @@
         <label class="line"><input type="checkbox" id="analogDepthEnabled"> Subtle 3D dial trim (optional)</label>
       </fieldset>
       <fieldset id="odometerSettings"><legend>Odometer — Mileage by Car</legend>
-        <div class="help">Choose the car you are currently driving. Each model has its OWN stored mileage. Switching cars never resets the others. Mileage selection remains manual; automatic HUD selection uses the live Car Feed independently.</div>
+        <div class="help">Choose the car you are currently driving. Each model has its OWN stored mileage. Switching cars never resets the others. With "Follow the detected car" ON (the default) the counter switches to the car the game reports; you can still choose another car below.</div>
         <label for="odometerCarSelect" style="display:block;margin:9px 0 5px">Current vehicle (34 car models) — manual override</label>
         <select id="odometerCarSelect" aria-label="Select vehicle for mileage">
           <option value="">— Select a car first —</option><option value="ACURA_RSX">Acura RSX Type-S</option><option value="AUDI_A3">Audi A3 3.2 quattro</option><option value="AUDI_TT">Audi TT 3.2 quattro</option><option value="CADILLAC_ESCALADE">Cadillac Escalade</option><option value="FORD_FOCUS">Ford Focus ZX3</option><option value="FORD_MUSTANG">Ford Mustang GT</option><option value="HONDA_CIVIC">Honda Civic Si</option><option value="HONDA_INTEGRA">Honda Integra Type R</option><option value="HONDA_S2000">Honda S2000</option><option value="HUMMER_H2">Hummer H2</option><option value="HYUNDAI_TIBURON">Hyundai Tiburon GT</option><option value="INFINITI_G35">Infiniti G35</option><option value="LEXUS_IS300">Lexus IS 300</option><option value="LINCOLN_NAVIGATOR">Lincoln Navigator</option><option value="MAZDA_MX5">Mazda MX-5 / Miata</option><option value="MAZDA_RX7">Mazda RX-7</option><option value="MAZDA_RX8">Mazda RX-8</option><option value="MITSUBISHI_3000GT">Mitsubishi 3000GT</option><option value="MITSUBISHI_ECLIPSE">Mitsubishi Eclipse GSX</option><option value="MITSUBISHI_EVO8">Mitsubishi Lancer Evolution VIII</option><option value="NISSAN_240SX">Nissan 240SX</option><option value="NISSAN_350Z">Nissan 350Z</option><option value="NISSAN_SENTRA">Nissan Sentra SE-R Spec V</option><option value="NISSAN_SKYLINE">Nissan Skyline GT-R R34</option><option value="PEUGEOT_106">Peugeot 106</option><option value="PEUGEOT_206">Peugeot 206</option><option value="PONTIAC_GTO">Pontiac GTO</option><option value="SUBARU_IMPREZA">Subaru Impreza WRX STi</option><option value="SUBARU_IMPREZA_25RS">Subaru Impreza 2.5 RS</option><option value="TOYOTA_CELICA">Toyota Celica GT-S</option><option value="TOYOTA_COROLLA">Toyota Corolla GT-S</option><option value="TOYOTA_SUPRA">Toyota Supra</option><option value="VAUXHALL_CORSA">Vauxhall Corsa 1.8</option><option value="VOLKSWAGEN_GOLF">Volkswagen Golf GTI</option></select>
+        <label class="line"><input type="checkbox" id="odometerFollowCar"> Follow the detected car (automatic mileage)</label>
         <div class="help">Choosing a car loads its ODO. Legacy model HUD links apply as fallback in manual mode if no personal Car ID assignment exists. Live vehicle identification takes priority over this mileage selector.</div>
         <div class="space"><span>HUD assigned to this model</span><span class="value" id="carAssignedHudValue">Select a car</span></div>
         <div class="two"><button id="carAssignCurrentHud" type="button">Assign current HUD to car</button><button id="carResetAssignedHud" type="button">Reset car's HUD</button></div>
@@ -4761,7 +5160,7 @@
                     <button type="button" class="fv-app" data-app="calendar" aria-label="Calendar" title="Calendar"><span class="fv-ico" data-live="1"><svg class="cal-icon" viewBox="0 0 60 60" aria-hidden="true"><text class="cal-w" x="30" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ff3b30" stroke="none">THU</text><text class="cal-d" x="30" y="47.5" text-anchor="middle" font-size="32" font-weight="300" fill="#16171b" stroke="none">26</text></svg></span><span class="fv-name">Calendar</span></button>
                     <button type="button" class="fv-app" data-app="weather" aria-label="Weather" title="Weather"><span class="fv-ico"><svg class="wx-ico" viewBox="0 0 64 64" aria-hidden="true" data-cel="sun" data-cloud="1" data-rain="0"><g class="g-sun"><circle cx="24" cy="24" r="10.5" fill="#FFD23F"/><g stroke="#FFD23F" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M24 5.5v4M24 38.5v4M5.5 24h4M38.5 24h4M10.9 10.9l2.8 2.8M34.3 34.3l2.8 2.8M10.9 37.1l2.8-2.8M34.3 13.7l2.8-2.8"/></g></g><g class="g-moon"><path d="M37 31.4A14 14 0 1 1 20.6 7.6a11.2 11.2 0 0 0 16.4 23.8z" fill="#EEF0F8"/></g><g class="g-cloud"><path d="M22 52a11 11 0 0 1 1.2-21.9A15 15 0 0 1 52 34.5 8.8 8.8 0 0 1 50.6 52z" fill="#F6F9FD"/><path d="M22 52h28.6A8.8 8.8 0 0 0 52 34.5c.2 1.5.1 2.7-.2 3.8-6.6 4.6-16.6 2.8-24.4 3.2A11 11 0 0 1 22 52z" fill="#C5D0E0" opacity=".6"/></g><g class="g-rain" stroke="#5AB8FF" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M25 55.6l-2.2 5M34 55.6l-2.2 5M43 55.6l-2.2 5"/></g></svg></span><span class="fv-name">Weather</span></button>
                     <button type="button" class="fv-app" data-app="wallpaper" aria-label="Wallpaper" title="Wallpaper"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="4.6" width="17.2" height="14.8" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.2 17l5-4.6 3.4 3 3-2.6 5 4.2"/></svg></span><span class="fv-name">Wallpaper</span></button>
-                    <button type="button" class="fv-app" data-app="markers" aria-label="Markers" title="Markers"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-6.6-5.5-6.6-10.8a6.6 6.6 0 0 1 13.2 0C18.6 15.7 12 21.2 12 21.2z"/><circle cx="12" cy="10.3" r="2.5"/></svg></span><span class="fv-name">Markers</span></button>
+                    <button type="button" class="fv-app" data-app="markers" aria-label="Map &amp; Pins" title="Map &amp; Pins"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2s-6.6-5.5-6.6-10.8a6.6 6.6 0 0 1 13.2 0C18.6 15.7 12 21.2 12 21.2z"/><circle cx="12" cy="10.3" r="2.5"/></svg></span><span class="fv-name">Map &amp; Pins</span></button>
                     <button type="button" class="fv-app" data-app="driving" aria-label="Driving" title="Driving"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.3"/><path d="M3.3 10.6l6.4 1.1M20.7 10.6l-6.4 1.1M12 14.3V21"/></svg></span><span class="fv-name">Driving</span></button>
                     <button type="button" class="fv-app" data-app="status" aria-label="Status HUD" title="Status HUD"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12.4h4.2l2.3-6.2 4.2 12 2.4-5.8h5.3"/></svg></span><span class="fv-name">Status HUD</span></button>
                     <button type="button" class="fv-app" data-app="profiles" aria-label="Profiles" title="Profiles"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 7.2a2 2 0 0 1 2-2h4l2 2.2h7.6a2 2 0 0 1 2 2v8.2a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/></svg></span><span class="fv-name">Profiles</span></button>
@@ -4770,6 +5169,7 @@
                     <button type="button" class="fv-app" data-app="messages" aria-label="Messages" title="Messages"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8.8 8.8 0 0 1-9 8.5 10 10 0 0 1-3.5-.6L3 21l1.6-5A8.1 8.1 0 0 1 3 11a9 9 0 0 1 18 0z"/><path d="M7.5 10h9M7.5 13h6"/></svg></span><span class="fv-name">Messages</span></button>
                     <button type="button" class="fv-app" data-app="mycar" aria-label="My Car" title="My Car"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16M4 16v2m16-2v2M7 13h2m6 0h2M4 11h16"/></svg></span><span class="fv-name">My Car</span></button>
                     <button type="button" class="fv-app" data-app="racing" aria-label="Racing" title="Frontvex Racing"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c5-5 9 5 15 0v11c-6 5-10-5-15 0M10 4v11m5-8v11M5 10c5-5 9 5 15 0"/></svg></span><span class="fv-name">Racing</span></button>
+                    <button type="button" class="fv-app" data-app="news" aria-label="FRONTVEX News" title="FRONTVEX News"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span class="fv-name">News</span></button>
                     <button type="button" class="fv-app" data-app="updates" aria-label="Software Update" title="Software Update"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="fv-notification-badge" hidden aria-hidden="true">!</span></span><span class="fv-name">Updates</span></button>
                     <button type="button" class="fv-app" data-app="phone" aria-label="Phone" title="Phone"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg></span><span class="fv-name">Phone</span></button>
                     <button type="button" class="fv-app" data-app="sounds" aria-label="Sounds" title="Sounds"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><span class="fv-name">Sounds</span></button>
@@ -4808,12 +5208,13 @@
                     <p data-racing="status" role="status">Loading local tracks…</p>
                     <div data-racing="page-create" role="tabpanel"><h3>Race Track Creator</h3><p>Stop at the start in Free Roam. Set START &amp; Record, drive your route, stop at the finish, then reopen Racing to set FINISH. Track points use actual 3D car coordinates.</p><label><strong>Track name (required)</strong><input type="text" data-racing="name" maxlength="60" placeholder="Enter a race name" required></label><p class="race-meta">Name your track before recording. You can edit the name again before saving.</p><label>City (manual)<select data-racing="city"><option>Bayview</option><option>Rockport</option><option>Palmont</option></select></label><canvas data-racing="preview" width="320" height="210" aria-label="Recorded route preview"></canvas><p class="race-meta" data-racing="info">No recording</p><button type="button" class="fc-btn" data-racing="start" disabled>Set START &amp; Record</button><button type="button" class="fc-btn" data-racing="finish" hidden>Set FINISH</button><button type="button" class="fc-btn" data-racing="save" hidden>Save Track</button><button type="button" class="fc-btn mc-danger" data-racing="cancel" hidden>Discard Recording</button></div>
                     <div data-racing="page-tracks" role="tabpanel" hidden><h3>My Tracks</h3><select data-racing="tracks" aria-label="Saved tracks"></select><p class="race-meta">Load Track, drive to the START line, stop just behind it and wait for the 5-second Practice countdown.</p><canvas data-racing="saved-preview" width="320" height="210" aria-label="Saved route preview"></canvas><p class="race-meta" data-racing="saved-info"></p><button type="button" class="fc-btn" data-racing="navigate">Load Track / Solo Test</button><button type="button" class="fc-btn" data-racing="stop-navigation" hidden>Unload Track / Leave Race</button><button type="button" class="fc-btn mc-danger" data-racing="delete" disabled>Delete Track</button></div>
-                    <div data-racing="page-multi" role="tabpanel" hidden><h3>Share Race Track</h3><p>Select a track in My Tracks first, then select an online registered Frontvex friend. Both need v0.11.66 or newer and online communication. First Share Race Track, then your friend opens Invitations and selects Accept &amp; Save Track. Only then can you send Challenge Friend. Both game tabs must stay open.</p><label>Friend<select data-racing="friend"></select></label><button type="button" class="fc-btn" data-racing="send-track" disabled>Share Race Track</button><button type="button" class="fc-btn" data-racing="cancel-share">Cancel Transfer</button><p data-racing="share-status" role="status"></p><button type="button" class="fc-btn" data-racing="challenge" disabled>Challenge Friend</button><h3>PvP Lobby</h3><p data-racing="pvp-status">No active PvP lobby.</p><p>Automatic Countdown: both players must stop behind START for 2 seconds. No manual Ready or Start button.</p><button type="button" class="fc-btn mc-danger" data-racing="pvp-leave" hidden>Leave Race</button></div><div data-racing="page-invites" role="tabpanel" hidden><h3>Race Invitations &amp; Received Tracks</h3><p>Accept a PvP invitation to load the race for both players. Drive to START and stop for 2 seconds.</p><p data-racing="invite-status" role="status"></p><div data-racing="invitations"></div></div><div data-racing="page-history" role="tabpanel" hidden><h3>Race History</h3><div data-racing="history"></div></div><div data-racing="page-settings" role="tabpanel" hidden><h3>Racing HUD Settings</h3><p>Independent overlay above the game minimap. Use X/Y to align it for your display. Changes are saved locally.</p><label class="mc-switch"><input type="checkbox" data-racing="pref-pauseTest"> Enable Start With Pause (Test Mode)</label><p>For testing two clients on one PC. Enable on both before inviting. A parked player can stay ready while paused or in a background tab; pauses count toward race time. Normal racing: OFF. Max pause / connection grace: 120 seconds.</p><label class="mc-switch"><input type="checkbox" data-racing="pref-overlay" checked> Show Racing Overlay</label><label class="mc-switch"><input type="checkbox" data-racing="pref-worldPins" checked> Show 3D Race Pins (START / FINISH / Next CP)</label><label class="mc-switch"><input type="checkbox" data-racing="pref-arrow" checked> Show Navigation Arrow</label><label class="mc-switch"><input type="checkbox" data-racing="pref-turnDistance" checked> Distance to Next Turn</label><label class="mc-switch"><input type="checkbox" data-racing="pref-checkpoints" checked> Next Checkpoint Only</label><label class="race-number"><span>Checkpoint Opacity (%)</span><input type="number" data-racing="pref-checkpointOpacity" min="0" max="100" step="5" value="50"></label><label class="race-number"><span>3D Checkpoint Height (m)</span><input type="number" data-racing="pref-checkpointHeight" min="0.5" max="20" step="0.1" value="3.2"></label><label class="race-number"><span>3D Checkpoint Visibility Range (m, 0 = unlimited)</span><input type="number" data-racing="pref-checkpointRange" min="0" max="5000" step="50" value="0"></label><label class="mc-switch"><input type="checkbox" data-racing="pref-progress" checked> Track Progress</label><label class="mc-switch"><input type="checkbox" data-racing="pref-opponentMarker" checked> Opponent Marker</label><label class="mc-switch"><input type="checkbox" data-racing="pref-racePosition" checked> Race Position</label><label class="mc-switch"><input type="checkbox" data-racing="pref-raceTimer" checked> Race Timer</label><label class="race-number"><span>HUD Scale (%)</span><input type="number" data-racing="pref-scale" min="30" max="200" step="5" value="100"></label><label class="race-number"><span>Background Opacity (%)</span><input type="number" data-racing="pref-opacity" min="0" max="100" step="5" value="45"></label><label class="race-number"><span>Position X (px)</span><input type="number" data-racing="pref-x" min="-2000" max="2000" step="1" value="0"></label><label class="race-number"><span>Position Y (px, positive = up)</span><input type="number" data-racing="pref-y" min="-2000" max="2000" step="1" value="0"></label><label>Track Color<input type="color" data-racing="pref-track" value="#42d9eb"></label><label>My Color<input type="color" data-racing="pref-me" value="#45e97d"></label><label>Opponent Color<input type="color" data-racing="pref-opponent" value="#ff9a3e"></label><label>Navigation Arrow<input type="color" data-racing="pref-arrowColor" value="#f7d653"></label><label>START<input type="color" data-racing="pref-start" value="#38df79"></label><label>FINISH<input type="color" data-racing="pref-finish" value="#ff6464"></label><label>Checkpoint<input type="color" data-racing="pref-checkpoint" value="#ffffff"></label><button type="button" class="fc-btn" data-racing="reset-overlay">Reset Overlay Settings</button></div>
+                    <div data-racing="page-multi" role="tabpanel" hidden><h3>Share Race Track</h3><p>Select a track in My Tracks first, then select an online registered Frontvex friend. Both need v0.11.66 or newer and online communication. First Share Race Track, then your friend opens Invitations and selects Accept &amp; Save Track. Only then can you send Challenge Friend. Both game tabs must stay open.</p><label>Friend<select data-racing="friend"></select></label><button type="button" class="fc-btn" data-racing="send-track" disabled>Share Race Track</button><button type="button" class="fc-btn" data-racing="cancel-share">Cancel Transfer</button><p data-racing="share-status" role="status"></p><button type="button" class="fc-btn" data-racing="challenge" disabled>Challenge Friend</button><h3>PvP Lobby</h3><p data-racing="pvp-status">No active PvP lobby.</p><p>Automatic Countdown: both players must stop behind START for 2 seconds. No manual Ready or Start button.</p><button type="button" class="fc-btn mc-danger" data-racing="pvp-leave" hidden>Leave Race</button></div><div data-racing="page-invites" role="tabpanel" hidden><h3>Race Invitations &amp; Received Tracks</h3><p>Accept a PvP invitation to load the race for both players. Drive to START and stop for 2 seconds.</p><p data-racing="invite-status" role="status"></p><div data-racing="invitations"></div></div><div data-racing="page-history" role="tabpanel" hidden><h3>Race History</h3><div data-racing="history"></div></div><div data-racing="page-settings" role="tabpanel" hidden><h3>Racing HUD Settings</h3><p>Independent overlay above the game minimap. Use X/Y to align it for your display. Changes are saved locally.</p><label class="mc-switch"><input type="checkbox" data-racing="pref-pauseTest"> Enable Start With Pause (Test Mode)</label><p>For testing two clients on one PC. Enable on both before inviting. A parked player can stay ready while paused or in a background tab; pauses count toward race time. Normal racing: OFF. Max pause / connection grace: 120 seconds.</p><label class="mc-switch"><input type="checkbox" data-racing="pref-overlay" checked> Show Racing Overlay</label><label>Race Map Display<select data-racing="pref-mapDisplay"><option value="dedicated">Classic Racing HUD</option><option value="bayview">Bayview Map + Custom Race</option></select></label><p>Bayview mode temporarily opens the standalone map for an active Bayview race and hides the entire Classic Racing HUD. Show Only During Custom Races in Map Settings temporarily overrides this selection for Bayview; Show Racing Overlay remains the master switch. 3D race pins, countdown and race tracking remain active. Other cities use the Classic Racing HUD.</p><label class="mc-switch"><input type="checkbox" data-racing="pref-worldPins" checked> Show 3D Race Pins (START / FINISH / Next CP)</label><label class="mc-switch"><input type="checkbox" data-racing="pref-arrow" checked> Show Navigation Arrow</label><label class="mc-switch"><input type="checkbox" data-racing="pref-turnDistance" checked> Distance to Next Turn</label><label class="mc-switch"><input type="checkbox" data-racing="pref-checkpoints" checked> Next Checkpoint Only</label><label class="race-number"><span>Checkpoint Opacity (%)</span><input type="number" data-racing="pref-checkpointOpacity" min="0" max="100" step="5" value="50"></label><label class="race-number"><span>3D Checkpoint Height (m)</span><input type="number" data-racing="pref-checkpointHeight" min="0.5" max="20" step="0.1" value="3.2"></label><label class="race-number"><span>3D Checkpoint Visibility Range (m, 0 = unlimited)</span><input type="number" data-racing="pref-checkpointRange" min="0" max="5000" step="50" value="0"></label><label class="mc-switch"><input type="checkbox" data-racing="pref-progress" checked> Track Progress</label><label class="mc-switch"><input type="checkbox" data-racing="pref-opponentMarker" checked> Opponent Marker</label><label class="mc-switch"><input type="checkbox" data-racing="pref-racePosition" checked> Race Position</label><label class="mc-switch"><input type="checkbox" data-racing="pref-raceTimer" checked> Race Timer</label><label class="race-number"><span>HUD Scale (%)</span><input type="number" data-racing="pref-scale" min="30" max="200" step="5" value="100"></label><label class="race-number"><span>Background Opacity (%)</span><input type="number" data-racing="pref-opacity" min="0" max="100" step="5" value="45"></label><label class="race-number"><span>Position X (px)</span><input type="number" data-racing="pref-x" min="-2000" max="2000" step="1" value="0"></label><label class="race-number"><span>Position Y (px, positive = up)</span><input type="number" data-racing="pref-y" min="-2000" max="2000" step="1" value="0"></label><label>Track Color<input type="color" data-racing="pref-track" value="#42d9eb"></label><label>My Color<input type="color" data-racing="pref-me" value="#45e97d"></label><label>Opponent Color<input type="color" data-racing="pref-opponent" value="#ff9a3e"></label><label>Navigation Arrow<input type="color" data-racing="pref-arrowColor" value="#f7d653"></label><label>START<input type="color" data-racing="pref-start" value="#38df79"></label><label>FINISH<input type="color" data-racing="pref-finish" value="#ff6464"></label><label>Checkpoint<input type="color" data-racing="pref-checkpoint" value="#ffffff"></label><button type="button" class="fc-btn" data-racing="reset-overlay">Reset Overlay Settings</button></div>
                   </section>
+                  <section class="fv-sec" data-sub="news" id="fvNews" hidden></section>
                   <section class="fv-sec fvx-update" data-sub="updates" id="fvUpdates" hidden>
                     <div class="fvx-update-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><h3 data-update="title" role="status">Checking for updates…</h3><p data-update="description"></p></div>
                     <dl class="wxp-list"><div><dt>Installed version</dt><dd data-update="installed">—</dd></div><div><dt>Latest version</dt><dd data-update="latest">—</dd></div><div><dt>Release date</dt><dd data-update="date">—</dd></div><div><dt>Last checked</dt><dd data-update="checked">—</dd></div><div><dt>Platform</dt><dd>Desktop Chromium</dd></div><div><dt>Channel</dt><dd>Public BETA</dd></div></dl>
-                    <button type="button" class="fc-btn fvx-update-primary" data-update="download" hidden>Download Update</button><button type="button" class="fc-btn" data-update="notes">What's New</button><button type="button" class="fc-btn" data-update="check">Check for Updates</button><details class="fvx-update-help" data-update="help"><summary>How to Update</summary><ol><li>Save your Recovery Key and make a local safety backup before updating.</li><li>Download the latest ZIP from the official GitHub repository.</li><li>Close all game tabs. Extract the ZIP into your existing FRONTVEX extension folder, replacing the files. Keep the same folder and browser profile.</li><li>Open <code>chrome://extensions</code> (Chrome) or <code>edge://extensions</code> (Edge). Enable Developer mode if needed, then click <strong>Reload</strong> on your existing FRONTVEX extension.</li><li>Open the game again. Check your version, profile and contacts.</li></ol><div class="fvx-update-warning"><strong>Important — Do not uninstall!</strong><p>Do not click Remove or load the update from a different folder. Removing the extension may erase locally stored identity keys, contacts, settings and reports. A normal in-place update retains the existing extension ID and data.</p><p>Keep your Recovery Key private. A new installation is not an update.</p></div></details>
+                    <button type="button" class="fc-btn fvx-update-primary" data-update="download" hidden>Download Update</button><button type="button" class="fc-btn" data-update="notes">What's New</button><button type="button" class="fc-btn" data-update="check">Check for Updates</button><details class="fvx-update-help" data-update="help"><summary>How to Update (Private Admin)</summary><ol><li>Save your Recovery Key and make a local safety backup before updating.</li><li>Use the latest private Admin ZIP supplied by the project owner. Do not replace this build with a public ZIP.</li><li>Close all game tabs. Extract the ZIP into your existing FRONTVEX extension folder, replacing the files. Keep the same folder and browser profile.</li><li>Open <code>chrome://extensions</code> (Chrome) or <code>edge://extensions</code> (Edge). Enable Developer mode if needed, then click <strong>Reload</strong> on your existing FRONTVEX extension.</li><li>Open the game again. Check your version, profile and contacts.</li></ol><div class="fvx-update-warning"><strong>Important — Do not uninstall!</strong><p>Do not click Remove or load the update from a different folder. Removing the extension may erase locally stored identity keys, contacts, settings and reports. A normal in-place update retains the existing extension ID and data.</p><p>Keep your Recovery Key private. A new installation is not an update.</p></div></details>
                     <p class="wxp-note">Update checks use official public release metadata. No automatic code installation.</p>
                   </section>
                   <section class="fv-sec fc-root" data-sub="contacts" id="fvContacts" hidden></section>
@@ -4841,7 +5242,7 @@
                       <div><dt>Sun height</dt><dd id="fvWxpSun">—</dd></div>
                       <div><dt>Updated</dt><dd id="fvWxpAt">—</dd></div>
                     </dl>
-                    <p class="wxp-note">The weather comes from the game's View Feed. It is read once each time the phone opens, and again when you press the round button. The game sends it only while the 3D world is drawn. Clock, clouds, road wetness and sun height need the game's Daytime mod; the rain value works without it. Nothing is sent anywhere.</p>
+                    <p class="wxp-note" id="phWxNote">The weather comes from the game's View Feed. It is read once each time the phone opens, and again when you press the round button. The game sends it only while the 3D world is drawn. Clock, clouds, road wetness and sun height need the game's Daytime mod; the rain value works without it. Nothing is sent anywhere.</p>
                   </section>
                 </div>
                 <div class="fv-bar" id="fvBar" data-app="home"><span class="fv-bico" id="fvBarIco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2h9.2M8 5.2v13.6M8 11.8h6.6"/></svg></span><b id="fvTitle">Frontvex</b><span class="fv-sp"></span><button type="button" class="fv-close" id="fvClose" aria-label="Put the phone away" title="Put the phone away (Esc)">×</button></div>
@@ -5006,7 +5407,7 @@
     if(title.includes('keyboard'))return 'keys';
     if(title.includes('damage')||title.includes('telemetry')||title.includes('visual effects')||title.includes('pin markers'))return 'driving';
     if(title.includes('profiles')||title.includes('odometer'))return 'profile';
-    if(title.includes('colors')||title.includes('customization')||title.includes('phone menu')||title.includes('wallpaper'))return 'color';
+    if(title.includes('colors')||title.includes('customization')||title.includes('phone menu')||title.includes('laptop menu')||title.includes('wallpaper'))return 'color';
     return 'main';
   }
   const sectionPanel=menuShadow.getElementById('settingsPanel');
@@ -5016,7 +5417,7 @@
   let sectionScope='',sectionSelected='',sectionSignature='';
   const sectionLabel=f=>String(f.querySelector('legend')?.textContent||'Settings').replace(/^Visual Effects — /,'');
   const sectionKey=f=>String(menuFieldsets.indexOf(f));
-  function sectionArea(f){const t=(f.querySelector('legend')?.textContent||'').toLowerCase();if(t.includes('visual effects'))return 'Visual Effects';if(t.includes('phone menu'))return 'Phone';if(t.includes('wallpaper'))return 'Wallpaper';if(t.includes('pin markers'))return 'Markers';if(t.includes('independent 2026')||t.includes('pedals hud'))return 'Status HUD';if(t.includes('keyboard'))return 'Shortcuts';if(t.includes('engine damage')||t.includes('telemetry'))return 'Driving';if(t.includes('profiles')||t.includes('odometer'))return 'Profiles';if(t.includes('colors')||t.includes('customization')||t.includes('glass cover'))return 'Colors';return 'Cars HUD';}
+  function sectionArea(f){const t=(f.querySelector('legend')?.textContent||'').toLowerCase();if(t.includes('visual effects'))return 'Visual Effects';if(t.includes('phone menu')||t.includes('laptop menu'))return 'Phone';if(t.includes('wallpaper'))return 'Wallpaper';if(t.includes('pin markers'))return 'Markers';if(t.includes('independent 2026')||t.includes('pedals hud'))return 'Status HUD';if(t.includes('keyboard'))return 'Shortcuts';if(t.includes('engine damage')||t.includes('telemetry'))return 'Driving';if(t.includes('profiles')||t.includes('odometer'))return 'Profiles';if(t.includes('colors')||t.includes('customization')||t.includes('glass cover'))return 'Colors';return 'Cars HUD';}
   function chooseMenuSection(value){sectionSelected=value;closeHelpPopup();filterMenuSections();sectionPanel.scrollTop=0;}
   sectionPick.addEventListener('change',()=>chooseMenuSection(sectionPick.value));
   sectionBack.addEventListener('click',()=>chooseMenuSection(''));
@@ -9157,6 +9558,23 @@
     updateDamageHud();
   }
 
+  let hudPicture=null,hudPictureAt=-Infinity;
+  function applyHudAnchor(){
+    const p=settings.hudPosition,isRight=p.endsWith('right'),isBottom=p.startsWith('bottom');
+    const r=settings.hudStyle==='modern'?hudPicture:null;
+    const l=r?Math.max(0,r.left):0,t=r?Math.max(0,r.top):0,right=r?Math.max(0,innerWidth-r.left-r.width):0,bottom=r?Math.max(0,innerHeight-r.top-r.height):0;
+    const pos={top:isBottom?'auto':`${20+t}px`,bottom:isBottom?`${23+pedalsUnderReserve()+bottom}px`:'auto',left:isRight?'auto':`${18+l}px`,right:isRight?`${18+right}px`:'auto'};
+    let changed=false;for(const [k,v] of Object.entries(pos))if(host.style[k]!==v){host.style[k]=v;changed=true;}
+    if(changed&&settings.pedalsEnabled&&pedalsHost.style.display!=='none')pedalsPlace();
+  }
+  function updateHudPicture(m,now){
+    if(settings.hudStyle!=='modern'||!settings.hudEnabled||now-hudPictureAt<250)return;hudPictureAt=now;
+    if(m.state?.world===false||m.state?.photo||m.state?.drone||m.state?.replay)return;
+    const cv=document.getElementById(vf.canvasId);const r=globalThis.FrontvexWindshieldGeometry?.pictureRect(cv?.getBoundingClientRect(),m.rect);
+    if(!r)return;hudPicture=r;applyHudAnchor();
+  }
+  function resetHudPicture(){hudPicture=null;hudPictureAt=-Infinity;applyHudAnchor();}
+  window.addEventListener('resize',resetHudPicture,{passive:true});document.addEventListener('fullscreenchange',resetHudPicture);
   function applyAppearance() {
     dkApplyIfChanged();
     hmApplyIfChanged();
@@ -9195,10 +9613,7 @@
     hud.classList.toggle("depth-medium",settings.speedDepth === "medium");
     setText(ui.speedUnit,settings.speedUnit === "mph" ? "MPH" : "KM/H");
     const isRight = p.endsWith("right"), isBottom = p.startsWith("bottom");
-    host.style.top = isBottom ? "auto" : "20px";
-    host.style.bottom = isBottom ? `${23+pedalsUnderReserve()}px` : "auto";
-    host.style.left = isRight ? "auto" : "18px";
-    host.style.right = isRight ? "18px" : "auto";
+    applyHudAnchor();
     // Translate the outer host, not the scaled dial or its impact animation.
     host.style.transform = `translate(${gaugeValue("hudOffsetX")}px, ${gaugeValue("hudOffsetY")}px)`;
     hud.style.transform = `scale(${gaugeValue("hudScale") / 100})`;
@@ -9272,10 +9687,16 @@
       mget(key+"Value").textContent=`${value} px`;
     }
   }
+  function syncMapHudPositionControls(){
+    const mapDims=worldMap?.hudDimensions?.(settings)||[settings.mapHudSize,settings.mapHudHeight];
+    for(const [k,max] of [["mapHudX",Math.max(0,innerWidth-mapDims[0])],["mapHudY",Math.max(0,innerHeight-mapDims[1])]]){const v=Math.min(max,settings[k]);for(const id of [k,k+"Number"]){const e=mget(id);e.max=String(max);e.value=String(v);}}
+    const frontvex=settings.mapHudStyle==="modern";mget("mapHudHeight").disabled=frontvex||["square","circle"].includes(settings.mapHudShape);mget("mapHudShape").disabled=frontvex;mget("mapHudCarbonControls").hidden=!frontvex;mget("mapHudLegacyBackgroundControl").hidden=frontvex;mget("mapHudFrontvexBackgroundControl").hidden=!frontvex;mget("mapHudFrontvexBackground").disabled=false;for(const k of ["mapShopAnimation","mapShopNames","mapShopShadow","mapShopMiniSize","mapShopPhoneSize","mapShopLaptopSize"])mget(k).disabled=!settings.mapShowShopIcons;
+  }
   function syncMenu() {
     mget("windshieldVersion").value=settings.windshieldDynamic?"latest":"previous";
     phoneSyncMenu();
     pmSyncMenu();
+    syncMapHudPositionControls();
     syncCarIdentityMenu();
     for(const key of ['statusHudScale','statusHudOpacity']){
       mget(key+'Value').textContent=`${settings[key]}%`;
@@ -9459,6 +9880,8 @@
     if (settings[key] === normalized) return;
     settings[key] = normalized;
     if(key==="autoSpeedometer")refreshCarHud(true);
+    if(key==="odometerFollowCar"){odoFollowed="";odoFollowCar();}
+    if(key.startsWith("laptopHome")||["laptopCardOpacity","laptopIconOpacity","laptopIconSize","laptopIconLabels"].includes(key)){try{if(key==="laptopHomeStyle"&&lapHome.drag){cancelAnimationFrame(lapHome.drag.raf||0);lapHome.drag=null;}lapHomeApply();}catch(_){}}
     if (key === "hudStyle") {
       // An explicit HUD-style choice is a MANUAL OVERRIDE. It must not change
       // the selected car, saved mileage or that car's permanent style mapping.
@@ -9490,6 +9913,7 @@
     }
     phoneOnSetting(key);
     pmOnSetting(key);
+    if(key.startsWith("map")||key.startsWith("markers"))worldMap?.kick();
     applyAppearance();
     syncMenu();
     if(["speedSensationStartKmh","speedSensationIntensity","speedSensationEnabled","speedSensationFogEnabled","speedSensationFogPercent","speedSensationVignette"].includes(key))updateSpeedSensation();
@@ -9533,11 +9957,13 @@
     if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid profile settings.");
     const snapshot = {};
     for (const key of Object.keys(DEFAULTS)) snapshot[key] = normalize(key, input[key] === undefined ? DEFAULTS[key] : input[key]);
+    // "" = a profile or export from before v0.12.8.22: it knows one set of phone / laptop options only (see applySnapshot)
+    snapshot.phoneDevice = input.phoneDevice === "laptop" ? "laptop" : input.phoneDevice === "phone" ? "phone" : "";
     return snapshot;
   }
   function profileEntry(id) {
     const built = BUILTIN_PROFILES.find(p => p.id === id);
-    if (built) return { ...built, builtIn: true, settings: {...DEFAULTS,...built.settings} };
+    if (built) return { ...built, builtIn: true, settings: {...DEFAULTS,...built.settings,phoneDevice:""} };
     const found = customProfiles.find(p => p.id === id);
     return found ? {...found,builtIn:false} : null;
   }
@@ -9603,9 +10029,17 @@
   }
   function applySnapshot(snapshot) {
     const validated=normalizeSnapshot(snapshot);
+    const legacyDev=validated.phoneDevice==="";   // saved before v0.12.8.22: one set of phone / laptop options only
+    const prevDev=settings.phoneDevice,prevOwn=PHONE_DEV_KEYS.map(k=>settings[k]),prevAlt=PHONE_DEV_KEYS.map(k=>settings["alt_"+k]);
     for (const [key,val] of Object.entries(validated)) {
+      if(legacyDev&&(key==="phoneDevice"||key.startsWith("alt_")))continue;
       if (settings[key] !== val) {settings[key]=val;dirtyKeys.add(key);}
     }
+    if(legacyDev){   // its options belong to the device it shows; the other device keeps its own
+      const dev=settings.menuStyle==="laptop"?"laptop":"phone";
+      if(settings.phoneDevice!==dev){settings.phoneDevice=dev;dirtyKeys.add("phoneDevice");}
+      PHONE_DEV_KEYS.forEach((k,i)=>{const v=prevDev===dev?prevAlt[i]:prevOwn[i];if(settings["alt_"+k]!==v){settings["alt_"+k]=v;dirtyKeys.add("alt_"+k);}});
+    }else phoneDeviceEnsure();
     shiftGuide.reset();
     resetDamage({preserveCounters:false});
     let mappingSave=Promise.resolve();
@@ -9616,6 +10050,7 @@
     }
     syncThrottleGuard();
     applyAppearance();syncMenu();
+    if(phoneReady){try{phoneRefresh();fvWallDraw();phSunSync();}catch(_){}}
     return Promise.all([flushChanges(),mappingSave]);
   }
   function downloadProfile(name, snapshot) {
@@ -9677,6 +10112,7 @@
     const legacyCivic=parsed.civicCoordinateOrigin!=="zero-v0952" && !newOrigin;
     const importedSettings=newOrigin?parsed.settings:migrateToZeroOrigin(parsed.settings,legacyCivic);
     const merged={...getActiveSnapshot(),...importedSettings};
+    if(!Object.hasOwn(parsed.settings,"phoneDevice"))merged.phoneDevice="";   // an export from before v0.12.8.22 has one set of phone / laptop options
     if(parsed.settings.hudStyle==="analog" && !Object.hasOwn(parsed.settings,"analogHudScalePct") && Object.hasOwn(parsed.settings,"hudScale")){
       merged.analogHudScalePct=parsed.settings.hudScale;
     }
@@ -9846,7 +10282,7 @@
   };
   menuResizeGrip.addEventListener("pointerup",finishResize);
   menuResizeGrip.addEventListener("pointercancel",finishResize);
-  window.addEventListener("resize",()=>{if(menuOpen){phoneRefresh();applyMenuPlacement();syncHudOffsetControls();}},{passive:true});document.addEventListener("fullscreenchange",()=>{if(menuOpen)phoneLayoutSoon();});
+  window.addEventListener("resize",()=>{if(menuOpen){phoneRefresh();applyMenuPlacement();syncHudOffsetControls();syncMapHudPositionControls();}},{passive:true});document.addEventListener("fullscreenchange",()=>{if(menuOpen)phoneLayoutSoon();});
   mget("damageReset").addEventListener("click",()=>resetDamage({preserveCounters:true}));
 
   // ===================== v0.11.30 shared View Feed link =====================
@@ -9885,9 +10321,9 @@
     }
     if(m.nfsu2!=="view"||!vf.owners.size)return;
     vf.pending=false;vf.msg=m;vf.at=performance.now();
+    try{updateHudPicture(m,vf.at);}catch(_hudPicture){/* keep existing anchor on malformed view */}
     try{if(vf.owners.has("weather"))fvWxOnView(m);}catch(_vf){ /* a bad View Feed message must never break the page */ }
     try{if(vf.owners.has("pins"))pmOnView(m,vf.at);}catch(_vf){ /* same */ }
-    try{if(vf.owners.has("admin-pin"))fvAdminPin.view(m);}catch(_vf){ /* independent shared PIN */ }
     try{if(vf.owners.has("racing"))fvRacing.view(m,vf.canvasId);}catch(_vf){ /* same */ }
     try{if(vf.owners.has("light"))phSunOnView(m);}catch(_vf){ /* same */ }
   });
@@ -9909,7 +10345,26 @@
   const phLight=(h,t)=>phMix(h,"#ffffff",t),phDark=(h,t)=>phMix(h,"#000000",t);
   const phAlpha=(h,a)=>{const c=phHex(h);return `rgba(${c[0]},${c[1]},${c[2]},${a})`;};
   const phoneReduced=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(_){return false;}};
+  // ---- v0.12.8.13 Frontvex laptop (optional, default OFF): the same live Frontvex screen on a wide 3D lid; body, keyboard, trackpad and hinge are WebGL ----
+  const LP_W=960,LP_H=600,LP_BASE=.8,LP_MIN_FIT=.5,LP_ANG=24,LP_DEPTH=22,LP_ZR=1500,LP_RX0=0;
+  const phoneStyleWant=()=>settings.menuStyle==="phone"||settings.menuStyle==="laptop";
+  // The laptop needs WebGL: when it cannot start, this stays false and the Standard phone is shown instead.
+  const lapOn=()=>{
+    if(settings.menuStyle!=="laptop"||ph3.fail)return false;
+    if(ph3.c)return true;
+    if(ph3Init())return true;
+    setTimeout(()=>{try{phoneSyncMenu();}catch(_){}},0);
+    return false;
+  };
+  function lapDims(){
+    const fw=({slim:4,normal:6,thick:11})[settings.phoneFrame]||6,bz=15,topX=7,botX=2,R=18,ring=fw+bz;
+    const bw=LP_W+2*ring,bh=LP_H+2*ring+topX+botX,al=LP_ANG*Math.PI/180;
+    const baseD=Math.round(bw*.58),baseT=30,ext=Math.round(baseD*Math.sin(al)+baseT*Math.cos(al))+84;
+    return {dev:"laptop",caseW:0,fw,bz,topX,botX,sbh:0,homeH:26,barH:38,navW:204,R,ring,bw,bh,rc:R,rf:R,rb:Math.max(6,R-fw),rs:Math.max(6,R-fw-bz+6),
+      sw:LP_W,sh:LP_H,baseD,baseT,ext,th:bh+ext,tw:Math.round(bw*1.1),lift0:18};
+  }
   function phoneDims(){
+    if(lapOn())return lapDims();
     const cut=settings.phoneCutout,cs=settings.phoneCase;
     const caseW=cs==="rugged"?12:cs==="bumper"?7:0;
     const retro=cut==="retro";
@@ -9919,27 +10374,28 @@
     const homeH=FV_NAV,barH=FV_BAR;
     const R=({pill:48,hole:42,notch:44,none:38,retro:30})[cut]||44;
     const ring=caseW+fw+bz;
-    return {caseW,fw,bz,topX,botX,sbh,homeH,barH,R,ring,bw:PH_W+2*ring,bh:PH_H+2*ring+topX+botX,
+    return {caseW,fw,bz,topX,botX,sbh,homeH,barH,R,ring,bw:PH_W+2*ring,bh:PH_H+2*ring+topX+botX,dev:"phone",sw:PH_W,sh:PH_H,
       rc:R+caseW,rf:R,rb:Math.max(8,R-fw),rs:Math.max(8,R-fw-bz+4)};
   }
   const phoneViewportScale=()=>Math.max(1,Math.min(innerWidth/1920,innerHeight/1080));
-  const phoneFit=d=>Math.min(phoneViewportScale(),(innerHeight-6)/(d.bh+PH_LIFT),(innerWidth-10)/d.bw);
+  const phoneFit=d=>d.dev==="laptop"?Math.min(phoneViewportScale(),(innerHeight-6)/(d.th+d.lift0),(innerWidth-10)/d.tw):Math.min(phoneViewportScale(),(innerHeight-6)/(d.bh+PH_LIFT),(innerWidth-10)/d.bw);
   // ---- v0.11.31 phone position: "hands" (held in the hands, centred) or "corner" (rises at the right edge beside the speedometer, GTA 5 style) ----
   const PH_CORNER_H=.55,PH_CORNER_MIN=.42,PH_CORNER_M=18,PH_CORNER_B=14,PH_CORNER_GAP=12;
   const phoneCorner=()=>settings.phonePlacement==="corner";
   const phoneBase={tx:0,ty:0};                 // where the dragged offsets start (0,0 for "hands"; the corner anchor for "corner")
   const phoneKeys=()=>phoneCorner()?["phoneCornerX","phoneCornerY"]:["phoneX","phoneY"];
-  const phoneBaseScale=d=>{const f=phoneFit(d);return phoneCorner()?Math.min(f,PH_CORNER_H*innerHeight/d.bh):f;};
-  const phoneFits=()=>{const d=phoneDims();return phoneCorner()?phoneBaseScale(d)>=PH_CORNER_MIN:phoneFit(d)>=PH_MIN_FIT;};
+  const phoneBaseScale=d=>{const f=phoneFit(d);if(d.dev==="laptop")return phoneCorner()?Math.min(f,.62*innerHeight/d.th,.45*innerWidth/d.tw):f;return phoneCorner()?Math.min(f,PH_CORNER_H*innerHeight/d.bh):f;};
+  const phoneFits=()=>{const d=phoneDims();return phoneCorner()?phoneBaseScale(d)>=PH_CORNER_MIN:phoneFit(d)>=(d.dev==="laptop"?LP_MIN_FIT:PH_MIN_FIT);};
   const phoneNum=v=>Math.round(v*10)/10+"px";
   function phonePosition(d,s){
-    const corner=phoneCorner(),requested=phoneBaseScale(d)*s.phoneScalePct/100,sc=s.phoneKeepOnScreen?Math.min(requested,Math.max(.01,(innerWidth-10)/d.bw),Math.max(.01,(innerHeight-10)/d.bh)):requested;
-    function bound(tx,ty,lift){if(!s.phoneKeepOnScreen)return {tx,ty};const half=d.bw*sc/2;return {tx:clamp(tx,5+half-innerWidth/2,innerWidth/2-5-half),ty:clamp(ty,5-innerHeight+(d.bh+lift)*sc,lift*sc-5)};}
+    const corner=phoneCorner(),lap=d.dev==="laptop",requested=phoneBaseScale(d)*s.phoneScalePct/100*(lap&&!corner?LP_BASE:1),sc=s.phoneKeepOnScreen?Math.min(requested,Math.max(.01,(innerWidth-10)/(d.tw||d.bw)),Math.max(.01,(innerHeight-10)/(d.th||d.bh))):requested;
+    function bound(tx,ty,lift){if(!s.phoneKeepOnScreen)return {tx,ty};const half=(d.tw||d.bw)*sc/2;return {tx:clamp(tx,5+half-innerWidth/2,innerWidth/2-5-half),ty:clamp(ty,5-innerHeight+(d.bh+lift)*sc,lift*sc-5)};}
     if(!corner){
       phoneBase.tx=0;phoneBase.ty=0;
+      if(lap){const L=d.ext+d.lift0;return {corner:false,sc,...bound(s.phoneX,s.phoneY,L),lift:L,off:Math.ceil((d.th+d.lift0)*sc+80)};}
       return {corner:false,sc,...bound(s.phoneX,s.phoneY,PH_LIFT),lift:PH_LIFT,off:Math.ceil((d.bh+PH_LIFT)*sc+80)};
     }
-    const pw=d.bw*sc,ph=d.bh*sc;
+    const pw=(d.tw||d.bw)*sc,ph=(d.th||d.bh)*sc;
     let right=innerWidth-PH_CORNER_M,bottom=innerHeight-PH_CORNER_B;       // right / bottom edge of the phone, in window pixels
     if(s.phoneCornerAvoid){
       let r=null;try{r=hud.getBoundingClientRect();}catch(_ph){}
@@ -9953,7 +10409,7 @@
     }
     phoneBase.tx=right-pw/2-innerWidth/2;phoneBase.ty=bottom-innerHeight;
     const cy=s.phoneCornerY;
-    return {corner:true,sc,...bound(phoneBase.tx+s.phoneCornerX,phoneBase.ty+cy,0),lift:0,off:Math.ceil(ph+(innerHeight-bottom-cy)+40)};
+    return {corner:true,sc,...bound(phoneBase.tx+s.phoneCornerX,phoneBase.ty+cy,lap?d.ext:0),lift:lap?d.ext:0,off:Math.ceil(ph+(innerHeight-bottom-cy)+40)};
   }
   let phoneLayoutRaf=0;
   function phoneLayoutSoon(){
@@ -9993,8 +10449,10 @@
     const hand=s.phoneHands==="bare"?s.phoneSkinColor:s.phoneGloveColor;
     set("--h",hand);set("--h2",phLight(hand,.22));set("--h3",phDark(hand,.42));set("--sl","#20252C");
     const ds=phRig.dataset;
-    ds.theme=s.phoneTheme;ds.mat=s.phoneMaterial;ds.case=s.phoneCase;ds.cut=s.phoneCutout;ds.hands=pos.corner?"none":s.phoneHands;ds.place=pos.corner?"corner":"hands";ds.hmode=s.phoneHandMode;ds.glare=s.phoneGlare?"on":"off";
+    ds.theme=s.phoneTheme;ds.mat=s.phoneMaterial;ds.case=d.dev==="laptop"?"none":s.phoneCase;ds.cut=s.phoneCutout;ds.sharp=s.phoneSharpUI?"on":"off";set("--display-brightness",s.phoneBrightness/100);set("--display-contrast",s.phoneContrast/100);set("--display-density",deviceDensity(s));set("--display-inverse",1/deviceDensity(s));ds.brightness=s.phoneBrightness===100&&s.phoneContrast===100?"neutral":"adjusted";ds.hands=pos.corner?"none":s.phoneHands;ds.place=pos.corner?"corner":"hands";ds.hmode=s.phoneHandMode;ds.glare=s.phoneGlare?"on":"off";
+    ds.dev=d.dev;set("--sw",d.sw+"px");set("--sh",d.sh+"px");set("--fvc",d.dev==="laptop"?"6":"4");set("--navw",(d.navW||0)+"px");lapShellSync(d.dev==="laptop");
     ph3Layout(d,pos);
+    if(ph3.dev!==d.dev){ph3.dev=d.dev;ph3DevChanged();}
   }
   // The slide animation is only enabled while the phone comes in or goes away, so the size and position controls react instantly.
   function phoneAnimOn(){
@@ -10056,8 +10514,8 @@
   }
   function phonePlacePanel(){
     const d=phoneDims();
-    settingsPanel.style.left="0px";settingsPanel.style.top=(d.sbh+d.barH)+"px";settingsPanel.style.right="auto";
-    settingsPanel.style.width=PH_W+"px";settingsPanel.style.height=(PH_H-d.sbh-d.barH-d.homeH)+"px";
+    settingsPanel.style.left=(d.navW||0)+"px";settingsPanel.style.top=(d.sbh+d.barH)+"px";settingsPanel.style.right="auto";
+    settingsPanel.style.width=(d.sw-(d.navW||0))+"px";settingsPanel.style.height=(d.sh-d.sbh-d.barH-d.homeH)+"px";
   }
   function phoneSetMode(on){
     if(on===phoneActive)return;
@@ -10075,7 +10533,7 @@
     if(!phoneReady)return;
     const resume=phoneHideTimer!==0;
     clearTimeout(phoneHideTimer);phoneHideTimer=0;
-    const want=settings.menuStyle==="phone"&&phoneFits();
+    const want=phoneStyleWant()&&phoneFits();
     phoneSetMode(want);
     if(!want){phSunSync();return;}
     ph3ResetRotation();phoneLayout();
@@ -10111,7 +10569,7 @@
   }
   function phoneRefresh(){
     if(!phoneReady||!menuOpen)return;
-    const want=settings.menuStyle==="phone"&&phoneFits();
+    const want=phoneStyleWant()&&phoneFits();
     if(want!==phoneActive){phoneEnter();}
     else if(want)phoneLayout();
     applyMenuPlacement();
@@ -10122,31 +10580,88 @@
       phoneApplying=true;try{changeSetting("phoneDesign","custom");}finally{phoneApplying=false;}
     }
     if(key==="phoneRotateMode"||key==="phoneRotateKey")ph3EndRotation();
-    if(key==="phoneTheme"||key==="phoneAccentColor"||key==="phoneWallpaper"||key==="phoneWallFit"||key==="phoneWallDim")fvWallDraw();
+    if(key==="phoneDisplayQuality"||key==="phoneTheme"||key==="phoneAccentColor"||key==="phoneWallpaper"||key==="laptopWallpaper"||key==="phoneWallFit"||key==="phoneWallDim")fvWallDraw();
     if(key==="phoneTimeFormat"){fvClk.key="";if(phoneActive){phoneClock();fvWxRender();}}
     if(key==="phoneHomeRows"&&phoneActive)fvRepage(true);
     if(key==="phoneIconSize")fvIconScale();
     if(key==="phoneWeatherScale"&&phoneActive)requestAnimationFrame(()=>{if(phoneActive&&fvView==="home")fvRepage(true);});
     if(key==="phonePlacement"&&phoneActive&&phRig.dataset.state==="open")phoneReplay();
+    if(key==="phonePlacement")try{lapWinSync();}catch(_lapWin){}
     if(key==="phoneSunlight"||key==="phoneSunStrength"||key==="menuStyle"||key==="phonePlacement"){
       phSunSync();
       if(key==="phoneSunStrength"&&vf.msg&&phSunWant())phSunOnView(vf.msg,true);
     }
     if(phoneActive&&phoneCorner()&&settings.phoneCornerAvoid&&!key.startsWith("phone")&&key!=="menuStyle")phoneLayoutSoon();   // the speedometer moved
-    if(key==="menuStyle"||key.startsWith("phone"))phoneRefresh();
+    if(key==="menuStyle"||key.startsWith("phone")){phoneRefresh();if(key==="phoneDisplayQuality"||key==="phoneHighContrastMap")worldMap?.kick();}
+  }
+  // v0.12.8.22: swap the shown device's options with the other device's (only Menu style does this)
+  const phoneDeviceFor=style=>style==="laptop"?"laptop":style==="phone"?"phone":"";
+  function phoneDeviceSwap(target){
+    if(!target||settings.phoneDevice===target)return false;
+    for(const k of PHONE_DEV_KEYS){const a="alt_"+k,cur=settings[k];settings[k]=settings[a];settings[a]=cur;dirtyKeys.add(k);dirtyKeys.add(a);}
+    settings.phoneDevice=target;dirtyKeys.add("phoneDevice");
+    if(target==="laptop"&&settings.phoneDesign!=="custom"&&!Object.hasOwn(LAPTOP_DESIGNS,settings.phoneDesign)){settings.phoneDesign="custom";dirtyKeys.add("phoneDesign");}
+    if(target==="phone"&&settings.phoneDesign!=="custom"&&!Object.hasOwn(PHONE_DESIGNS,settings.phoneDesign)){settings.phoneDesign="custom";dirtyKeys.add("phoneDesign");}
+    return true;
+  }
+  const phoneDeviceEnsure=()=>phoneDeviceSwap(phoneDeviceFor(settings.menuStyle));
+  function userMenuStyle(value){
+    const swapped=phoneDeviceSwap(phoneDeviceFor(normalize("menuStyle",value)));
+    changeSetting("menuStyle",value);
+    if(swapped){
+      if(phoneReady){try{phoneRefresh();fvWallDraw();phSunSync();phoneSyncMenu();}catch(_){}}
+      persistSoon();
+    }
   }
   function phoneApplyDesign(id){
-    const d=PHONE_DESIGNS[id];if(!d)return;
+    const d=(settings.menuStyle==="laptop"?LAPTOP_DESIGNS:PHONE_DESIGNS)[id];if(!d)return;
     phoneApplying=true;
     try{
       changeSetting("phoneFrame",d.frame);changeSetting("phoneMaterial",d.material);changeSetting("phoneBodyColor",d.body);changeSetting("phoneBezelColor",d.bezel);
-      changeSetting("phoneAccentColor",d.accent);changeSetting("phoneCase",d.case);changeSetting("phoneCutout",d.cutout);
+      changeSetting("phoneAccentColor",d.accent);
+      if(settings.menuStyle!=="laptop"){changeSetting("phoneCase",d.case);changeSetting("phoneCutout",d.cutout);}   // case and camera belong to the phone
       changeSetting("phoneDesign",id);
     }finally{phoneApplying=false;}
-    saveStatus("Phone design: "+d.name+".");
+    saveStatus(phWord("Phone design: "+d.name+"."));
+  }
+  // ---- v0.12.8.22 wording: on the laptop every page says "laptop" (never "phone") and the phone-only controls are hidden ----
+  function phDevWord(){return settings.menuStyle==="laptop"&&!ph3.fail?"laptop":"phone";}
+  function phWord(t){return phDevWord()==="laptop"?String(t).replace(/\bphone\b/g,"laptop").replace(/\bPhone\b/g,"Laptop"):t;}
+  globalThis.__fvxWord=phWord;
+  const PH_LEG_LAP={"3D, Theme & Hands":"3D & Theme","Home Screen & Clock":"Clock & Weather"};
+  const PH_POS_HELP_LAP='Positive X moves the laptop right, positive Y moves it down. You can also drag the laptop by its title bar or its frame. <b>Tab</b> moves between controls, <b>Page Up / Page Down</b> scroll the menu when no text field is selected, <b>Esc</b> closes the laptop.';
+  const PH_APP_HELP_LAP='Frontvex 1.0 — the software on this laptop. The weather card shows the game\'s weather (read when the laptop opens; the round button refreshes it). Pick an app in the navigation pane; <b>‹</b> / <b>›</b> go back and forward, the house button goes Home and <b>Ctrl K</b> searches.';
+  let phLegends=null,phWordsDev="";
+  function phoneWordsSync(){
+    const lap=phDevWord()==="laptop",D=lap?"Laptop":"Phone",d=lap?"laptop":"phone";
+    if(phoneActive){
+      const intro=lap?"Drag the Frontvex title bar or the laptop frame to move the laptop. Size, design and colors are in the Laptop app. Esc or × closes the laptop.":PH_PHONE_INTRO;
+      const mi=mget("menuIntro");if(mi&&mi.textContent!==intro)mi.textContent=intro;
+      mget("dragHandle").title="Drag to move the "+d;
+    }
+    for(const e of menuShadow.querySelectorAll("[data-fvx-w]")){if(e.dataset.fvx0===undefined)e.dataset.fvx0=e.textContent;const t=lap?phWord(e.dataset.fvx0):e.dataset.fvx0;if(e.textContent!==t)e.textContent=t;}
+    if(phWordsDev===d)return;
+    phWordsDev=d;
+    const lab=(f,v)=>{const e=menuShadow.querySelector('label[for="'+f+'"]');if(e&&e.textContent!==v)e.textContent=v;};
+    const aria=(id,v)=>{const e=mget(id);if(e)e.setAttribute("aria-label",v);};
+    const chk=(id,v)=>{const e=mget(id),L=e&&e.parentElement;if(!L)return;const n=[...L.childNodes].reverse().find(x=>x.nodeType===3);if(n)n.nodeValue=" "+v;};
+    const swap=(id,fn)=>{const e=mget(id);if(!e)return;if(e.dataset.ph0===undefined)e.dataset.ph0=e.innerHTML;e.innerHTML=lap?fn(e.dataset.ph0):e.dataset.ph0;};
+    if(!phLegends){phLegends=[];for(const g of menuShadow.querySelectorAll("legend")){const m=/^Phone Menu — (.+)$/.exec(g.textContent);if(m){g.dataset.phRest=m[1];phLegends.push(g);}}}
+    for(const g of phLegends){const r=g.dataset.phRest,t=lap?"Laptop Menu — "+(PH_LEG_LAP[r]||r):"Phone Menu — "+r;if(g.textContent!==t)g.textContent=t;}
+    lab("phoneAccentColor",lap?"Accent color (chassis details)":"Accent color (case, buttons)");lab("phoneCutout",lap?"Front camera / bezel":"Front camera / buttons");lab("phoneTheme",D+" theme");lab("phonePlacement",D+" position");lab("phoneScalePct",D+" size");
+    aria("phoneMaterial",D+" body material");aria("phoneFrame",D+" frame thickness");aria("phonePlacement","Where the "+d+" appears");
+    chk("phoneKeepOnScreen","Keep "+d+" within screen");
+    chk("phoneSunlight","Day & night sunlight on the "+d+" (follows the game's weather)");
+    chk("phoneAnimation",lap?"Opening animation":"Pull-out animation");
+    chk("phoneCornerAvoid","Keep the speedometer visible (the "+d+" sits beside it)");
+    const rs=mget("phoneReset");if(rs)rs.textContent="Reset "+d+" size / position";
+    const gl=menuShadow.querySelector('[data-fv-link="phone"]');if(gl)gl.textContent=D+" appearance, size & position ›";
+    swap("phPosHelp",()=>PH_POS_HELP_LAP);swap("phAppHelp",()=>PH_APP_HELP_LAP);swap("phWxNote",o=>o.replace(/\bphone\b/g,"laptop"));
   }
   function phoneSyncMenu(){
+    try{if(!lapHome.drag)lapHomeApply();lapHomeRowsSync();}catch(_){}
     if(!phoneReady)return;
+    phoneWordsSync();
     mget("phoneScalePctValue").textContent=settings.phoneScalePct+"%";
     mget("phoneIconSizeValue").textContent=settings.phoneIconSize+"%";
     mget("phoneWeatherScaleValue").textContent=settings.phoneWeatherScale+"%";
@@ -10159,15 +10674,19 @@
       if(settings[key]>Number(el.max))el.max=String(settings[key]);
     }
     mget("phoneWallDimValue").textContent=settings.phoneWallDim+"%";
+    fvWallSel();
     mget("phoneWallRemove").disabled=!fvWallImg;
-    mget("phoneWallSettings").hidden=settings.menuStyle!=="phone";
-    for(const b of fvWallThumbs)b.setAttribute("aria-pressed",String(b.dataset.wall===settings.phoneWallpaper));
-    const WALL_HELP="Any picture works and is resized automatically. Best shape: 1080 × 2082 px (about 1 : 1.93, like the phone screen). Fill crops the edges so nothing stays empty; Fit shows the whole picture on a blurred background. The picture stays on this computer only.";
+    const wallLap=fvWallDev==="L";
+    mget("phoneWallLegend").textContent=wallLap?"Wallpaper \u2014 Frontvex laptop":"Wallpaper \u2014 Frontvex phone";
+    mget("phoneWallIntro").textContent=wallLap?"This is the laptop wallpaper (wide, 16 : 10), with its own picture. The other device keeps its own wallpaper — switch Menu style to change that one. Tip: right-click or hold an empty spot on the Home page to open this page.":"This is the PHONE wallpaper (tall). The laptop has its own wallpaper and its own picture \u2014 switch Menu style to Laptop to change it. Tip: hold an empty spot on the home screen to open this page (right-click also works unless assigned to 3D rotation).";
+    mget("phoneWallSettings").hidden=!phoneStyleWant();
+    for(const b of fvWallThumbs)b.setAttribute("aria-pressed",String(b.dataset.wall===settings[fvWallSel()]));
+    const WALL_HELP=`Any picture works and is resized automatically. Best shape: ${wallLap?"1920 × 1200 px (16 : 10, like the laptop screen)":"1080 × 2082 px (about 1 : 1.93, like the phone screen)"}. Fill crops the edges so nothing stays empty; Fit shows the whole picture on a blurred background. The picture stays on this computer only.`;
     mget("phoneWallHelp").textContent=fvWallImg?`Your picture: ${fvWallMeta.w} × ${fvWallMeta.h} px, ${fvWallMeta.kb} KB. ${WALL_HELP}`:`No picture chosen yet — press “Choose picture…” or the “My picture” tile. ${WALL_HELP}`;
     const corner=phoneCorner();
     const p3=ph3Want();
     mget("phoneHandsWrap").hidden=corner||p3;
-    mget("phonePlacement").options[0].textContent=p3?"Bottom centre of the screen (no hands)":"In your hands (centre of the screen)";
+    mget("phonePlacement").options[0].textContent=phDevWord()==="laptop"?"Centre of the screen":p3?"Bottom centre of the screen (no hands)":"In your hands (centre of the screen)";
     mget("phoneCornerAvoidRow").hidden=!corner;
     mget("phonePosHands").hidden=corner;mget("phonePosCorner").hidden=!corner;
     for(const axis of ["X","Y"]){
@@ -10177,18 +10696,20 @@
       if(settings[key]>Number(el.max))el.max=String(settings[key]);
     }
     mget("phoneSunRow").hidden=!settings.phoneSunlight;
-    mget("phoneRotationRows").hidden=settings.phoneRender!=="3d"||!!ph3.fail;
+    mget("phoneRotationRows").hidden=!ph3Want();
     mget("phoneRotateKeyRow").hidden=settings.phoneRotateMode!=="key";
-    mget("phoneRenderHelp").textContent=ph3.fail?"3D is not available here (WebGL could not start), so the Standard phone is shown.":settings.phoneRender==="3d"?"3D is on: the phone body, case and buttons are drawn with WebGL (no hands). The screen is the same live menu, so everything works as before. If 3D ever misbehaves, switch back to Standard.":"Standard is the lightest: a flat phone held in two hands. 3D draws a real phone body with WebGL (no hands; needs a working GPU).";
+    mget("phoneRenderHelp").textContent=lapOn()?"Laptop (3D): the lid, keyboard, trackpad and hinge are drawn with WebGL; the screen is the same live menu, so everything works as before. Body material, frame thickness and the colors apply here. If 3D ever misbehaves, switch Menu style to Frontvex phone.":ph3.fail?"3D is not available here (WebGL could not start), so the Standard phone is shown.":settings.phoneRender==="3d"?"3D is on: the phone body, case and buttons are drawn with WebGL (no hands). The screen is the same live menu, so everything works as before. If 3D ever misbehaves, switch back to Standard.":"Standard is the lightest: a flat phone held in two hands. 3D draws a real phone body with WebGL (no hands; needs a working GPU).";
     if(!settings.phoneSunlight)phSunText(PH_SUN_IDLE);
     mget("phoneHandModeRow").hidden=corner||p3||settings.phoneHands==="none";
     mget("phoneGloveRow").hidden=corner||p3||settings.phoneHands!=="gloves";
     mget("phoneSkinRow").hidden=corner||p3||settings.phoneHands!=="bare";
-    for(const b of phoneDesignButtons)b.setAttribute("aria-pressed",String(b.dataset.phDesign===settings.phoneDesign));
-    mget("phoneFitHelp").textContent=settings.menuStyle!=="phone"
-      ?"Classic panel is in use. Choose \"Frontvex phone\" to show this menu on a phone held in your hands."
-      :phoneFits()?"The menu is shown on the Frontvex phone. Every setting works exactly as in the classic panel."
-      :"This window is too small for the phone, so the classic panel is shown. Make the window larger or press F11.";
+    const laptopDesign=settings.menuStyle==="laptop";
+    const material=mget("phoneMaterial");for(const o of material.options){o.hidden=laptopDesign&&!['matte','gloss','titanium','aluminium','carbon','rubber'].includes(o.value)&&o.value!==settings.phoneMaterial;}
+    for(const b of phoneDesignButtons){b.hidden=(settings.menuStyle==="laptop")!==b.dataset.phDesign.startsWith("lap_");b.setAttribute("aria-pressed",String(b.dataset.phDesign===settings.phoneDesign));}
+    mget("phoneBrightnessValue").textContent=settings.phoneBrightness+"%";mget("phoneContrastValue").textContent=settings.phoneContrast+"%";
+    mget("phoneFitHelp").textContent=phoneFits()
+      ?(lapOn()?"The menu is shown on the Frontvex laptop (3D). Menu style switches the device; each device keeps its own options.":"The menu is shown on the Frontvex phone. Menu style switches the device; each device keeps its own options.")
+      :"This window is too small for the "+(settings.menuStyle==="laptop"?"laptop":"phone")+", so a plain settings panel is shown instead. Make the window larger or press F11.";
   }
 
   // ===================== v0.11.31 sunlight on the phone (optional, default OFF) =====================
@@ -10202,6 +10723,7 @@
   const phSunWant=()=>!!(phoneReady&&phoneActive&&settings.phoneSunlight&&phRig.dataset.state==="open");
   const phSmooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
   function phSunText(t){
+    t=phWord(t);
     if(t===phSun.text)return;
     phSun.text=t;
     const el=mget("phoneSunHelp");if(el)el.textContent=t;
@@ -10214,15 +10736,14 @@
   }
   // Target light values for one View Feed message (null when the message carries no usable sun).
   function phSunTarget(m,K){
-    const v=m.view,sun=m.sun,sky=m.sky&&typeof m.sky==="object"?m.sky:{};
-    if(!Array.isArray(v)||v.length<12||!Array.isArray(sun)||sun.length<3)return null;
-    const sx=Number(sun[0]),sy=Number(sun[1]),sz=Number(sun[2]);
-    // the sun direction in the camera's frame (rotation only): x right, y down, z forward — row-vector layout, so L_j = sum_i sun_i * V[4i+j]
-    const L=[0,1,2].map(j=>sx*Number(v[j])+sy*Number(v[4+j])+sz*Number(v[8+j]));
-    const n=Math.hypot(L[0],L[1],L[2]);
-    if(!Number.isFinite(n)||n<.5)return null;
+    const sun=m.sun,sky=m.sky&&typeof m.sky==="object"?m.sky:{};
+    // v0.12.8.23: the light follows the game's day / night and weather only. It no longer follows the camera (turning, or a click that moves the view, used to change it):
+    // the direction is fixed - the sun behind the viewer, upper left - and only its strength and colour follow the sun height, clouds and rain.
+    const sunOk=Array.isArray(sun)&&sun.length>=3&&sun.every(x=>Number.isFinite(Number(x)));
+    if(!sunOk&&!Number.isFinite(Number(m.sunElev)))return null;
+    const L=[-.46,-.64,-.62],n=Math.hypot(L[0],L[1],L[2]);
     L[0]/=n;L[1]/=n;L[2]/=n;
-    const el=Number.isFinite(Number(m.sunElev))?Number(m.sunElev):0,se=Math.sin(el);
+    const el=Number.isFinite(Number(m.sunElev))?Number(m.sunElev):Math.asin(clamp(Number(sun[2]),-1,1)),se=Math.sin(el);
     const mean3=a=>Array.isArray(a)&&a.length>=3&&a.every(x=>Number.isFinite(Number(x)))?(Number(a[0])+Number(a[1])+Number(a[2]))/3:null;
     const slv=mean3(sky.sunLight),zen=mean3(sky.zenith);
     const clouds=clamp(Number(sky.clouds)||0,0,1),rain=clamp(Number(m.rain)||0,0,1);
@@ -10249,7 +10770,7 @@
     const t=phSunTarget(m,PH_SUN_K[settings.phoneSunStrength]||1);
     if(!t){phSunClear();phSunText("The game did not send the sun direction, so the light stays neutral.");return;}
     const c=phSun.cur;
-    if(c){for(const k of PH_SUN_MIX)c[k]+=(t[k]-c[k])*.4;c.el=t.el;c.front=t.front;c.back=t.back;c.day=t.day;}
+    if(c){for(const k of PH_SUN_MIX)c[k]+=(t[k]-c[k])*.2;c.el=t.el;c.front=t.front;c.back=t.back;c.day=t.day;}
     else phSun.cur=Object.assign({},t);
     const u=phSun.cur;
     const vals={
@@ -10262,7 +10783,7 @@
     ph3Kick();
     const deg=Math.round(u.el*180/Math.PI);
     phSunText(u.day<.25?"Night — the phone body is dim, the screen stays bright."
-      :"The game's sun is "+deg+"° high — "+(u.front>.45?"it is behind you, so light falls on the screen.":u.back>.45?"it is ahead, so the phone is backlit.":"it is to one side of you."));
+      :"Day — the game's sun is "+deg+"° high. "+(u.dir<.35?"Clouds, rain or a low sun keep the light soft.":"The light is bright."));
   }
   // Starts / stops reading the View Feed: only while the phone is open and the option is ON.
   function phSunSync(){
@@ -10276,7 +10797,7 @@
   // Called once a second while the phone is open: no light data for a while means the game is not sending the View Feed.
   function phSunTick(){
     if(!phSunWant())return;
-    if(performance.now()-phSun.last>2500&&phSun.cur){phSunClear();phSunText("No light data from the game any more, so the light stays neutral.");}
+    if(performance.now()-phSun.last>2500&&phSun.cur)phSunText("The game is not sending the weather right now, so the light stays as it was.");
     else if(performance.now()-phSun.last>2500&&phSun.text==="Waiting for the game…")phSunText("No light data from the game yet. Open the game on nfsu2.xyz — the sun is read only while the phone is open.");
   }
 
@@ -10392,13 +10913,148 @@
       shell.port=[spec.bh/2,cw>0?2-(D+cw*.9+4)/2:-D/2,1];
       return {meshes,spec};
     }
+    // ---------- laptop (v0.12.8.13): lid = phone-like slab (screen glass in the plane z=0); base, keyboard, trackpad and hinge are pre-transformed into the lid's frame ----------
+    function mergeMeshes(list){
+      const o=newMesh();
+      for(const m of list){const b=o.p.length/3;for(const v of m.p)o.p.push(v);for(const v of m.n)o.n.push(v);for(const v of m.t)o.t.push(v);for(const i of m.i)o.i.push(i+b);}
+      return o;
+    }
+    function cylX(len,r,yc,zc,N){
+      const m=newMesh();
+      for(let i=0;i<=N;i++){const a=i/N*2*PI,c=Math.cos(a),s=Math.sin(a);vtx(m,[-len/2,yc+r*c,zc+r*s],[0,c,s],0,0);vtx(m,[len/2,yc+r*c,zc+r*s],[0,c,s],1,0);}
+      for(let i=0;i<N;i++){const a=2*i;m.i.push(a,a+1,a+2,a+1,a+3,a+2);}
+      for(const [x,nx] of [[-len/2,-1],[len/2,1]]){
+        const c=vtx(m,[x,yc,zc],[nx,0,0],0,0),s0=m.p.length/3;
+        for(let i=0;i<N;i++){const a=i/N*2*PI;vtx(m,[x,yc+r*Math.cos(a),zc+r*Math.sin(a)],[nx,0,0],0,0);}
+        for(let i=0;i<N;i++)m.i.push(c,s0+i,s0+(i+1)%N);
+      }
+      return m;
+    }
+    // Key legends for the laptop, painted once into a texture (keyboard units -> texels).
+    function paintLegend(lg){
+      const cw=2048,k=cw/lg.w,ch=Math.max(64,Math.ceil(lg.h*k));
+      const c=document.createElement("canvas");c.width=cw;c.height=ch;
+      const g=c.getContext("2d");
+      const F=(px,w)=>(w||600)+" "+px.toFixed(1)+"px system-ui,'Segoe UI',Arial,sans-serif";
+      g.fillStyle="#e4eaf1";g.strokeStyle="#e4eaf1";g.textBaseline="middle";g.lineCap="round";
+      for(const q of lg.keys){
+        const x=q.x*k,y=q.y*k,w=q.w*k,h=q.h*k,cx=x+w/2,cy=y+h/2;
+        if(q.k==="ch"){if(q.t){g.font=F(h*.46);g.textAlign="center";g.fillText(q.t,cx,cy+h*.03);}}
+        else if(q.k==="sym"){g.font=F(h*.30,500);g.textAlign="center";g.fillText(q.t[0],cx,cy-h*.17);g.fillText(q.t[1],cx,cy+h*.17);}
+        else if(q.k==="fn"){g.font=F(h*.34,500);g.textAlign="center";g.fillText(q.t,cx,cy);}
+        else if(q.k==="mod"){
+          const right=q.t==="delete"||q.t==="enter"||q.x>lg.w*.5;
+          g.font=F(h*.22,500);g.textAlign=right?"right":"left";g.fillText(q.t,right?x+w-h*.14:x+h*.14,y+h*.78);
+        }else if(q.k==="power"){
+          g.lineWidth=h*.07;g.beginPath();g.arc(cx,cy+h*.03,h*.17,-Math.PI/2+.6,1.5*Math.PI-.6,false);g.stroke();
+          g.beginPath();g.moveTo(cx,cy-h*.25);g.lineTo(cx,cy-h*.03);g.stroke();
+        }else if(q.k==="win"){
+          const s=h*.085,gp=h*.025;
+          for(let a=0;a<2;a++)for(let b=0;b<2;b++)g.fillRect(cx-s-gp/2+a*(s+gp),cy-s-gp/2+b*(s+gp),s,s);
+        }else if(q.k==="arrow"){
+          const s=Math.min(h,w)*.2,d={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[q.t];
+          g.beginPath();
+          if(d[0]){g.moveTo(cx+d[0]*s,cy);g.lineTo(cx-d[0]*s*.7,cy-s);g.lineTo(cx-d[0]*s*.7,cy+s);}
+          else{g.moveTo(cx,cy+d[1]*s);g.lineTo(cx-s,cy-d[1]*s*.7);g.lineTo(cx+s,cy-d[1]*s*.7);}
+          g.closePath();g.fill();
+        }
+      }
+      return c;
+    }
+    // spec: bw,bh (lid outer size), fw (frame), rf (corner radius), depth (lid thickness), ang (degrees the lid leans back past upright), baseD (base depth), baseT (base thickness)
+    function buildLaptop(spec){
+      const bw=spec.bw,bh=spec.bh,D=spec.depth,al=spec.ang*PI/180,sa=Math.sin(al),ca=Math.cos(al);
+      const meshes=[];
+      const lid=slab({w:bw,h:bh,r:spec.rf,depth:D,zFront:0,edgeR:Math.max(3,Math.min(6,spec.fw+1)),nc:10,arc:6});
+      meshes.push({kind:"frame",m:lid,rear:[bw*.17,bw*.17*794/1000,0]});
+      const H=[0,bh/2-6,-D*.55];
+      // base frame: x right, y forward (away from the hinge, towards the viewer), z up
+      const P3=(x,y,z)=>[H[0]+x,H[1]+y*sa-z*ca,H[2]+y*ca+z*sa];
+      const toLid=m=>{
+        for(let i=0;i<m.p.length;i+=3){
+          const x=m.p[i],y=m.p[i+1],z=m.p[i+2],q=P3(x,y,z);
+          m.p[i]=q[0];m.p[i+1]=q[1];m.p[i+2]=q[2];
+          const nx=m.n[i],ny=m.n[i+1],nz=m.n[i+2];
+          m.n[i]=nx;m.n[i+1]=ny*sa-nz*ca;m.n[i+2]=ny*ca+nz*sa;
+        }
+        return m;
+      };
+      const shift=(m,ox,oy)=>{for(let i=0;i<m.p.length;i+=3){m.p[i]+=ox;m.p[i+1]+=oy;}return m;};
+      const baseW=bw,baseD=spec.baseD,baseT=spec.baseT;
+      meshes.push({kind:"frame",m:toLid(shift(slab({w:baseW,h:baseD,r:22,depth:baseT,zFront:0,edgeR:7,nc:8,arc:5}),0,baseD/2))});
+      // keyboard: ANSI layout with legends. The legends are painted into one texture that is mapped over the keys by position (see paintLegend).
+      const kbW=baseW*.86,u=kbW/15,gap=Math.max(3,u*.09);
+      const FN=["esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","pwr"];
+      const SYM1=[["~","`"],["!","1"],["@","2"],["#","3"],["$","4"],["%","5"],["^","6"],["&","7"],["*","8"],["(","9"],[")","0"],["_","-"],["+","="]];
+      const LT=s=>s.split("").map(c=>({w:1,t:c,k:"ch"}));
+      const rows=[
+        FN.map((t,i)=>({w:i===0||i===13?1.5:1,t,k:i===13?"power":"fn"})),
+        SYM1.map(t=>({w:1,t,k:"sym"})).concat([{w:2,t:"delete",k:"mod"}]),
+        [{w:1.5,t:"tab",k:"mod"}].concat(LT("QWERTYUIOP"),[{w:1,t:["{","["],k:"sym"},{w:1,t:["}","]"],k:"sym"},{w:1.5,t:["|","\\"],k:"sym"}]),
+        [{w:1.75,t:"caps lock",k:"mod"}].concat(LT("ASDFGHJKL"),[{w:1,t:[":",";"],k:"sym"},{w:1,t:["\"","'"],k:"sym"},{w:2.25,t:"enter",k:"mod"}]),
+        [{w:2.25,t:"shift",k:"mod"}].concat(LT("ZXCVBNM"),[{w:1,t:["<",","],k:"sym"},{w:1,t:[">","."],k:"sym"},{w:1,t:["?","/"],k:"sym"},{w:2.75,t:"shift",k:"mod"}]),
+        [{w:1.25,t:"ctrl",k:"mod"},{w:1.25,t:"win",k:"win"},{w:1.25,t:"alt",k:"mod"},{w:6,t:"",k:"ch"},{w:1.1,t:"alt",k:"mod"},{w:1.1,t:"ctrl",k:"mod"},{w:1,t:"left",k:"arrow"},{w:1,t:"updown",k:"arrow"},{w:1,t:"right",k:"arrow"}]
+      ];
+      const rowH=[.62,1,1,1,1,1].map(k=>k*u),kbH=rowH.reduce((a,b)=>a+b,0);
+      const back=baseD*.075,padH=baseD*.285,gapKP=baseD*.04;
+      meshes.push({kind:"well",m:toLid(shift(slab({w:kbW+16,h:kbH+16,r:10,depth:4,zFront:.6,edgeR:1.5,nc:6,arc:3}),0,back+kbH/2))});
+      const keys=[],pbt=[],legend={w:kbW,h:kbH,keys:[]};
+      const addKey=(x,y,w,h,t,k)=>{   // x,y,w,h in keyboard units (x from the left edge, y from the back edge)
+        const rr=Math.min(6,Math.min(w,h)*.18);
+        if(k==="power"){const d=Math.min(w,h)*1.02;pbt.push(shift(slab({w:d,h:d,r:d/2,depth:9,zFront:5,edgeR:2.8,nc:8,arc:4}),x+w/2-kbW/2,back+y+h/2));}   // the power button is its own round key
+        else keys.push(shift(slab({w,h,r:rr,depth:9,zFront:5,edgeR:2.4,nc:3,arc:3}),x+w/2-kbW/2,back+y+h/2));
+        legend.keys.push({x,y,w,h,t,k});
+      };
+      let yy=0;
+      rows.forEach((row,ri)=>{
+        const sum=row.reduce((a,b)=>a+b.w,0),un=kbW/sum,rh=rowH[ri],kh=rh-gap;
+        let x=0;
+        for(const it of row){
+          const kw=it.w*un-gap,kx=x+gap/2,hh=(rh-gap*1.5)/2;
+          if(it.k==="arrow"&&it.t==="updown"){addKey(kx,yy+gap/2,kw,hh,"up","arrow");addKey(kx,yy+rh-gap/2-hh,kw,hh,"down","arrow");}
+          else if(it.k==="arrow")addKey(kx,yy+rh-gap/2-hh,kw,hh,it.t,"arrow");
+          else addKey(kx,yy+gap/2,kw,kh,it.t,it.k);
+          x+=it.w*un;
+        }
+        yy+=rh;
+      });
+      const kmesh=mergeMeshes(keys);
+      for(let i=0;i<kmesh.p.length/3;i++){kmesh.t[2*i]=(kmesh.p[3*i]+kbW/2)/kbW;kmesh.t[2*i+1]=(kmesh.p[3*i+1]-back)/kbH;}
+      meshes.push({kind:"key",m:toLid(kmesh)});
+      if(pbt.length){const pm=mergeMeshes(pbt);for(let i=0;i<pm.p.length/3;i++){pm.t[2*i]=(pm.p[3*i]+kbW/2)/kbW;pm.t[2*i+1]=(pm.p[3*i+1]-back)/kbH;}meshes.push({kind:"pbtn",m:toLid(pm)});}
+      // trackpad
+      meshes.push({kind:"pad",m:toLid(shift(slab({w:baseW*.40,h:padH,r:14,depth:3,zFront:1,edgeR:1.5,nc:8,arc:3}),0,back+kbH+gapKP+padH/2))});
+      // side ports: flat quads on the side faces, drawn as decals by the shader (uPat 8). Positions follow real laptops: the charger jack is nearest the back, the audio jacks nearest the front.
+      // types: 1 USB 3.0 (blue), 2 USB 2.0, 3 HDMI, 4 DisplayPort, 5 audio jack, 6 charger jack
+      const portQuad=(side,yc,w,h,type)=>{
+        const m=newMesh(),x=side*(baseW/2+.45),zc=-baseT/2,y0=yc-w/2,y1=yc+w/2,z0=zc-h/2,z1=zc+h/2;
+        vtx(m,[x,y0,z0],[side,0,0],0,0);vtx(m,[x,y1,z0],[side,0,0],1,0);vtx(m,[x,y1,z1],[side,0,0],1,1);vtx(m,[x,y0,z1],[side,0,0],0,1);
+        m.i.push(0,1,2,0,2,3);
+        return {kind:"port",m:toLid(m),pt:type,ps:[w,h]};
+      };
+      const ph=Math.min(13.5,baseT*.45);
+      meshes.push(portQuad(-1,baseD*.10,ph+.5,ph+.5,6),portQuad(-1,baseD*.26,ph*2.9,ph,1),portQuad(-1,baseD*.44,ph*2.9,ph,2));       // left: charger, USB 3.0, USB 2.0
+      meshes.push(portQuad(1,baseD*.11,ph*3.2,ph,3),portQuad(1,baseD*.29,ph*3.5,ph*.95,4),portQuad(1,baseD*.71,ph*.9,ph*.9,5),portQuad(1,baseD*.81,ph*.9,ph*.9,5));   // right: HDMI, DisplayPort, two audio jacks
+      // hinge
+      const hc=P3(0,-3,-4);
+      meshes.push({kind:"hinge",m:cylX(baseW*.7,7,hc[1],hc[2],20)});
+      // corner points of the two boxes (used for the pointer / clip hull and the bounding sphere)
+      const pts=[];
+      for(const x of [-bw/2,bw/2])for(const y of [-bh/2,bh/2])for(const z of [-D,0])pts.push([x,y,z]);
+      for(const x of [-baseW/2,baseW/2])for(const y of [0,baseD])for(const z of [-baseT,0])pts.push(P3(x,y,z));
+      const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+      for(const q of pts)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],q[k]);hi[k]=Math.max(hi[k],q[k]);}
+      const piv=[0,(lo[1]+hi[1])/2,(lo[2]+hi[2])/2];
+      let rad=0;for(const q of pts)rad=Math.max(rad,Math.hypot(q[0]-piv[0],q[1]-piv[1],q[2]-piv[2]));
+      return {meshes,spec,piv,rad,pts,H,nb:[0,-ca,sa],legend};
+    }
     // ---------- GL layer ----------
     const VS=`#version 300 es
 in vec3 aPos;in vec3 aNrm;in vec2 aUv;
-uniform mat3 uRot;uniform vec2 uCen;uniform vec2 uEye;uniform float uP;uniform vec2 uHalf;uniform float uZR;
+uniform mat3 uRot;uniform vec2 uCen;uniform vec2 uEye;uniform float uP;uniform vec2 uHalf;uniform float uZR;uniform vec3 uPiv;
 out vec3 vPos;out vec3 vNrm;out vec2 vUv;out vec3 vLoc;out vec3 vLocalN;
 void main(){
-  vec3 p=uRot*aPos;float w=(uP-p.z)/uP;vec2 q=uCen+p.xy;
+  vec3 p=uRot*(aPos-uPiv)+uPiv;float w=(uP-p.z)/uP;vec2 q=uCen+p.xy;
   vec2 xy=(q-uEye*p.z/uP)/uHalf*vec2(1.,-1.);
   gl_Position=vec4(xy,(-p.z/uZR)*w,w);
   vPos=p;vNrm=uRot*aNrm;vUv=aUv;vLoc=aPos;vLocalN=aNrm;
@@ -10407,7 +11063,7 @@ void main(){
 precision highp float;
 in vec3 vPos;in vec3 vNrm;in vec2 vUv;in vec3 vLoc;in vec3 vLocalN;
 uniform vec3 uEyePos;uniform vec2 uCen;
-uniform vec3 uBase;uniform float uMetal;uniform float uRough;uniform int uPat;uniform sampler2D uLogo;uniform vec3 uRear;uniform vec3 uPort;
+uniform vec3 uBase;uniform float uMetal;uniform float uRough;uniform int uPat;uniform sampler2D uLogo;uniform vec3 uRear;uniform vec3 uPort;uniform sampler2D uKeyTex;uniform vec3 uUp;uniform int uPT;uniform vec2 uPS;
 uniform vec3 uLDir;uniform vec3 uLCol;uniform vec3 uAmb;uniform float uEnvK;
 out vec4 o;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -10453,6 +11109,40 @@ void main(){
   col+=uLCol*spec*F*.8;
   if(uPat==3){col+=env(R)*.35*(1.-rough)*smoothstep(.0,1.,ndv);}
   col+=base*metal*uAmb*.35;
+  if(uPat==7){   // laptop key legends: lit by the key itself (back-lit look), only on the flat key top
+    float top=smoothstep(.985,.998,dot(normalize(vLocalN),uUp));
+    vec4 lg=texture(uKeyTex,vUv);
+    col=mix(col,lg.rgb*.9,lg.a*top);
+  }
+  if(uPat==8){   // laptop side ports (decals): 1 USB 3.0, 2 USB 2.0, 3 HDMI, 4 DisplayPort, 5 audio jack, 6 charger jack
+    vec2 q=(vUv-.5)*uPS;vec2 hs=uPS*.5;float sd;
+    if(uPT>=5){sd=length(q)-hs.y;}
+    else{
+      vec2 dd=abs(q)-hs+vec2(1.7);sd=length(max(dd,0.))+min(max(dd.x,dd.y),0.)-1.7;
+      if(uPT==3)sd=max(sd,(abs(q.x)+max(-q.y,0.)*1.1-hs.x)*.7);
+      if(uPT==4)sd=max(sd,(q.x-q.y-(hs.x+hs.y*.1))*.7071);
+    }
+    if(sd>0.)discard;
+    float rimW=1.5,lit=.5+.5*diff;
+    vec3 cav=mix(vec3(.010,.012,.016),vec3(.05,.056,.066),smoothstep(-hs.y,hs.y,q.y)*.55)*(.55+.45*lit);
+    vec3 c=sd>-rimW?col*1.25+vec3(.04):cav;
+    if(sd<=-rimW){
+      if(uPT==1||uPT==2){
+        float tg=(1.-smoothstep(hs.x*.80-.4,hs.x*.80+.4,abs(q.x)))*(1.-smoothstep(hs.y*.26-.3,hs.y*.26+.3,abs(q.y+hs.y*.14)));
+        vec3 tc=uPT==1?vec3(.05,.20,.90):vec3(.17,.18,.20);c=mix(c,tc*(.6+.4*lit),tg);
+      }else if(uPT==3||uPT==4){
+        float ln=(1.-smoothstep(hs.x*.58-.4,hs.x*.58+.4,abs(q.x)))*(1.-smoothstep(.45,1.,abs(q.y+hs.y*.34)));
+        c=mix(c,vec3(.78,.62,.22)*(.5+.4*lit),ln);
+      }else if(uPT==5){
+        float ri=smoothstep(hs.y*.50+.4,hs.y*.50-.4,length(q))*(1.-smoothstep(hs.y*.50-1.1,hs.y*.50-.3,length(q)));
+        c=mix(c,vec3(.22,.24,.27)*(.6+.4*lit),ri*.9);c=mix(c,vec3(.004,.005,.007),smoothstep(hs.y*.22+.3,hs.y*.22-.3,length(q)));
+      }else{
+        float pin=smoothstep(hs.y*.19+.35,hs.y*.19-.35,length(q));c=mix(c,vec3(.78,.80,.84)*(.55+.45*lit),pin);
+        float gp=smoothstep(hs.y*.40+.3,hs.y*.40-.3,length(q))*(1.-smoothstep(hs.y*.40-1.,hs.y*.40-.3,length(q)));c=mix(c,vec3(.20,.22,.25)*(.6+.4*lit),gp*.6);
+      }
+    }
+    col=c;
+  }
   // Rear print is part of the opaque material and shares its depth; no z-fighting or alpha sorting.
   if(uRear.x>0. && vLocalN.z<-.995){
     vec2 uv=vec2(.5-vLoc.x/uRear.x,.5+(vLoc.y-uRear.z)/uRear.y);
@@ -10506,11 +11196,21 @@ void main(){
         gl.generateMipmap(gl.TEXTURE_2D);L.logoReady=true;ph3Kick();
       };
       logoImage.src=PH_FVX_LOGO;
-      for(const n of ["uRot","uCen","uEye","uP","uHalf","uZR","uEyePos","uBase","uMetal","uRough","uPat","uLDir","uLCol","uAmb","uEnvK","uLogo","uRear","uPort"])L.loc[n]=gl.getUniformLocation(pr,n);
+      L.keyTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,L.keyTex);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.generateMipmap(gl.TEXTURE_2D);
+      L.keyExt=gl.getExtension("EXT_texture_filter_anisotropic");
+      for(const n of ["uRot","uCen","uEye","uP","uHalf","uZR","uPiv","uKeyTex","uUp","uPT","uPS","uEyePos","uBase","uMetal","uRough","uPat","uLDir","uLCol","uAmb","uEnvK","uLogo","uRear","uPort"])L.loc[n]=gl.getUniformLocation(pr,n);
       return L;
     }
     function upload(L,scene){
       const gl=L.gl;
+      if(scene.legend&&L.keyTex){
+        gl.bindTexture(gl.TEXTURE_2D,L.keyTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,paintLegend(scene.legend));gl.generateMipmap(gl.TEXTURE_2D);
+        if(L.keyExt)gl.texParameterf(gl.TEXTURE_2D,L.keyExt.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(L.keyExt.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      }
       for(const b of L.buf){gl.deleteBuffer(b.vb);gl.deleteBuffer(b.ib);gl.deleteVertexArray(b.vao);}
       L.buf=[];
       for(const me of scene.meshes){
@@ -10535,11 +11235,11 @@ void main(){
       gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);
       gl.useProgram(L.prog);const u=L.loc;
       gl.uniformMatrix3fv(u.uRot,false,rotGL(st.rot));
-      gl.uniform2f(u.uCen,st.cen[0],st.cen[1]);gl.uniform2f(u.uEye,st.eye[0],st.eye[1]);gl.uniform1f(u.uP,st.P);gl.uniform2f(u.uHalf,st.half[0],st.half[1]);gl.uniform1f(u.uZR,st.zr);
+      gl.uniform2f(u.uCen,st.cen[0],st.cen[1]);gl.uniform2f(u.uEye,st.eye[0],st.eye[1]);gl.uniform1f(u.uP,st.P);gl.uniform2f(u.uHalf,st.half[0],st.half[1]);gl.uniform1f(u.uZR,st.zr);gl.uniform3fv(u.uPiv,st.piv||[0,0,0]);
       gl.uniform3f(u.uEyePos,st.eye[0],st.eye[1],st.P);
       gl.uniform3fv(u.uLDir,st.light.dir);gl.uniform3fv(u.uLCol,st.light.col);gl.uniform3fv(u.uAmb,st.light.amb);gl.uniform1f(u.uEnvK,st.light.envK);
       const C=st.colors,fm=FRAME_MATS[st.material]||FRAME_MATS.matte;
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,L.logo);gl.uniform1i(u.uLogo,0);
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,L.logo);gl.uniform1i(u.uLogo,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,L.keyTex);gl.uniform1i(u.uKeyTex,1);gl.activeTexture(gl.TEXTURE0);gl.uniform3fv(u.uUp,st.up||[0,0,1]);
       for(const b of L.buf){
         const k=b.me.kind;
         let base,metal,rough,pat=0;
@@ -10551,8 +11251,14 @@ void main(){
         else if(k==="camlens"){base=[.015,.023,.035];metal=.55;rough=.09;}
         else if(k==="caminner"){base=[.045,.12,.22];metal=.45;rough=.07;}
         else if(k==="flash"){base=[.94,.86,.68];metal=.05;rough=.38;}
+        else if(k==="key"){base=[.082,.088,.098];metal=.1;rough=.42;pat=7;}
+        else if(k==="well"){base=[.006,.007,.009];metal=0;rough=.9;}
+        else if(k==="pad"){const lm=(C.body[0]+C.body[1]+C.body[2])/3;base=C.body.map(v=>lm>.4?v*.9:Math.min(1,v*1.25+.02));metal=Math.min(.6,fm[0]);rough=.16;}
+        else if(k==="hinge"){base=[.045,.05,.058];metal=.85;rough=.3;}
+        else if(k==="port"){base=[.55,.57,.60];metal=.9;rough=.3;pat=8;}
+        else if(k==="pbtn"){base=C.accent.map(v=>v*.30+.03);metal=.25;rough=.34;pat=7;}
         else continue;
-        gl.uniform3fv(u.uRear,L.logoReady&&b.me.rear?b.me.rear:[0,0,0]);gl.uniform3fv(u.uPort,b.me.port||[0,0,0]);
+        gl.uniform3fv(u.uRear,L.logoReady&&b.me.rear?b.me.rear:[0,0,0]);gl.uniform3fv(u.uPort,b.me.port||[0,0,0]);gl.uniform1i(u.uPT,b.me.pt||0);gl.uniform2fv(u.uPS,b.me.ps||[1,1]);
         gl.uniform3fv(u.uBase,base);gl.uniform1f(u.uMetal,metal);gl.uniform1f(u.uRough,rough);gl.uniform1i(u.uPat,pat);
         gl.bindVertexArray(b.vao);gl.drawElements(gl.TRIANGLES,b.count,gl.UNSIGNED_INT,0);
       }
@@ -10560,18 +11266,18 @@ void main(){
       return true;
     }
     function dispose(L){
-      try{const gl=L.gl;if(gl){if(L.logo)gl.deleteTexture(L.logo);for(const b of L.buf){gl.deleteBuffer(b.vb);gl.deleteBuffer(b.ib);gl.deleteVertexArray(b.vao);}const e=gl.getExtension("WEBGL_lose_context");if(e)e.loseContext();}}catch(_){}
+      try{const gl=L.gl;if(gl){if(L.logo)gl.deleteTexture(L.logo);if(L.keyTex)gl.deleteTexture(L.keyTex);for(const b of L.buf){gl.deleteBuffer(b.vb);gl.deleteBuffer(b.ib);gl.deleteVertexArray(b.vao);}const e=gl.getExtension("WEBGL_lose_context");if(e)e.loseContext();}}catch(_){}
       L.buf=[];L.ok=false;L.gl=null;
     }
-    return {rot,rotCSS,applyRot,hexRgb,buildScene,layer,upload,draw,dispose,norm};
+    return {rot,rotCSS,applyRot,hexRgb,buildScene,buildLaptop,layer,upload,draw,dispose,norm};
   })();
   // ===================== v0.11.32 hybrid 3D phone: layout, render loop, light, tilt, fallback =====================
   // Option "Phone look = 3D" (default: Standard, the flat art phone with hands). The 3D phone has no hands: its body, case and buttons are drawn with WebGL on one canvas behind the
   // screen. The screen stays the live HTML menu: it gets a CSS matrix3d that matches the WebGL pose, inside a CSS perspective that matches the WebGL camera, so clicks, scrolling and
   // typing work as before. No WebGL (or a lost context) falls back to the Standard phone.
   const PH3_DEPTH=44,PH3_ZR=600;
-  const ph3={c:null,l:null,el:null,sig:"",fail:"",dirty:true,raf:0,last:0,u:1,uFrom:1,uTo:1,uT0:0,uDur:1,rx:0,ry:0,drag:null,swallow:0,geo:null,css:"",on:false,key:""};
-  const ph3Want=()=>settings.phoneRender==="3d"&&!ph3.fail;
+  const ph3={c:null,l:null,el:null,sig:"",fail:"",dirty:true,raf:0,last:0,u:1,uFrom:1,uTo:1,uT0:0,uDur:1,rx:0,ry:0,drag:null,swallow:0,geo:null,css:"",on:false,key:"",dev:"phone",piv:[0,0,0],pts:null,rad:0,H:null,nb:null};
+  const ph3Want=()=>(settings.phoneRender==="3d"||settings.menuStyle==="laptop")&&!ph3.fail;
   function ph3Init(){
     if(ph3.c)return true;
     const c=document.createElement("canvas");c.className="ph-gl";c.setAttribute("aria-hidden","true");
@@ -10580,6 +11286,8 @@ void main(){
     if(!l||!l.ok){if(l)Ph3.dispose(l);ph3.fail="gl";return false;}
     c.addEventListener("webglcontextlost",e=>{e.preventDefault();if(ph3.c!==c)return;ph3.fail="lost";phoneRefresh();phoneSyncMenu();});   // (our own dispose also fires this event, later: ignored)
     phRig.insertBefore(c,phRig.firstChild);
+    c.addEventListener("pointerdown",e=>{if(ph3.dev==="laptop")phoneDragStart(e);});   // the laptop base moves the laptop like the lid frame does
+    c.addEventListener("pointermove",e=>phoneDragMove(e));c.addEventListener("pointerup",e=>phoneDragEnd(e));c.addEventListener("pointercancel",e=>phoneDragEnd(e));
     ph3.c=c;ph3.l=l;ph3.el=phRig.querySelector(".ph-phone");ph3.sig="";
     return true;
   }
@@ -10587,34 +11295,47 @@ void main(){
   function ph3Off(){
     if(ph3.raf){cancelAnimationFrame(ph3.raf);ph3.raf=0;}
     ph3EndRotation();phRig.dataset.render="2d";delete phRig.dataset.face;ph3.on=false;
-    if(ph3.el)ph3.el.style.removeProperty("transform");
+    if(ph3.el){ph3.el.style.removeProperty("transform");ph3.el.style.removeProperty("clip-path");}ph3.screenClip="";
     ph3.css="";
     if(ph3.c){Ph3.dispose(ph3.l);ph3.c.remove();ph3.c=ph3.l=null;ph3.sig="";}
+  }
+  function ph3DevChanged(){
+    fvWallDirty=true;
+    if(phoneActive){fvWallRender();phonePlacePanel();try{fvRepage(true);}catch(_){}}
   }
   function ph3Layout(d,pos){
     if(!ph3Want()){if(phRig.dataset.render!=="2d"||ph3.c)ph3Off();return;}
     if(!ph3Init()){ph3Off();return;}
-    const sc=pos.sc,lift=pos.lift;
+    const lap=d.dev==="laptop",sc=pos.sc,lift=pos.lift;
+    const sig=[d.dev,d.bw,d.bh,d.fw,d.caseW,d.rf,d.rc,d.baseD||0].join("|");
+    if(sig!==ph3.sig){
+      ph3.sig=sig;
+      const scene=lap?Ph3.buildLaptop({bw:d.bw,bh:d.bh,fw:d.fw,rf:d.rf,depth:LP_DEPTH,ang:LP_ANG,baseD:d.baseD,baseT:d.baseT})
+        :Ph3.buildScene({bw:d.bw,bh:d.bh,cw:d.caseW,fw:d.fw,rf:d.rf,rc:d.rc,depth:PH3_DEPTH});
+      ph3.piv=scene.piv||[0,0,0];ph3.rad=scene.rad||0;ph3.H=scene.H||null;ph3.nb=scene.nb||null;
+      const hx=d.bw/2+8,hy=d.bh/2+8;
+      ph3.pts=scene.pts||[[-hx,-hy,-PH3_DEPTH-55],[-hx,-hy,4],[-hx,hy,-PH3_DEPTH-55],[-hx,hy,4],[hx,-hy,-PH3_DEPTH-55],[hx,-hy,4],[hx,hy,-PH3_DEPTH-55],[hx,hy,4]];
+      Ph3.upload(ph3.l,scene);
+    }
+    const piv=ph3.piv;
     const dpr=Math.min(2,window.devicePixelRatio||1);
-    const extent=Math.hypot(d.bw/2,d.bh/2,PH3_DEPTH+30)+180;
-    const x0=-extent,x1=extent,y0=-lift-d.bh/2-extent,y1=-lift-d.bh/2+extent;
-    const Sw=x1-x0,Sh=y1-y0;
-    let rs=sc*dpr;if(Sw*Sh*rs*rs>3.2e6)rs=Math.sqrt(3.2e6/(Sw*Sh));
+    const extent=lap?ph3.rad*1.3+40:Math.hypot(d.bw/2,d.bh/2,PH3_DEPTH+30)+180;
+    const cyP=-lift-d.bh/2+piv[1];
+    const x0=-extent,x1=extent,y0=cyP-extent,y1=cyP+extent;
+    const Sw=x1-x0,Sh=y1-y0,cap=lap?4.4e6:3.2e6;
+    let rs=sc*dpr;if(Sw*Sh*rs*rs>cap)rs=Math.sqrt(cap/(Sw*Sh));
     const pw=Math.max(2,Math.round(Sw*rs)),ph=Math.max(2,Math.round(Sh*rs));
     if(ph3.c.width!==pw||ph3.c.height!==ph){ph3.c.width=pw;ph3.c.height=ph;}
-    const ex=-pos.tx/sc,ey=-(innerHeight/2+pos.ty)/sc,P=1.9*innerHeight/sc;
+    const ex=-pos.tx/sc,ey=-(innerHeight/2+pos.ty)/sc,P=(lap?3.4:1.9)*innerHeight/sc;
     const set=(k,v)=>phRig.style.setProperty(k,v);
     set("--gl-l",x0.toFixed(1)+"px");set("--gl-t",y0.toFixed(1)+"px");set("--gl-w",Sw.toFixed(1)+"px");set("--gl-h",Sh.toFixed(1)+"px");
     set("--gl-p",P.toFixed(1)+"px");set("--gl-ex",ex.toFixed(1)+"px");set("--gl-ey",ey.toFixed(1)+"px");
-    const sig=[d.bw,d.bh,d.fw,d.caseW,d.rf,d.rc].join("|");
-    if(sig!==ph3.sig){
-      ph3.sig=sig;
-      Ph3.upload(ph3.l,Ph3.buildScene({bw:d.bw,bh:d.bh,cw:d.caseW,fw:d.fw,rf:d.rf,rc:d.rc,depth:PH3_DEPTH}));
-    }
+    set("--pivy",piv[1].toFixed(1)+"px");set("--pivz",piv[2].toFixed(1)+"px");
     // phone centre on the screen in the open pose (used by the mouse tilt)
     const Ox=innerWidth/2+pos.tx,Oy=innerHeight+pos.ty;
-    ph3.geo={x0,y0,Sw,Sh,ex,ey,P,cx:Ox,cy:Oy+sc*(-lift-d.bh/2),hw:d.bw*sc/2,hh:d.bh*sc/2,lift,bh:d.bh,sc};
+    ph3.geo={x0,y0,Sw,Sh,ex,ey,P,cx:Ox,cy:Oy+sc*(-lift-d.bh/2),hw:d.bw*sc/2,hh:d.bh*sc/2,lift,bh:d.bh,sc,piv,pts:ph3.pts,H:ph3.H,nb:ph3.nb,lap,zr:lap?LP_ZR:PH3_ZR,rx0:lap?LP_RX0:0};
     phRig.dataset.render="3d";ph3.on=true;
+    if(phRig.dataset.state==="open"&&ph3.uTo!==1)ph3Present(1);   // v0.12.8.22: opened while another look was shown: raise it now
     ph3Kick();
   }
   function ph3Kick(){
@@ -10673,7 +11394,7 @@ void main(){
   function ph3Draw(R){
     const g=ph3.geo;if(!g||!ph3.l||!ph3.l.ok)return;
     const cxl=g.x0+g.Sw/2,cyl=g.y0+g.Sh/2;
-    const st={rot:R,cen:[0-cxl,(-g.lift-g.bh/2)-cyl],eye:[g.ex-cxl,g.ey-cyl],P:g.P,half:[g.Sw/2,g.Sh/2],zr:PH3_ZR,light:ph3Light(),colors:ph3Colors(),material:settings.phoneMaterial,caseType:settings.phoneCase};
+    const st={rot:R,cen:[0-cxl,(-g.lift-g.bh/2)-cyl],eye:[g.ex-cxl,g.ey-cyl],P:g.P,half:[g.Sw/2,g.Sh/2],zr:g.zr||PH3_ZR,piv:g.piv||[0,0,0],up:g.nb||[0,0,1],light:ph3Light(),colors:ph3Colors(),material:settings.phoneMaterial,caseType:ph3.dev==="laptop"?"none":settings.phoneCase};
     if(!Ph3.draw(ph3.l,st)&&ph3.l.gl&&ph3.l.gl.isContextLost()){ph3.fail="lost";phoneRefresh();phoneSyncMenu();}
   }
   function ph3Frame(t){
@@ -10686,14 +11407,24 @@ void main(){
       const e=ph3.uTo>ph3.uFrom?1-Math.pow(1-k,3):k*k;
       ph3.u=k>=1?ph3.uTo:ph3.uFrom+(ph3.uTo-ph3.uFrom)*e;moving=true;
     }
-    const rxT=ph3.rx+(1-ph3.u)*.5,R=Ph3.rot(rxT,ph3.ry,0);
+    const rxT=ph3.rx+(1-ph3.u)*.5+(ph3.geo&&ph3.geo.rx0||0),R=Ph3.rot(rxT,ph3.ry,0);
     const css=(Math.abs(rxT)>1e-4||Math.abs(ph3.ry)>1e-4)?Ph3.rotCSS(R):"";
     if(css!==ph3.css){ph3.css=css;if(css)ph3.el.style.setProperty("transform",css);else ph3.el.style.removeProperty("transform");}
     const g=ph3.geo;
     if(g){
-      const face=R[2]*g.ex+R[5]*(g.ey+g.lift+g.bh/2)+R[8]*g.P;phRig.dataset.face=face>1?"front":"back";
-      const points=[],hw=g.hw/g.sc+8,hh=g.hh/g.sc+8,cy=-g.lift-g.bh/2;
-      for(const x of [-hw,hw])for(const y of [-hh,hh])for(const z of [-PH3_DEPTH-55,4]){const p=Ph3.applyRot(R,[x,y,z]),w=1-p[2]/g.P;points.push([(p[0]-g.ex*p[2]/g.P)/w-g.x0,(cy+p[1]-g.ey*p[2]/g.P)/w-g.y0]);}
+      const pv=g.piv,rp=Ph3.applyRot(R,pv),cxr=g.ex-(pv[0]-rp[0]),cyr=g.ey+g.lift+g.bh/2-(pv[1]-rp[1]),czr=g.P-(pv[2]-rp[2]);
+      let face=R[2]*cxr+R[5]*cyr+R[8]*czr;
+      // The old infinite keyboard-plane test hid the complete screen at many valid angles.
+      // Compute the occluding silhouette of the finite keyboard base in the local lid plane.
+      let clip="";
+      if(g.lap&&face>1&&globalThis.__frontvexWorldMap){
+        const eye=[R[0]*cxr+R[3]*cyr+R[6]*czr,R[1]*cxr+R[4]*cyr+R[7]*czr,face];
+        clip=globalThis.__frontvexWorldMap.keyboardClip(g.pts,eye,g.hw*2/g.sc,g.hh*2/g.sc);
+      }
+      if(clip!==ph3.screenClip){ph3.screenClip=clip;if(clip)ph3.el.style.clipPath=clip;else ph3.el.style.removeProperty("clip-path");}
+      phRig.dataset.face=face>1?"front":"back";
+      const points=[],cy=-g.lift-g.bh/2;
+      for(const q of g.pts){const a=Ph3.applyRot(R,[q[0]-pv[0],q[1]-pv[1],q[2]-pv[2]]),p=[a[0]+pv[0],a[1]+pv[1],a[2]+pv[2]],w=1-p[2]/g.P;points.push([(p[0]-g.ex*p[2]/g.P)/w-g.x0,(cy+p[1]-g.ey*p[2]/g.P)/w-g.y0]);}
       points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
       const hull=[];for(const p of points){while(hull.length>1&&cross(hull.at(-2),hull.at(-1),p)<=0)hull.pop();hull.push(p);}const low=hull.length;for(const p of points.slice(0,-1).reverse()){while(hull.length>low&&cross(hull.at(-2),hull.at(-1),p)<=0)hull.pop();hull.push(p);}hull.pop();
       ph3.c.style.clipPath="polygon("+hull.map(p=>p[0].toFixed(1)+"px "+p[1].toFixed(1)+"px").join(",")+")";
@@ -10708,8 +11439,8 @@ void main(){
   const fvGridBtns=[...fvTrack.querySelectorAll(".fv-app")];                    // the icons are re-paged by fvRepage()
   const fvHandsIcon=[...fvHomeEl.querySelectorAll("[data-hand]")],fvHandsFace=[...fvSubEl.querySelectorAll("[data-hand]")];
   const fvBackBtn=mget("fvBack"),fvFwdBtn=mget("fvFwd"),fvHomeBtn=mget("fvHomeBtn"),fvSearch=mget("fvSearch");
-  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Markers",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",characters:"3D Characters",sounds:"Sounds",rainaudio:"Rain Audio",odometer:"Odometer"};
-  const FV_SUBS=new Set(["clock","calendar","weather","contacts","messages","updates","mycar","racing","about","resources","sounds","characters"]);   // apps that are not settings pages
+  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Map & Pins",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",news:"FRONTVEX News",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",characters:"3D Characters",sounds:"Sounds",rainaudio:"Rain Audio",odometer:"Odometer"};
+  const FV_SUBS=new Set(["clock","calendar","weather","contacts","messages","updates","news","mycar","racing","about","resources","sounds","characters"]);   // apps that are not settings pages
   const fvLogoNode=fvBarIco.firstElementChild;
   const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen});
   const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
@@ -10717,15 +11448,12 @@ void main(){
   const racingIcon=fvHomeEl.querySelector('.fv-app[data-app="racing"]');
   const racingBadge=document.createElement('span');racingBadge.className='fv-notification-badge';racingBadge.hidden=true;racingBadge.setAttribute('aria-hidden','true');racingIcon?.querySelector('.fv-ico')?.append(racingBadge);
   function racingInviteCount(n){racingBadge.hidden=!n;racingBadge.textContent=n?String(n):'';racingIcon?.setAttribute('aria-label','Racing'+(n?' · '+n+' pending invitations':''));}
-  const fvRacing=globalThis.__frontvexRacing.mount(mget("fvRacing"),hudStorage,{close:()=>{if(menuOpen)toggleMenu(false);},isVisible:()=>phoneActive&&menuOpen&&fvView==="racing",city:()=>settings.markersCity,notify:msg=>showSaveToast(msg,false),raceNotice:(kind,sender,track)=>fvNotifications.raceNotice(kind,sender,track),inviteCount:racingInviteCount,viewFeed:on=>vfSet("racing",on)});
+  const fvRacing=globalThis.__frontvexRacing.mount(mget("fvRacing"),hudStorage,{close:()=>{if(menuOpen)toggleMenu(false);},isVisible:()=>phoneActive&&menuOpen&&fvView==="racing",city:()=>settings.markersCity,customMapOnly:()=>settings.mapHudCustomOnly===true,notify:msg=>showSaveToast(msg,false),raceNotice:(kind,sender,track)=>fvNotifications.raceNotice(kind,sender,track),inviteCount:racingInviteCount,viewFeed:on=>vfSet("racing",on)});
   globalThis.__frontvexSmartNav.mount(mget("fvRacing").querySelector(".mc-tabs"));
+  const fvNews=globalThis.__frontvexNews.mount(mget("fvNews"),fvHomeEl,hudStorage,{customBusy:()=>fvRacing.notificationBusy()});
   const fvUpdates=globalThis.__frontvexUpdates.mount(mget("fvUpdates"),fvHomeEl,fvNotifications);
   const fvCarFeedGate=globalThis.__frontvexCarFeed.create();
-  const fvAdminPin=globalThis.__frontvexAdminPin.create({canView:false,city:()=>settings.markersCity,visible:()=>true,style:ensureShadowStyles,viewFeed:on=>vfSet("admin-pin",on),project:(m,p)=>{
-    if(!pmOk(m.view,16)||!pmOk(m.proj,16)||!pmOk(m.rect,4))return null;
-    const q=pmProject(m.view,m.proj,p.x,p.y,p.z+3,{});if(q.cw<=.05||Math.abs(q.nx)>1||Math.abs(q.ny)>1)return null;
-    const r=pmCanvasRect(performance.now()),v=m.rect;return {x:r.l+(v[0]+(q.nx*.5+.5)*v[2])*r.w,y:r.t+(v[1]+(.5-q.ny*.5)*v[3])*r.h};
-  }});
+  const fvAdminPin=globalThis.__frontvexAdminPin.create({city:()=>settings.markersCity,style:ensureShadowStyles});
   const fvContacts=globalThis.__frontvexContacts.mount(mget("fvContacts"),hudStorage,fvNotifications,{
     isVisible:()=>phoneActive&&menuOpen&&(fvView==="messages"||fvView==="contacts"),
     compactHelp,
@@ -10733,9 +11461,9 @@ void main(){
     splitCommunicationTest:true,
     adminPin:fvAdminPin,
     openMessages:id=>{fvGo("messages");void fvContacts.open("messages",id);},
-    onPolicyRequired:()=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}if(document.hidden)return;if(settings.menuStyle==='phone'&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo('contacts');}else showSaveToast('FRONTVEX online services locked — open Contacts to review Rules & Privacy',true);};setTimeout(reopen,0);},
+    onPolicyRequired:()=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}if(document.hidden)return;if(phoneStyleWant()&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo('contacts');}else showSaveToast('FRONTVEX online services locked — open Contacts to review Rules & Privacy',true);};setTimeout(reopen,0);},
     onPolicyDeclined:()=>{if(menuOpen)toggleMenu(false);},
-    onVerificationReturn:ok=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}showSaveToast(ok?"Frontvex verification complete":"Frontvex verification not completed",!ok);if(settings.menuStyle==="phone"&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo("contacts");}};setTimeout(reopen,0);},
+    onVerificationReturn:ok=>{let attempts=0;const reopen=()=>{if(!settingsReady&&attempts++<40){setTimeout(reopen,250);return;}showSaveToast(ok?"Frontvex verification complete":"Frontvex verification not completed",!ok);if(phoneStyleWant()&&phoneFits()){toggleMenu(true);if(phoneActive)fvGo("contacts");}};setTimeout(reopen,0);},
     listPins:()=>pm.loaded?pm.list.map(q=>({city:pmCity(q),cityN:q.cityN||q.n,x:q.x,y:q.y,z:q.z})):[],
     importPin:(q,choice,expected)=>pmImportPin(q,choice,expected),
     onRacePacket:(id,n,m)=>fvRacing.packet(id,n,m),
@@ -10753,7 +11481,7 @@ void main(){
     if(t.includes("interior rain audio"))return "rainaudio";
     if(t.includes("pin markers"))return "markers";
     if(t.includes("wallpaper"))return "wallpaper";
-    if(t.includes("phone menu"))return "phone";
+    if(t.includes("phone menu")||t.includes("laptop menu"))return "phone";
     if(t.includes("independent 2026")||t.includes("pedals hud"))return "status";
     if(t.includes("keyboard"))return "keys";
     if(t.includes("visual effects"))return "effects";
@@ -10783,13 +11511,15 @@ void main(){
     if(view!=="mycar")fvMyCar.hide();
     if(view!=="contacts")fvContacts.hideId();
     if(view!=="racing")fvRacing.hide();
+    if(view!=="news")fvNews.hide();
     const home=view==="home",sub=FV_SUBS.has(view);
     phScreen.dataset.view=home?"home":"app";
     fvBar.dataset.app=view;
-    fvTitle.textContent=FV_TITLES[view];
+    fvTitle.textContent=phRig.dataset.dev==="laptop"?lapTitle(view):FV_TITLES[view];
     const iconView=view==="rainaudio"?"sounds":view==="odometer"?"mycar":view;
     const ico=home?fvLogoNode:sub?(fvHomeEl.querySelector('[data-bi="'+view+'"] svg')||fvHomeEl.querySelector('.fv-app[data-app="'+view+'"] svg')):fvHomeEl.querySelector('.fv-app[data-app="'+iconView+'"] svg');
     if(ico)fvBarIco.replaceChildren(ico.cloneNode(true));
+    if(view==="phone"&&phRig.dataset.dev==="laptop"){try{fvBarIco.replaceChildren(lapSvg(LAP_ICON.phone));}catch(_){}}
     fvHomeEl.hidden=!home;
     fvSubEl.hidden=!sub;
     for(const sec of fvSubEl.children)sec.hidden=sec.dataset.sub!==(view==="messages"?"contacts":view);
@@ -10804,6 +11534,7 @@ void main(){
       else if(view==="calendar")fvCalMove(0);
       else if(view==="contacts"||view==="messages"){void fvContacts.open(view==="messages"?"messages":"profile");if(view==="contacts")fvNotifications.view("");}
       else if(view==="updates")fvUpdates.show();
+      else if(view==="news")fvNews.show();
       else if(view==="mycar")fvMyCar.show();
       else if(view==="sounds"){const el=mget("fvSoundSettings");el.replaceChildren();fvNotifications.renderSettings(el);}
       else if(view==="racing")fvRacing.show();
@@ -10815,6 +11546,7 @@ void main(){
       settingsPanel.scrollTop=0;
     }else fvRepage();
     fvNavState();
+    lapSideActive(view);
     phoneClock();
   }
   function fvGo(view,query){
@@ -10837,16 +11569,423 @@ void main(){
     filterMenuSections();
   }
   for(const b of fvHomeEl.querySelectorAll(".fv-app"))b.addEventListener("click",()=>fvGo(b.dataset.app));
+  var lapShellReady,lapShellOn,lapShellWant,lapSide,lapHome={edit:false,layout:null,drag:null};
+  // ---- v0.12.8.21 laptop desktop shell: the lid shows a desktop-software window built from the same apps (title bar with search and window buttons, navigation pane, dashboard Home, status bar) ----
+  const LAP_NAV=[["",["home"]],["Game",["driving","status","cars","colors","effects","mycar","racing"]],["Social",["messages","contacts","markers"]],["Tools",["weather","calendar","clock","profiles","keys","wallpaper","characters","sounds","resources","phone"]]],LAP_FOOT=["news","updates","settings","about"];
+  const LAP_LABEL={updates:"Updates",about:"About",racing:"Racing",phone:"Laptop"};
+  const LAP_ICON={phone:'<rect x="5.2" y="5" width="13.6" height="9.8" rx="1.8"/><path d="M3 18.4h18"/>',home:'<path d="M4 11.2 12 4l8 7.2V20h-5.4v-5.6H9.4V20H4z"/>',clock:'<circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.4 2"/>',calendar:'<rect x="4" y="5.4" width="16" height="14.6" rx="2.4"/><path d="M4 10h16M8.4 3.6v3.6M15.6 3.6v3.6"/>',weather:'<path d="M7 18.4h9.6a3.9 3.9 0 0 0 .6-7.76A5.6 5.6 0 0 0 6.4 9.9 4.3 4.3 0 0 0 7 18.4z"/>'};
+  function lapTitle(view){const n=(view==="phone"?"Laptop":FV_TITLES[view]||FV_TITLES.home).replace(/^Frontvex\s+/i,"").replace(/\s+FRONTVEX$/i,"");return "Frontvex \u2014 "+(view==="home"?"Home":n);}
+  function lapSvg(inner){const v=document.createElementNS("http://www.w3.org/2000/svg","svg");v.setAttribute("viewBox","0 0 24 24");v.setAttribute("aria-hidden","true");v.innerHTML=inner;return v;}
+  function lapShellBuild(){
+    if(lapSide)return;
+    const side=document.createElement("nav");side.className="fv-side";side.setAttribute("aria-label","Frontvex navigation");
+    const scroll=document.createElement("div"),foot=document.createElement("div");scroll.className="fv-side-scroll";foot.className="fv-side-foot";side.append(scroll,foot);
+    const apps=new Map();
+    for(const b of fvHomeEl.querySelectorAll(".fv-app"))apps.set(b.dataset.app,b);
+    const groups=LAP_NAV.map(g=>[g[0],g[1].slice()]);
+    const extra=[...apps.keys()].filter(k=>!LAP_NAV.some(g=>g[1].includes(k))&&!LAP_FOOT.includes(k));
+    if(extra.length)groups.push(["More",extra]);
+    groups.push(["",LAP_FOOT.slice(),true]);
+    for(const [name,list,pinned] of groups){
+      let head=null;const box=pinned?foot:scroll;
+      for(const key of list){
+        const src=apps.get(key);
+        if(key!=="home"&&!src)continue;
+        if(name&&!head){head=document.createElement("div");head.className="fv-side-h";head.textContent=name;box.append(head);}
+        const btn=document.createElement("button");btn.type="button";btn.className="fv-side-item";btn.dataset.go=key;
+        const label=key==="home"?"Home":LAP_LABEL[key]||src.getAttribute("aria-label")||key;
+        let svg=LAP_ICON[key]?lapSvg(LAP_ICON[key]):null;
+        if(!svg){const o=src.querySelector("svg");svg=o?o.cloneNode(true):lapSvg("");svg.setAttribute("aria-hidden","true");}
+        const t=document.createElement("span");t.textContent=label;
+        const bd=document.createElement("i");bd.className="fv-side-badge";bd.hidden=true;
+        btn.append(svg,t,bd);box.append(btn);
+      }
+    }
+    side.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(b)fvGo(b.dataset.go);});
+    phScreen.insertBefore(side,fvBar);
+    const head=document.createElement("div");head.className="fv-lap-head";
+    head.innerHTML="<h2>Home</h2><p>Your drive, friends and tools at a glance</p>";
+    fvHomeEl.insertBefore(head,fvHomeEl.firstChild);
+    const dash=lapDashBuild();
+    const workspace=lapMk("div","fv-lap-workspace");head.after(workspace);for(const k of ["live","car","fr","msg","map","rc"])workspace.append(dash[k].c);
+    const st=mget("phStatus"),info=document.createElement("span");info.className="fv-lap-info";
+    let host="nfsu2.xyz";try{host=location.hostname||host;}catch(_){}
+    info.textContent=host+" · Overlay active";
+    const ver=document.createElement("span");ver.className="fv-lap-ver";
+    let v="";try{v="v"+(chrome.runtime?.getManifest?.()?.version||"");}catch(_){}
+    ver.textContent=v;
+    st.insertBefore(ver,st.firstChild);st.insertBefore(info,st.firstChild);
+    const mn=lapMk("button","fv-win"),mx=lapMk("button","fv-win");
+    mn.type=mx.type="button";mn.title="Minimize (small, in the right corner)";mx.title="Maximize (centre of the screen)";
+    mn.setAttribute("aria-label",mn.title);mx.setAttribute("aria-label",mx.title);
+    mn.append(lapSvg('<path d="M6 12h12"/>'));mx.append(lapSvg('<rect x="6.4" y="6.4" width="11.2" height="11.2" rx="1.6"/>'));
+    mn.addEventListener("click",()=>changeSetting("phonePlacement","corner"));mx.addEventListener("click",()=>changeSetting("phonePlacement","hands"));
+    fvBar.insertBefore(mx,mget("fvClose"));fvBar.insertBefore(mn,mx);
+    const kb=lapMk("kbd","fv-lap-kbd","Ctrl K");fvSearch.parentElement.append(kb);
+    for(const b of scroll.querySelectorAll("[data-go]")){const hk=LAP_KEYS[b.dataset.go];if(hk){const e=lapMk("kbd","fv-side-key",hk);b.insertBefore(e,b.querySelector(".fv-side-badge"));}}
+    lapSide={min:mn,max:mx,dash,side,scroll,head,workspace,info,ver,homeSvg:fvHomeBtn.querySelector("svg"),homeInner:"",closeTitle:mget("fvClose").title,closeAria:mget("fvClose").getAttribute("aria-label")||"",ph:fvSearch.placeholder,mo:null,raf:0};
+    lapSide.homeInner=lapSide.homeSvg?lapSide.homeSvg.innerHTML:"";
+    // v0.12.8.23: Home tools (Customize / Reset / hidden cards) in the header and the edit chrome on every card
+    const tools=lapMk("div","fv-lap-tools"),tray=lapMk("span","fv-lap-tray"),rb=lapMk("button","fv-lap-tool","Reset"),eb=lapMk("button","fv-lap-tool","Customize");
+    rb.type=eb.type="button";rb.title="Back to the default Home layout";eb.title="Move, resize or hide the Home cards";
+    eb.addEventListener("click",()=>lapHomeSetEdit(!lapHome.edit));
+    rb.addEventListener("click",lapHomeResetMode);
+    const snap=lapMk("button","fv-lap-tool","Snap"),grid=lapMk("button","fv-lap-tool","Grid");snap.type=grid.type="button";snap.addEventListener("click",()=>changeSetting("laptopHomeSnap",!settings.laptopHomeSnap));grid.addEventListener("click",()=>changeSetting("laptopHomeGrid",!settings.laptopHomeGrid));tools.append(tray,snap,grid,rb,eb);head.append(tools);
+    const style=lapMk("select","fv-lap-style"),add=lapMk("select","fv-lap-add-select");style.setAttribute("aria-label","Home Screen Style");add.setAttribute("aria-label","Add Shortcut");
+    for(const [v,t] of [["cards","Cards"],["icons","Icons"],["mixed","Mixed"]]){const o=lapMk("option","",t);o.value=v;style.append(o);}
+    style.addEventListener("change",()=>changeSetting("laptopHomeStyle",style.value));add.addEventListener("change",()=>{if(LAP_SHORTCUT_IDS.includes(add.value))lapHomeAddShortcut(add.value);add.value="";});tools.prepend(style,add);
+    lapSide.tools={edit:eb,reset:rb,tray,snap,grid,style,add,trayKey:"\u0000",addKey:""};
+    lapSide.shortcuts={};
+    for(const id of LAP_SHORTCUT_IDS){const app=id.slice(2),src=apps.get(app);if(!src)continue;
+      const el=lapMk("section","fv-lap-card fv-lap-shortcut"),btn=lapMk("button"),tile=lapMk("span","lap-app-tile"),label=lapMk("span","lap-app-title",LAP_SHORTCUTS[app]),badge=lapMk("i","lap-app-badge");
+      el.dataset.shortcut=app;el.hidden=true;btn.type="button";btn.title=LAP_SHORTCUTS[app];btn.setAttribute("aria-label",LAP_SHORTCUTS[app]);badge.hidden=true;
+      const ico=src.querySelector(".fv-ico"),svg=ico?.querySelector("svg")||src.querySelector("svg");if(svg)tile.append(svg.cloneNode(true));else tile.append(lapSvg(LAP_ICON[app]||'<rect x="4" y="4" width="16" height="16" rx="4"/>'));
+      if(ico)for(const k of ["--c1","--c2"]){const v=ico.style.getPropertyValue(k);if(v)tile.style.setProperty(k,v);}
+      tile.append(badge);btn.append(tile,label);el.append(btn);btn.addEventListener("click",()=>{if(!lapHome.edit)fvGo(app);});workspace.append(el);lapSide.shortcuts[id]=el;
+    }
+    const hel=lapHomeEls();
+    for(const id of [...LAP_HOME_IDS,...LAP_SHORTCUT_IDS]){
+      const e=hel&&hel[id];if(!e)continue;
+      const ed=lapMk("div","fv-lap-ed"),nm=lapMk("span","ed-name",lapHomeName(id)),dm=lapMk("span","ed-dim"),eye=lapMk("button","ed-eye","Hide");
+      ed.dataset.id=id;eye.type="button";eye.title=id.startsWith("i_")?"Hide this shortcut":"Hide this card";if(id.startsWith("i_"))ed.title="Drag to move; resize by edges. Numeric Z layer in Home Screen Cards & Icons.";
+      eye.addEventListener("click",ev=>{ev.stopPropagation();lapHomeEdit(id,{v:false});});
+      const size=lapMk("div","ed-size");for(const [label,k,delta] of [["W−","w",-2],["W+","w",2],["H−","h",-2],["H+","h",2]]){const btn=lapMk("button","",label);btn.type="button";btn.title=(k==="w"?"Width":"Height")+(delta>0?" increase":" decrease");btn.addEventListener("click",ev=>{ev.stopPropagation();const cur=lapHome.layout?.[id]||lapHomeCurrent()[id];lapHomeEdit(id,{[k]:cur[k]+delta});});size.append(btn);}
+      const layer=lapMk("div","ed-layer");for(const [label,z] of [["Front",1],["Back",-1]]){const b=lapMk("button","",label);b.type="button";b.title=z>0?"Bring to Front":"Send to Back";b.addEventListener("click",ev=>{ev.stopPropagation();lapHomeLayer(id,z);});layer.append(b);}
+      ed.append(nm,dm,size,layer,eye);for(const dir of ["nw","n","ne","w","e","sw","s","se"]){const gr=lapMk("i","ed-grip");gr.dataset.dir=dir;gr.title="Drag to resize";ed.append(gr);}e.append(ed);
+      ed.addEventListener("pointerdown",lapHomeDown);ed.addEventListener("pointermove",lapHomeMove);ed.addEventListener("pointerup",lapHomeUp);ed.addEventListener("pointercancel",lapHomeUp);ed.addEventListener("lostpointercapture",lapHomeUp);
+    }
+    lapHomeApply();
+    if(typeof ResizeObserver==="function"){const ro=new ResizeObserver(()=>{if(lapShellOn&&!lapHome.drag)lapHomeApply();});ro.observe(fvHomeEl);ro.observe(head);}
+  }
+  function lapBadges(){
+    if(!lapSide)return;
+    lapSide.raf=0;
+    for(const b of lapSide.side.querySelectorAll("[data-go]")){
+      const src=fvHomeEl.querySelector('.fv-app[data-app="'+b.dataset.go+'"] .fv-notification-badge'),bd=b.querySelector(".fv-side-badge");
+      const on=!!src&&!src.hidden;
+      bd.hidden=!on;bd.textContent=on?(src.textContent||"").trim():"";
+      const icon=lapSide.shortcuts?.["i_"+b.dataset.go]?.querySelector(".lap-app-badge");if(icon){if(icon.hidden===on)icon.hidden=!on;lapSet(icon,bd.textContent);}
+    }
+  }
+  function lapSideActive(view){
+    if(view!=="home"&&lapHome&&lapHome.edit)lapHomeSetEdit(false);
+    if(!lapShellOn||!lapSide)return;
+    const key=view==="rainaudio"?"sounds":view==="odometer"?"mycar":view==="messages"?"messages":view;
+    for(const b of lapSide.side.querySelectorAll("[data-go]")){const on=b.dataset.go===key;b.setAttribute("aria-current",on?"page":"false");if(on&&b.parentElement===lapSide.scroll){const sd=lapSide.scroll,top=b.offsetTop,bot=top+b.offsetHeight;if(top-30<sd.scrollTop)sd.scrollTop=Math.max(0,top-30);else if(bot+8>sd.scrollTop+sd.clientHeight)sd.scrollTop=bot+8-sd.clientHeight;}}
+    lapBadges();lapWinSync();lapDashTick(view);
+  }
+  // ---- laptop Home dashboard: live cards that read what the other modules already hold (no invented numbers; an empty state says what is missing)
+  const LAP_CARD_ICON={live:'<path d="M4.6 17.4a8.4 8.4 0 1 1 14.8 0"/><path d="M12 13.6l3.6-4.4"/><circle cx="12" cy="13.8" r="1.1"/>',mycar:'<path d="M4.6 16.6v-4.2l1.7-4.5a2 2 0 0 1 1.9-1.3h7.6a2 2 0 0 1 1.9 1.3l1.7 4.5v4.2z"/><path d="M4.6 12.4h14.8M6.4 16.6v2.2M17.6 16.6v2.2"/>',friends:'<circle cx="9" cy="8.6" r="3.1"/><path d="M3.4 19.2a5.6 5.6 0 0 1 11.2 0"/><circle cx="17.2" cy="9.4" r="2.3"/><path d="M16.4 14.2a4.5 4.5 0 0 1 4.6 4.4"/>',messages:'<path d="M20 11.4c0 3.7-3.6 6.7-8 6.7a9 9 0 0 1-2.9-.5L4.6 19.4l1.3-3.6A6.4 6.4 0 0 1 4 11.4c0-3.7 3.6-6.8 8-6.8s8 3.1 8 6.8z"/>',map:'<path d="M12 20.4s6-5.1 6-10a6 6 0 0 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="10.4" r="2.2"/>',racing:'<path d="M6.4 20.4V4.4M6.4 5h10.4l-1.9 3.3 1.9 3.3H6.4"/>'};
+  const LAP_KEYS={home:"Ctrl 1",driving:"Ctrl 2",mycar:"Ctrl 3",racing:"Ctrl 4"};
+  const LAP_RACING_KEY="nfsu2RacingTracksV1";
+  const lapLive={on:false,kmh:0,rpm:0,max:8000,red:0,gear:"—",nitro:0,at:0,top:0,hist:[],histAt:0};
+  lapLive.feed=function(m){
+    const L=lapLive;
+    if(m.car!==true||m.state?.driving===false){L.on=false;return;}
+    const now=performance.now(),kmh=Number.isFinite(m.speed)?Math.abs(m.speed)*3.6:0;
+    L.on=true;L.at=now;L.kmh=kmh;
+    L.rpm=Number.isFinite(m.rpm)?Math.max(0,m.rpm):0;
+    L.max=Number.isFinite(m.rpmMax)&&m.rpmMax>0?m.rpmMax:8000;
+    L.red=Number.isFinite(m.rpmRedline)&&m.rpmRedline>0?m.rpmRedline:0;
+    L.gear=gearText(m.gear);
+    L.nitro=Number.isFinite(m.nitrous)?clamp(m.nitrous,0,NITRO_CAPACITY)/NITRO_CAPACITY:0;
+    if(kmh>L.top)L.top=kmh;
+    if(now-L.histAt>=250){L.histAt=now;L.hist.push(kmh);if(L.hist.length>240)L.hist.shift();}   // the last minute
+  };
+  const lapDash={cards:null,timer:0,n:0,fkey:"\u0000",race:{n:null,hooked:false}};
+  function lapSet(el,t){if(el&&el.textContent!==t)el.textContent=t;}
+  function lapMk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function lapCard(key,title,open){
+    const c=lapMk("section","fv-lap-card"),h=lapMk("header"),meta=lapMk("span","fv-lap-meta"),body=lapMk("div","fv-lap-body");
+    c.dataset.card=key;c.setAttribute("aria-label",title);
+    h.append(lapSvg(LAP_CARD_ICON[key]),lapMk("h3","",title),meta);
+    if(open){const b=lapMk("button","fv-lap-open",open[1]);b.type="button";b.addEventListener("click",()=>key==="map"&&worldMap?worldMap.open():fvGo(open[0]));h.append(b);}
+    c.append(h,body);
+    return {c,meta,body};
+  }
+  function lapBar(){const b=lapMk("div","lv-bar"),f=lapMk("i");b.append(f);return [b,f];}
+  function lapDashBuild(){
+    const live=lapCard("live","Live drive",["driving","Open"]),car=lapCard("mycar","My Car",["mycar","Open"]),fr=lapCard("friends","Friends online",["contacts","Open"]),
+      msg=lapCard("messages","Messages",["messages","Open"]),map=lapCard("map","Map & Pins",["markers","Open"]),rc=lapCard("racing","Racing",["racing","Open"]);
+    const D={live,car,fr,msg,map,rc};
+    // Live drive: speed, rpm, gear, nitro, a one-minute speed trace
+    const left=lapMk("div","lv-left"),right=lapMk("div","lv-right");
+    D.speed=lapMk("b","lv-speed","—");D.unit=lapMk("span","lv-unit","km/h");D.top=lapMk("span","lv-top");
+    D.top.title="Highest speed since this tab was opened";D.live.meta.title="Speed, rpm, gear and nitro from the game feed";
+    left.append(D.speed,D.unit,D.top);
+    const rpm=lapMk("div","lv-row"),rb=lapBar();D.rpmTxt=lapMk("span","lv-val","—");D.rpmFill=rb[1];
+    rpm.append(lapMk("span","lv-lab","RPM"),D.rpmTxt,rb[0]);
+    const two=lapMk("div","lv-two"),gear=lapMk("div","lv-gear"),nit=lapMk("div","lv-row"),nb=lapBar();
+    D.gear=lapMk("b","","—");gear.append(lapMk("span","lv-lab","Gear"),D.gear);
+    D.nitTxt=lapMk("span","lv-val","—");D.nitFill=nb[1];nb[1].classList.add("nit");
+    nit.append(lapMk("span","lv-lab","Nitro"),D.nitTxt,nb[0]);
+    two.append(gear,nit);
+    const sw=lapMk("div","lv-sparkwrap");D.spark=lapMk("canvas","lv-spark");D.spark.setAttribute("aria-hidden","true");sw.append(D.spark);
+    right.append(rpm,two,sw);
+    live.body.classList.add("lv-body");live.body.append(left,right);
+    // My Car
+    D.carName=lapMk("div","cd-big","No car detected");D.carSub=lapMk("div","cd-sub","Drive to detect your car");
+    car.body.append(D.carName,D.carSub);
+    // Friends online
+    D.frList=lapMk("ul","fr-list");fr.body.append(D.frList);
+    // Messages
+    D.msgNum=lapMk("b","cd-num","0");D.msgTxt=lapMk("span","cd-sub","No new messages");
+    msg.body.classList.add("cd-row");msg.body.append(D.msgNum,D.msgTxt);
+    // Pin map
+    const mw=lapMk("div","mp-wrap");D.mapCv=lapMk("canvas","mp-cv");D.mapCv.setAttribute("aria-hidden","true");D.mapEmpty=lapMk("div","mp-empty");
+    const lg=lapMk("div","mp-legend");
+    for(const [cls,txt] of [["own","yours"],["shared","shared"],["car","you"]]){const s=lapMk("span","",txt);s.dataset.k=cls;lg.append(s);}
+    mw.append(D.mapCv,D.mapEmpty,lg);map.body.classList.add("mp-body");map.body.append(mw);
+    // Racing
+    const r1=lapMk("div","rc-stat"),r2=lapMk("div","rc-stat");
+    D.rcTracks=lapMk("b","","—");D.rcTracksTxt=lapMk("span","","saved tracks");
+    D.rcInv=lapMk("b","","0");D.rcInvTxt=lapMk("span","","pending invitations");
+    r1.append(D.rcTracks,D.rcTracksTxt);r2.append(D.rcInv,D.rcInvTxt);rc.body.classList.add("rc-body");rc.body.append(r1,r2);
+    return D;
+  }
+  function lapSpark(cv,vals,live){
+    const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+    const k=deviceDensity(settings),pw=Math.round(w*k),ph=Math.round(h*k);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
+    const g=cv.getContext("2d");g.setTransform(pw/w,0,0,ph/h,0,0);g.clearRect(0,0,w,h);
+    g.strokeStyle="rgba(114,212,221,.12)";g.lineWidth=1;g.beginPath();g.moveTo(0,h-.5);g.lineTo(w,h-.5);g.stroke();
+    const n=vals.length;if(n<2)return;
+    let mx=60;for(const v of vals)if(v>mx)mx=v;
+    const dx=w/239,x=i=>w-(n-1-i)*dx,y=v=>h-2-v/mx*(h-5);
+    g.beginPath();g.moveTo(x(0),y(vals[0]));for(let i=1;i<n;i++)g.lineTo(x(i),y(vals[i]));
+    g.lineJoin="round";g.lineWidth=1.6;g.strokeStyle=live?"#72d4dd":"rgba(114,212,221,.4)";g.stroke();
+    g.lineTo(x(n-1),h);g.lineTo(x(0),h);g.closePath();
+    const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,live?"rgba(114,212,221,.30)":"rgba(114,212,221,.10)");gr.addColorStop(1,"rgba(114,212,221,0)");g.fillStyle=gr;g.fill();
+  }
+  // The Home card metadata stays on the 4 Hz dashboard; map pixels use the shared map scheduler.
+  function lapMapDraw(D,now){
+    if(!worldMap)return;
+    worldMap.mountHome(D.mapCv,()=>lapShellOn&&phoneActive&&menuOpen&&fvView==="home"&&phRig.dataset.face!=="back"&&!lapHome.edit&&!D.map.c.hidden);
+    D.mapEmpty.hidden=true;
+    const pins=pm.loaded?pmLocal():[],shared=pins.filter(q=>q.auto).length;
+    lapSet(D.map.meta,settings.markersCity+" · "+pins.length+(pins.length===1?" pin":" pins")+(shared?" ("+shared+" shared)":""));
+  }
+  function lapRaceLoad(){
+    try{
+      hudStorage.get(LAP_RACING_KEY).then(o=>{const l=o&&o[LAP_RACING_KEY];lapDash.race.n=Array.isArray(l)?l.length:0;}).catch(()=>{});
+      if(!lapDash.race.hooked){lapDash.race.hooked=true;hudStorage.onChanged((ch,area)=>{if(area==="local"&&ch&&ch[LAP_RACING_KEY]){const l=ch[LAP_RACING_KEY].newValue;lapDash.race.n=Array.isArray(l)?l.length:0;}});}
+    }catch(_){}
+  }
+  function lapBadgeNum(app){
+    const b=fvHomeEl.querySelector('.fv-app[data-app="'+app+'"] .fv-notification-badge');
+    return b&&!b.hidden?(parseInt((b.textContent||"").trim(),10)||0):0;
+  }
+  function lapDashTick(view){
+    const D=lapDash.cards;
+    if(!D||!lapShellOn||document.hidden||!phoneActive||!menuOpen||(view||fvView)!=="home")return;
+    const now=performance.now();lapDash.n++;
+    try{
+      const L=lapLive,live=L.on&&now-L.at<2500,mph=settings.speedUnit==="mph",f=mph?1/1.609344:1,u=mph?"mph":"km/h";
+      D.live.c.classList.toggle("idle",!live);
+      D.live.meta.dataset.live=live?"1":"0";
+      lapSet(D.live.meta,live?"Live":"Waiting for the game feed");
+      lapSet(D.speed,live?String(Math.round(L.kmh*f)):"—");
+      lapSet(D.unit,u);
+      lapSet(D.top,L.top>0?"Top "+Math.round(L.top*f)+" "+u:"");
+      D.rpmFill.style.transform="scaleX("+(live?clamp(L.rpm/Math.max(L.max,1),0,1):0).toFixed(3)+")";
+      D.rpmFill.classList.toggle("red",live&&L.red>0&&L.rpm>=L.red*.97);
+      lapSet(D.rpmTxt,live?Math.round(L.rpm).toLocaleString("en-US")+" / "+Math.round(L.max).toLocaleString("en-US"):"—");
+      lapSet(D.gear,live?L.gear:"—");
+      D.nitFill.style.transform="scaleX("+(live?L.nitro:0).toFixed(3)+")";
+      lapSet(D.nitTxt,live?Math.round(L.nitro*100)+"%":"—");
+      if(!D.live.c.hidden)lapSpark(D.spark,L.hist,live);
+    }catch(_){}
+    try{
+      const car=activeCarIdentity;
+      if(car){
+        const km=odometerReady&&car.model?(car.model===selectedOdometerCar?odometerKm:(odometers[car.model]||0)):null;
+        lapSet(D.carName,ODOMETER_CARS.find(([id])=>id===car.model)?.[1]||car.raw);
+        lapSet(D.carSub,km==null?"Odometer not ready":"ODO "+Number(km).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" km");
+      }else{lapSet(D.carName,"No car detected");lapSet(D.carSub,"Drive to detect your car");}
+    }catch(_){}
+    try{
+      if(lapDash.n%4===1){
+        let fl=[];try{fl=fvContacts.racing.friends()||[];}catch(_){}
+        fl=fl.slice().sort((a,b)=>(b.online-a.online)||String(a.username||"").localeCompare(String(b.username||"")));
+        const key=fl.map(x=>x.id+":"+(x.online?1:0)+":"+x.username).join("|");
+        if(key!==lapDash.fkey){
+          lapDash.fkey=key;
+          const rows=[];
+          for(const x of fl.slice(0,3)){const li=lapMk("li",x.online?"on":"");li.append(lapMk("i"),lapMk("span","",String(x.username||"Friend")),lapMk("em","",x.online?"online":"offline"));rows.push(li);}
+          if(!fl.length)rows.push(lapMk("li","none","No friends to show yet"));
+          D.frList.replaceChildren(...rows);
+          const on=fl.filter(x=>x.online).length;
+          lapSet(D.fr.meta,fl.length?on+"/"+fl.length:"");
+        }
+      }
+    }catch(_){}
+    try{
+      const n=lapBadgeNum("messages");
+      D.msg.c.classList.toggle("has",n>0);
+      lapSet(D.msgNum,String(n));lapSet(D.msgTxt,n?(n===1?"new message":"new messages"):"No new messages");
+    }catch(_){}
+    try{lapMapDraw(D,now);}catch(_){}
+    try{
+      const n=lapDash.race.n,inv=lapBadgeNum("racing");
+      lapSet(D.rcTracks,n==null?"—":String(n));lapSet(D.rcTracksTxt,n===1?"saved track":"saved tracks");
+      lapSet(D.rcInv,String(inv));lapSet(D.rcInvTxt,inv===1?"pending invitation":"pending invitations");
+      D.rc.c.classList.toggle("has",inv>0);
+    }catch(_){}
+  }
+  function lapDashStart(){
+    lapRaceLoad();
+    if(!lapDash.timer)lapDash.timer=setInterval(lapDashTick,250);
+    lapDashTick();
+  }
+  function lapDashStop(){if(lapDash.timer){clearInterval(lapDash.timer);lapDash.timer=0;}}
+  // ---- v0.12.8.23 laptop Home layout: hide, move and resize the cards (3 columns x 8 rows of cells)
+  const LAP_HOME_NAMES={live:"Live drive",weather:"Weather",mycar:"My Car",friends:"Friends online",messages:"Messages",map:"Map & Pins",racing:"Racing"};
+  function lapHomeEls(){
+    const D=lapSide&&lapSide.dash;if(!D)return null;
+    return {live:D.live.c,weather:mget("fvWxWrap"),mycar:D.car.c,friends:D.fr.c,messages:D.msg.c,map:D.map.c,racing:D.rc.c,...lapSide.shortcuts};
+  }
+  function lapHomeMetrics(){const ws=lapSide.workspace,cs=getComputedStyle(fvHomeEl);return {w:Math.max(1,ws.clientWidth),h:Math.max(140,fvHomeEl.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0)-lapSide.head.offsetHeight-(parseFloat(cs.rowGap)||0))};}
+  function lapHomeApply(preview){
+    const els=lapHomeEls();if(!els||!lapShellOn||!lapSide.workspace)return;
+    const R=preview||lapHomeCurrent(),ws=lapSide.workspace;
+    ws.style.setProperty("--lap-card-alpha",settings.laptopCardOpacity/100);ws.style.setProperty("--lap-icon-alpha",settings.laptopIconOpacity/100);ws.style.setProperty("--lap-icon-size",settings.laptopIconSize/100);ws.dataset.labels=settings.laptopIconLabels?"on":"off";
+    for(const [id,e] of Object.entries(els))if(e&&!R[id])e.hidden=true;
+    if(!ws.clientWidth){lapHome.layout=R;return;}
+    const {h}=lapHomeMetrics();let maxY=100;
+    for(const id of lapHomeIds()){const e=els[id],c=R[id];if(!e)continue;e.hidden=!c.v;
+      e.style.left=c.x+"%";e.style.top=c.y*h/100+"px";e.style.width=c.w+"%";e.style.height=c.h*h/100+"px";e.style.zIndex=c.z;
+      const dm=lapHome.edit&&e.querySelector(".ed-dim");if(dm)dm.textContent=`X ${c.x.toFixed(1)} · Y ${c.y.toFixed(1)} · Z ${c.z} · ${c.w.toFixed(1)} × ${c.h.toFixed(1)}`;
+      if(lapHome.edit){const [mw,mh]=lapHomeMin(id);for(const b of e.querySelectorAll(".ed-size button")){const t=b.textContent;b.disabled=t==="W−"?c.w<=mw:t==="W+"?c.w>=100:t==="H−"?c.h<=mh:c.h>=100;}}
+      if(c.v)maxY=Math.max(maxY,c.y+c.h);
+    }
+    ws.style.height=Math.ceil(h*maxY/100)+"px";ws.style.setProperty("--grid-y",h*.02+"px");ws.dataset.grid=lapHome.edit&&settings.laptopHomeGrid?"1":"0";
+    lapHome.layout=R;if(!lapHome.drag)lapHomeUiSync();
+  }
+  function lapHomeUiSync(){
+    const t=lapSide&&lapSide.tools,R=lapHome.layout||lapHomeCurrent();if(t){
+      t.edit.textContent=lapHome.edit?"Done":"Customize";t.edit.setAttribute("aria-pressed",String(lapHome.edit));t.reset.hidden=!lapHome.edit;t.reset.disabled=!settings[lapHomeKey()];
+      for(const [btn,on] of [[t.snap,settings.laptopHomeSnap],[t.grid,settings.laptopHomeGrid]]){btn.hidden=!lapHome.edit;btn.setAttribute("aria-pressed",String(!!on));}
+      const hid=lapHome.edit?lapHomeIds().filter(id=>!id.startsWith("i_")&&!R[id].v):[],key=hid.join(",");if(t.trayKey!==key){t.trayKey=key;t.tray.replaceChildren(...hid.map(id=>{const b=lapMk("button","fv-lap-tool add","+ "+lapHomeName(id));b.type="button";b.title="Show this card again";b.addEventListener("click",()=>lapHomeEdit(id,{v:true}));return b;}));}}
+    if(t){t.style.hidden=!lapHome.edit;t.style.value=lapHomeMode();t.add.hidden=!lapHome.edit||lapHomeMode()==="cards";
+      const opts=lapHomeIds().filter(id=>id.startsWith("i_")&&!R[id].v&&lapSide.shortcuts[id]),ak=opts.join(",");if(t.addKey!==ak){t.addKey=ak;const o=lapMk("option","","Add Shortcut…");o.value="";t.add.replaceChildren(o,...opts.map(id=>{const op=lapMk("option","",lapHomeName(id));op.value=id;return op;}));}t.add.disabled=!opts.length;}
+    lapHomeRowsSync();
+  }
+  function lapHomeSetEdit(on){on=!!on&&!!lapShellOn&&fvView==="home";if(lapHome.drag){cancelAnimationFrame(lapHome.drag.raf||0);lapHome.drag=null;}lapHome.edit=on;if(on)fvHomeEl.dataset.lapEdit="1";else delete fvHomeEl.dataset.lapEdit;lapHomeApply();}
+  function lapHomeEdit(id,patch){const L=lapHomeCurrent();if(!L[id])return;Object.assign(L[id],patch);lapHomeSave(L);lapHomeApply();}
+  function lapHomeAddShortcut(id){const L=lapHomeCurrent(),c=L[id];if(!c||c.v)return;
+    const used=Object.entries(L).filter(([k,v])=>k!==id&&v.v).map(([,v])=>v),free=(x,y)=>used.every(v=>x+c.w+1<=v.x||x>=v.x+v.w+1||y+c.h+1<=v.y||y>=v.y+v.h+1);
+    if(!free(c.x,c.y)){outer:for(let y=1;y+c.h<=LAP_HOME_MAX_Y;y+=2)for(let x=1;x+c.w<=100;x+=2)if(free(x,y)){c.x=x;c.y=y;break outer;}}
+    c.v=true;lapHomeSave(L);lapHomeApply();
+  }
+  function lapHomeLayer(id,dir){const L=lapHomeCurrent(),ids=lapHomeIds().filter(k=>k!==id).sort((a,b)=>L[a].z-L[b].z);if(dir>0)ids.push(id);else ids.unshift(id);ids.forEach((k,i)=>L[k].z=i+1);lapHomeSave(L);lapHomeApply();}
+  // Four projected points provide an inverse planar homography, not a bounding-box approximation.
+  function lapHomeGeo(){const ws=lapSide.workspace,{w,h}=lapHomeMetrics(),points=[[0,0],[w,0],[0,h],[w,h]].map(([x,y])=>{const a=document.createElement("i");a.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:0;height:0;pointer-events:none;visibility:hidden`;ws.append(a);return a;});const q=points.map(n=>{const b=n.getBoundingClientRect();return [b.left,b.top];});points.forEach(n=>n.remove());
+    const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x3,dx2=x2-x3,dx3=x0-x1-x2+x3,dy1=y1-y3,dy2=y2-y3,dy3=y0-y1-y2+y3,den=dx1*dy2-dx2*dy1;if(Math.abs(den)<1e-6)return null;
+    const g=(dx3*dy2-dx2*dy3)/den,j=(dx1*dy3-dx3*dy1)/den,a=x1-x0+g*x1,b=x2-x0+j*x2,d=y1-y0+g*y1,e=y2-y0+j*y2;
+    return (x,y)=>{const A=a-x*g,B=b-x*j,C=x-x0,D=d-y*g,E=e-y*j,F=y-y0,det=A*E-B*D;if(Math.abs(det)<1e-8)return null;return [(C*E-B*F)/det*100,(A*F-C*D)/det*100];};
+  }
+  function lapHomeDown(e){if(!lapHome.edit||lapHome.drag||e.button!==0||e.target.closest?.("button"))return;const ed=e.currentTarget,id=ed.dataset.id,L=lapHomeCurrent(),geo=lapHomeGeo(),start=geo?.(e.clientX,e.clientY);if(!start)return;lapHome.drag={id,pid:e.pointerId,start,geo,orig:{...L[id]},dir:e.target.closest?.(".ed-grip")?.dataset.dir||"",L,R:null,raf:0};try{ed.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();e.stopPropagation();}
+  function lapHomeMove(e){const d=lapHome.drag;if(!d||e.pointerId!==d.pid)return;const point=d.geo(e.clientX,e.clientY);if(!point)return;const dx=point[0]-d.start[0],dy=point[1]-d.start[1],o=d.orig,c={...o},[mw,mh]=lapHomeMin(d.id),snap=n=>settings.laptopHomeSnap?Math.round(n/2)*2:n;
+    if(!d.dir){c.x=clamp(snap(o.x+dx),0,100-o.w);c.y=clamp(snap(o.y+dy),0,LAP_HOME_MAX_Y-o.h);}else{
+      if(d.dir.includes("e"))c.w=clamp(snap(o.w+dx),mw,100-o.x);if(d.dir.includes("s"))c.h=clamp(snap(o.h+dy),mh,Math.min(100,LAP_HOME_MAX_Y-o.y));
+      if(d.dir.includes("w")){c.x=clamp(snap(o.x+dx),Math.max(0,o.x+o.w-100),o.x+o.w-mw);c.w=o.x+o.w-c.x;}
+      if(d.dir.includes("n")){c.y=clamp(snap(o.y+dy),Math.max(0,o.y+o.h-100),o.y+o.h-mh);c.h=o.y+o.h-c.y;}}
+    d.R={...d.L,[d.id]:c};if(!d.raf)d.raf=requestAnimationFrame(()=>{d.raf=0;if(lapHome.drag===d)lapHomeApply(d.R);});e.preventDefault();e.stopPropagation();}
+  function lapHomeUp(e){const d=lapHome.drag;if(!d||e.pointerId!==d.pid)return;lapHome.drag=null;cancelAnimationFrame(d.raf||0);try{e.currentTarget.releasePointerCapture(e.pointerId);}catch(_){}if(d.R&&e.type==="pointerup")lapHomeSave(d.R);lapHomeApply();}
+  // the matching rows in Settings > Laptop (numbers for people who prefer typing them; keyboard friendly)
+  function lapHomeRowsSync(){
+    const box=mget("lapHomeRows");if(!box)return;
+    const R=lapHomeCurrent();
+    const rowIds=lapHomeIds().filter(id=>!id.startsWith("i_")||R[id].v),rowKey=lapHomeMode()+":"+rowIds.join(",");
+    if(box.dataset.layoutKey!==rowKey){box.dataset.layoutKey=rowKey;box.replaceChildren();
+      const NM={x:"X position",y:"Y position",z:"layer",w:"width",h:"height"};
+      for(const id of rowIds){
+        const row=lapMk("div","lh-row"),lab=lapMk("label","line"),cb=lapMk("input"),nums=lapMk("span","lh-num");
+        row.dataset.id=id;cb.type="checkbox";cb.dataset.k="v";lab.append(cb,document.createTextNode(" "+lapHomeName(id)));
+        for(const [k,t,lo,hi] of [["x","X",0,100],["y","Y",0,LAP_HOME_MAX_Y],["z","Z",1,lapHomeIds().length],["w","W",lapHomeMin(id)[0],100],["h","H",lapHomeMin(id)[1],100]]){
+          const l=lapMk("label","lh-n"),i=lapMk("input");i.type="number";i.min=String(lo);i.max=String(hi);i.step=k==="z"?"1":"0.001";i.dataset.k=k;i.setAttribute("aria-label",lapHomeName(id)+" "+NM[k]);
+          l.append(document.createTextNode(t),i);nums.append(l);
+        }
+        row.append(lab,nums);box.append(row);
+      }
+      if(!box.dataset.bound){box.dataset.bound="1";box.addEventListener("change",e=>{
+        const i=e.target,row=i.closest&&i.closest(".lh-row");if(!row||!i.dataset.k)return;
+        if(i.dataset.k==="z"){const L=lapHomeCurrent(),ids=lapHomeIds().filter(k=>k!==row.dataset.id).sort((a,b)=>L[a].z-L[b].z);ids.splice(clamp(Math.round(Number(i.value)||1)-1,0,ids.length),0,row.dataset.id);ids.forEach((k,j)=>L[k].z=j+1);lapHomeSave(L);lapHomeApply();}else lapHomeEdit(row.dataset.id,i.dataset.k==="v"?{v:i.checked}:{[i.dataset.k]:Number(i.value)});
+      });
+      mget("lapHomeArrange").addEventListener("click",()=>{fvGo("home");lapHomeSetEdit(true);});
+      mget("lapHomeReset").addEventListener("click",lapHomeResetMode);}
+    }
+    for(const row of box.children){
+      const c=R[row.dataset.id];if(!c)continue;
+      for(const i of row.querySelectorAll("input")){
+        if(menuShadow.activeElement===i)continue;
+        if(i.dataset.k==="v")i.checked=!!c.v;else i.value=String(c[i.dataset.k]);
+      }
+    }
+    const fs=mget("laptopHomeSettings");if(fs&&fs.hidden===lapOn())fs.hidden=!lapOn();
+    mget("lapHomeReset").disabled=!settings[lapHomeKey()];
+    for(const k of ["laptopCardOpacity","laptopIconOpacity","laptopIconSize"])mget(k+"Value").textContent=settings[k]+"%";
+  }
+  // window buttons: minimize = small in the corner, maximize = back in the centre (both are the existing "Phone position" setting)
+  function lapWinSync(){
+    if(!lapSide||!lapSide.min)return;
+    const corner=settings.phonePlacement==="corner";
+    lapSide.min.setAttribute("aria-pressed",corner?"true":"false");
+    lapSide.max.setAttribute("aria-pressed",corner?"false":"true");
+  }
+  // keyboard: Ctrl K = search, Ctrl 1-4 = Home / Driving / My Car / Racing (only while the laptop menu is open; the user's own shortcuts win)
+  window.addEventListener("keydown",e=>{
+    if(!lapShellOn||!phoneActive||!menuOpen||!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.repeat||shortcutCaptureAction||helpDialog.open)return;
+    let to=null;
+    if(e.code==="KeyK")to="search";
+    else{const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||"");if(m)to=["home","driving","mycar","racing"][Number(m[1])-1];}
+    if(!to)return;
+    try{const p=Hotkeys.fromEvent(e);if(p&&[...SHORTCUT_KEYS,"shortcutDrink","shortcutMarker","shortcutMarkerDelete"].some(x=>settings[x]===p))return;}catch(_){}
+    e.preventDefault();e.stopImmediatePropagation();
+    if(to==="search"){fvSearch.focus();fvSearch.select();}else fvGo(to);
+  },true);
+  function lapShellSync(on){
+    on=!!on;
+    if(!lapShellReady){lapShellWant=on;return;}
+    if(on===lapShellOn)return;
+    lapShellOn=on;
+    const lab=fvSearch.parentElement;
+    if(on){
+      lapShellBuild();
+      lab.classList.remove("has");
+      fvBar.insertBefore(lab,lapSide.min);
+      fvSearch.placeholder="Search apps and settings";
+      mget("fvClose").title="Close (Esc)";mget("fvClose").setAttribute("aria-label","Close the laptop");
+      if(lapSide.homeSvg)lapSide.homeSvg.innerHTML=LAP_ICON.home;
+      try{lapSide.mo=new MutationObserver(()=>{if(!lapSide.raf)lapSide.raf=requestAnimationFrame(lapBadges);});lapSide.mo.observe(fvHomeEl,{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true,characterData:true});}catch(_){}
+      lapSide.workspace.append(mget("fvWxWrap"));lapDash.cards=lapSide.dash;lapWinSync();lapDashStart();
+      try{phScreen.insertBefore(mget("fvWall"),phScreen.firstChild);}catch(_){}   // one wallpaper behind Home and every app
+      try{lapHomeApply();}catch(_){}
+      lapSideActive(fvView);
+    }else if(lapSide){
+      lapHomeSetEdit(false);const wx=mget("fvWxWrap");fvHomeEl.insertBefore(wx,mget("fvPages"));wx.hidden=false;for(const k of ["left","top","width","height","z-index"])wx.style.removeProperty(k);
+      fvHomeEl.insertBefore(lab,mget("fvDock"));
+      fvSearch.placeholder=lapSide.ph;
+      mget("fvClose").title=lapSide.closeTitle;mget("fvClose").setAttribute("aria-label",lapSide.closeAria);
+      if(lapSide.homeSvg)lapSide.homeSvg.innerHTML=lapSide.homeInner;
+      try{lapSide.mo?.disconnect();}catch(_){}
+      lapSide.mo=null;lapDashStop();
+      try{fvHomeEl.insertBefore(mget("fvWall"),fvHomeEl.firstChild);}catch(_){}   // the phone keeps its wallpaper on the home screen only
+    }
+    try{fvRepage(true);}catch(_){}
+    fvTitle.textContent=on?lapTitle(fvView):(FV_TITLES[fvView]||FV_TITLES.home);
+  }
+  lapShellReady=true;lapShellSync(lapShellWant||phRig.dataset.dev==="laptop");
   for(const b of menuShadow.querySelectorAll("[data-fv-link]"))b.addEventListener("click",()=>fvGo(b.dataset.fvLink));
   fvHomeBtn.addEventListener("click",()=>fvGo("home"));
   try{
     const version=mget("fvAboutVersion");if(version)version.textContent="v"+(chrome.runtime?.getManifest?.()?.version||"0.12.2");
+    const pver=mget("panelVersion");if(pver)pver.textContent="v"+(chrome.runtime?.getManifest?.()?.version||"");
     for(const [btnId,panelId] of [["fvAboutPrivacyBtn","fvAboutPrivacy"],["fvAboutCreditsBtn","fvAboutCredits"]]){
       const btn=mget(btnId),panel=mget(panelId);if(btn&&panel)btn.addEventListener("click",()=>{panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));});
     }
   }catch(e){console.warn("[FRONTVEX] Optional About UI:",e?.message||e);}
   // Right-click or hold an empty spot of the home screen: wallpaper page (like on a real phone)
-  const fvEmptySpot=el=>!(el.closest&&el.closest(".fv-app,.fv-search,.fv-wx,.fv-dots"));
+  const fvEmptySpot=el=>!lapHome.edit&&!(el.closest&&el.closest(".fv-app,.fv-search,.fv-wx,.fv-dots,.fv-lap-card,.fv-lap-tools,.fv-lap-ed,.fv-wxwrap,button,input,select,canvas"));
   let fvHold=null;
   fvHomeEl.addEventListener("contextmenu",event=>{if(fvEmptySpot(event.target)){event.preventDefault();fvGo("wallpaper");}});
   fvHomeEl.addEventListener("pointerdown",event=>{
@@ -10862,21 +12001,131 @@ void main(){
   fvFwdBtn.addEventListener("click",fvForward);
   mget("fvClose").addEventListener("click",()=>toggleMenu(false));
   mget("fvQueryClear").addEventListener("click",()=>fvShow(fvView));
-  fvSearch.addEventListener("input",()=>fvSearch.parentElement.classList.toggle("has",fvSearch.value!==""));
-  fvSearch.addEventListener("keydown",event=>{
-    if(event.key!=="Enter")return;
-    event.preventDefault();
-    const q=fvSearch.value.trim();fvSearch.value="";fvSearch.parentElement.classList.remove("has");
-    if(/^about(?: frontvex)?$/i.test(q)){fvGo("about");return;}
-    if(/^(resources?|cache|synchronization)$/i.test(q)){fvGo("resources");return;}
-    if(/^(sounds?|notifications?)$/i.test(q)){fvGo("sounds");return;}
-    if(/^profiles?$/i.test(q)){fvGo("profiles");return;}
-    if(/^(odo|odometer)$/i.test(q)){fvGo("odometer");return;}
-    if(/^contacts$/i.test(q)){fvGo("contacts");return;}
-    if(/^messages$/i.test(q)){fvGo("messages");return;}
-    fvGo("settings",q);
-  });
-
+  // ---- v0.12.8.23 search: type a keyword -> live results (apps and settings) -> Enter or a click opens the matching app and section
+  const FV_ALIASES={settings:"general hud interface save reset default close menu",cars:"car hud gauge speedometer tachometer dial analog style",colors:"colour color customization theme glass cover",wallpaper:"background picture image theme aurora",effects:"visual speed sensation blur drink smoke cigarette helmet windshield wipers",driving:"damage limp mode engine telemetry throttle collision impact",status:"status hud pedals standalone independent 2026",profiles:"profile json backup export import car id",keys:"keyboard shortcuts hotkeys keys bind numpad",phone:"phone laptop menu size position 3d material body light rotation",markers:"pin pins map markers waypoint",clock:"time clock alarm hour",calendar:"date calendar month day",weather:"weather rain clouds road sun forecast",contacts:"friends contacts profile people online",messages:"chat messages inbox mail",updates:"update updates software version",mycar:"my car performance stats statistics odo odometer mileage vehicle",racing:"race racing track tracks create invite",about:"about privacy credits version info legal",resources:"resources cache synchronization sync download",sounds:"sounds sound notification notifications audio volume",characters:"3d characters character avatar passenger"};
+  var fvSres={el:null,list:[],sel:0,open:false,q:""};
+  const fvNorm=t=>String(t||"").toLowerCase().replace(/\s+/g," ").trim();
+  function fvSearchItems(q){
+    const words=fvNorm(q).split(" ").filter(Boolean);
+    if(!words.length)return [];
+    const joined=words.join(" ");
+    const score=(text,bonus)=>{
+      const t=fvNorm(text);
+      if(!t||!words.every(w=>t.includes(w)))return -1;
+      const p=" "+t;
+      return bonus+(t===joined?0:t.startsWith(joined)?1:p.includes(" "+joined)?2:words.every(w=>p.includes(" "+w))?3:4);
+    };
+    const items=[],lap=phDevWord()==="laptop";
+    for(const [key,title] of Object.entries(FV_TITLES)){
+      if(key==="home"||key==="odometer"||key==="rainaudio")continue;
+      const name=key==="phone"&&lap?"Laptop":title,a=score(name,0),b=score(FV_ALIASES[key]||"",3),s=a>=0&&b>=0?Math.min(a,b):a>=0?a:b;
+      if(s>=0)items.push({kind:"app",s:s-.5,view:key,title:name,sub:"App"});
+    }
+    let sections=0;
+    for(const f of menuFieldsets){
+      if(f.hidden)continue;
+      const app=fvAppOf(f),sec=sectionLabel(f),appName=app==="phone"&&lap?"Laptop":(FV_TITLES[app]||"Settings"),where=appName+" › "+sec;
+      const own=score(sec,1);
+      let hit=own>=0;
+      if(own>=0)items.push({kind:"section",s:own,view:app,f,title:sec,sub:appName});
+      const seen=new Set();
+      for(const el of f.querySelectorAll("label,.space>span:first-child")){
+        if(el.closest&&el.closest("#lapHomeRows"))continue;   // the per-card rows of the Home layout are not search targets (the section itself is)
+        let hid=false;for(let n=el;n&&n!==f;n=n.parentElement)if(n.hidden){hid=true;break;}
+        if(hid)continue;
+        const text=(el.textContent||"").replace(/\s+/g," ").trim();
+        if(!text||text.length>96)continue;
+        const k=fvNorm(text);if(seen.has(k))continue;seen.add(k);
+        const sc=score(text,2);
+        if(sc>=0){hit=true;items.push({kind:"setting",s:sc,view:app,f,el:el.closest(".space,.line")||el,title:text,sub:where});}
+      }
+      if(!hit&&f.id!=="laptopHomeSettings"&&f.textContent&&words.every(w=>fvNorm(f.textContent).includes(w)))items.push({kind:"section",s:8,view:app,f,title:sec,sub:appName+" · mentioned in this section"});
+      if(hit||(f.id!=="laptopHomeSettings"&&words.every(w=>fvNorm(f.textContent).includes(w))))sections++;
+    }
+    items.sort((a,b)=>a.s-b.s||(a.kind==="app"?-1:b.kind==="app"?1:0)||a.title.length-b.title.length);
+    const out=[];
+    for(const it of items){if(out.some(o=>o.view===it.view&&o.f===it.f&&o.title===it.title))continue;out.push(it);if(out.length>=8)break;}
+    if(sections>1&&out.some(o=>o.f))out.push({kind:"all",view:"settings",q:q.trim(),title:"See all "+sections+" matching sections in Settings",sub:"Search: “"+q.trim()+"”"});
+    return out;
+  }
+  function fvSresEnsure(){
+    if(fvSres.el)return fvSres.el;
+    const el=document.createElement("div");el.className="fv-sres";el.setAttribute("role","listbox");el.setAttribute("aria-label","Search results");el.hidden=true;
+    phScreen.append(el);fvSres.el=el;
+    el.addEventListener("pointerdown",e=>e.preventDefault());
+    el.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-i]");if(b)fvSresPick(Number(b.dataset.i));});
+    return el;
+  }
+  function fvSresPlace(){
+    const el=fvSres.el;if(!el)return;
+    const lab=fvSearch.parentElement,sr=phScreen.getBoundingClientRect(),lr=lab.getBoundingClientRect();
+    const SW=phScreen.offsetWidth||360,SH=phScreen.offsetHeight||694,k=(sr.width/SW)||1;
+    const L=(lr.left-sr.left)/k,T=(lr.top-sr.top)/k,W=lr.width/k,H=lr.height/k,lap=phRig.dataset.dev==="laptop";
+    const w=Math.min(SW-16,Math.max(W,lap?380:300));
+    el.style.width=Math.round(w)+"px";
+    el.style.left=Math.round(Math.max(8,Math.min(SW-w-8,L+W/2-w/2)))+"px";
+    if(lap){el.style.top=Math.round(T+H+6)+"px";el.style.bottom="auto";el.style.maxHeight=Math.round(Math.max(120,Math.min(300,SH-(T+H)-44)))+"px";}
+    else{el.style.bottom=Math.round(SH-T+8)+"px";el.style.top="auto";el.style.maxHeight=Math.round(Math.max(120,Math.min(300,T-50)))+"px";}
+  }
+  function fvSresRender(){
+    const el=fvSresEnsure(),q=fvSearch.value.trim();
+    fvSres.q=q;
+    if(!q){fvSresClose();return;}
+    const list=fvSres.list=fvSearchItems(q);
+    if(fvSres.sel>=list.length)fvSres.sel=0;
+    el.replaceChildren();
+    if(!list.length){const d=document.createElement("div");d.className="none";d.textContent="Nothing matches “"+q+"”. Try another word.";el.append(d);}
+    list.forEach((it,i)=>{
+      const b=document.createElement("button");b.type="button";b.dataset.i=String(i);b.setAttribute("role","option");
+      if(it.kind==="all")b.className="all";
+      const t=document.createElement("span"),s=document.createElement("span");t.className="t";s.className="s";t.textContent=it.title;s.textContent=it.sub;
+      b.append(t,s);el.append(b);
+    });
+    fvSres.open=true;el.hidden=false;fvSresPlace();fvSresMark();
+  }
+  function fvSresMark(){
+    const el=fvSres.el;if(!el)return;
+    [...el.querySelectorAll("button")].forEach((b,i)=>{const on=i===fvSres.sel;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");if(on)try{b.scrollIntoView({block:"nearest"});}catch(_){}});
+  }
+  function fvSresClose(){
+    if(!fvSres.open)return false;
+    fvSres.open=false;if(fvSres.el)fvSres.el.hidden=true;
+    return true;
+  }
+  function fvSresPick(i){
+    const it=fvSres.list[i];if(!it)return;
+    fvSearch.value="";fvSearch.parentElement.classList.remove("has");fvSresClose();
+    try{fvSearch.blur();}catch(_){}
+    if(it.kind==="all"){fvGo("settings",it.q);return;}
+    fvGo(it.view);
+    if(!it.f)return;
+    try{chooseMenuSection(sectionKey(it.f));}catch(_){}
+    const target=it.el||it.f;
+    const show=()=>{try{target.scrollIntoView({block:"center"});}catch(_){}target.classList.add("fv-found");setTimeout(()=>target.classList.remove("fv-found"),2400);};
+    requestAnimationFrame(()=>requestAnimationFrame(show));
+  }
+  // Enter opens the selected (or first) result; Up / Down move the selection. Called by the keyboard guard and by the field itself.
+  function fvSearchKey(e,own){
+    if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||(!own&&menuShadow.activeElement!==fvSearch))return false;
+    if(e.key==="Enter"){
+      if(!fvSearch.value.trim())return true;
+      if(!fvSres.open||fvSres.q!==fvSearch.value.trim())fvSresRender();
+      if(fvSres.list.length)fvSresPick(fvSres.sel);
+      return true;
+    }
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      if(!fvSres.open){fvSresRender();return true;}
+      const n=fvSres.list.length;if(!n)return true;
+      fvSres.sel=(fvSres.sel+(e.key==="ArrowDown"?1:n-1))%n;fvSresMark();return true;
+    }
+    return false;
+  }
+  fvSearch.addEventListener("input",()=>{fvSearch.parentElement.classList.toggle("has",fvSearch.value!=="");fvSres.sel=0;fvSresRender();});
+  // Esc: the keyboard guard routes it to onEscape (list first, then the menu); this is only for the field when the guard is not in the way
+  fvSearch.addEventListener("keydown",e=>{if(e.key==="Escape"&&fvSres.open){fvSresClose();e.preventDefault();e.stopPropagation();return;}if(fvSearchKey(e,true)){e.preventDefault();e.stopPropagation();}});
+  fvSearch.addEventListener("search",()=>{if(fvSearch.value.trim())fvSearchKey({key:"Enter"},true);else fvSresClose();});
+  fvSearch.addEventListener("focus",()=>{if(fvSearch.value.trim())fvSresRender();});
+  fvSearch.addEventListener("blur",()=>setTimeout(()=>{if(menuShadow.activeElement!==fvSearch)fvSresClose();},140));
 
   // ---- Frontvex weather: read from the game's View Feed once per phone opening (and by the round button) ----
   // Nothing runs in the background: the shared View Feed link asks for the feed, the first "view" message is taken, then the feed is released again (unless Pin Markers use it).
@@ -10965,7 +12214,7 @@ void main(){
     if(vf.msg&&performance.now()-vf.at<500)fvWxOnView(vf.msg);   // the feed is already running (Pin Markers): use its latest message
   }
   function fvWxOnView(m){
-    if(!fvWx.busy||m.state?.world===false||typeof m.rain!=="number"||!Number.isFinite(m.rain))return;
+    if(!fvWx.busy||m.state?.world===false||globalThis.FrontvexWindshieldGeometry.rainValue(m.rain)===null)return;
     try{fvWx.d=fvWxParse(m);fvWx.at=Date.now();}catch(_){return;}
     fvWxFinish(true);
   }
@@ -11024,14 +12273,15 @@ void main(){
   mget("phoneIconReset").addEventListener("click",()=>changeSetting("phoneIconSize",DEFAULTS.phoneIconSize));
 
   // ---- Frontvex home screen pages: when the icons do not fit, they continue on the next page (drag / swipe, wheel, arrow keys, dots) ----
-  const FV_COLS=4;
+  const FV_COLS_P=4,FV_COLS_L=6;
+  const fvCols=()=>lapOn()?FV_COLS_L:FV_COLS_P;
   let fvPage=0,fvPageN=1,fvCap=0,fvPageDrag=null,fvSwallow=0,fvWheelAt=0;
   function fvCapacity(){
     const r=settings.phoneHomeRows;
-    if(r==="1"||r==="2")return FV_COLS*Number(r);
-    const h=fvPagesEl.clientHeight,b=fvGridBtns[0],bh=(b&&b.offsetHeight)||Math.round(56*settings.phoneIconSize/100+22);
-    if(!h)return fvCap||FV_COLS*3;   // not laid out yet: keep what we had
-    return FV_COLS*Math.max(1,Math.floor((h+9)/(bh+9)));
+    if(r==="1"||r==="2")return fvCols()*Number(r);
+    const h=fvPagesEl.clientHeight-(phRig.dataset.dev==="laptop"?48:0),b=fvGridBtns[0],bh=(b&&b.offsetHeight)||Math.round(56*settings.phoneIconSize/100+22);
+    if(!h)return fvCap||fvCols()*3;   // not laid out yet: keep what we had
+    return fvCols()*Math.max(1,Math.floor((h+9)/(bh+9)));
   }
   function fvPageApply(instant){
     if(instant)fvTrack.classList.add("drag");
@@ -11122,6 +12372,15 @@ void main(){
   // ---- Frontvex wallpaper: drawn on a canvas, so no image is ever loaded from a URL (nothing a page policy can block) ----
   const fvWall=mget("fvWall"),WALL_W=360,WALL_H=694,WALL_KEY="nfsu2HudPhoneWallV1";
   let fvWallImg=null,fvWallMeta=null,fvWallBase=null,fvWallKey="",fvWallDirty=true,fvWallRaf=0;
+  // v0.12.8.21: the phone and the laptop each have their own wallpaper choice and their own "My picture"
+  const WALL_KEYS={P:WALL_KEY,L:"nfsu2HudLaptopWallV1"},fvWallSlots={P:{img:null,meta:null},L:{img:null,meta:null}};
+  let fvWallDev="P";
+  function fvWallUse(dev){
+    if(dev===fvWallDev)return;
+    fvWallSlots[fvWallDev]={img:fvWallImg,meta:fvWallMeta};
+    fvWallDev=dev;fvWallImg=fvWallSlots[dev].img;fvWallMeta=fvWallSlots[dev].meta;
+  }
+  const fvWallSel=()=>{fvWallUse(lapOn()?"L":"P");return fvWallDev==="L"?"laptopWallpaper":"phoneWallpaper";};
   const wallRand=seed=>{let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};};
   function wallGlow(c,x,y,r,col,ry){
     c.save();c.translate(x,y);if(ry)c.scale(1,ry/r);
@@ -11232,15 +12491,27 @@ void main(){
       wallGlow(c,0,430,250,A(.10),250);
     }
   }
-  function wallPaintPicture(c){
+  // Landscape wallpapers for the laptop: Aurora is painted for the wide screen; the other built-in scenes are the portrait paintings scaled to the width and cropped around their focus.
+  function wallPaintLaptop(c,kind,acc,W,H){
+    if(kind==="drive"||kind==="car"||kind==="sunset"){
+      const k=W/WALL_W,focus=kind==="drive"?330:kind==="car"?500:520;
+      c.save();c.beginPath();c.rect(0,0,W,H);c.clip();c.translate(0,H*.5-focus*k);c.scale(k,k);wallPaintBuiltin(c,kind,acc);c.restore();
+      return;
+    }
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#101e29");g.addColorStop(1,"#09111a");c.fillStyle=g;c.fillRect(0,0,W,H);
+    wallGlow(c,W*.5,-40,W*.55,[phAlpha(acc,.32),phAlpha(acc,0)],H*.75);
+    wallGlow(c,W,H,W*.42,["rgba(114,212,221,.15)","rgba(114,212,221,0)"],H*.6);
+    wallGlow(c,0,H*.65,W*.28,[phAlpha(acc,.10),phAlpha(acc,0)],H*.5);
+  }
+  function wallPaintPicture(c,W=WALL_W,H=WALL_H){
     const iw=fvWallImg.width,ih=fvWallImg.height,fit=settings.phoneWallFit==="fit";
-    const cover=Math.max(WALL_W/iw,WALL_H/ih),cont=Math.min(WALL_W/iw,WALL_H/ih);
-    const put=k=>c.drawImage(fvWallImg,(WALL_W-iw*k)/2,(WALL_H-ih*k)/2,iw*k,ih*k);
-    c.fillStyle="#0a1118";c.fillRect(0,0,WALL_W,WALL_H);
+    const cover=Math.max(W/iw,H/ih),cont=Math.min(W/iw,H/ih);
+    const put=k=>c.drawImage(fvWallImg,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k);
+    c.fillStyle="#0a1118";c.fillRect(0,0,W,H);
     if(fit&&Math.abs(cover-cont)>.002){
       c.save();try{c.filter="blur(28px)";}catch(_){}
-      c.translate(WALL_W/2,WALL_H/2);c.scale(1.12,1.12);c.translate(-WALL_W/2,-WALL_H/2);put(cover);c.restore();
-      c.fillStyle="rgba(0,0,0,.28)";c.fillRect(0,0,WALL_W,WALL_H);
+      c.translate(W/2,H/2);c.scale(1.12,1.12);c.translate(-W/2,-H/2);put(cover);c.restore();
+      c.fillStyle="rgba(0,0,0,.28)";c.fillRect(0,0,W,H);
       put(cont);
     }else put(cover);
   }
@@ -11251,72 +12522,92 @@ void main(){
     const cv=document.createElement("canvas");cv.width=192;cv.height=370;
     b.append(cv,document.createTextNode(name));
     b.addEventListener("click",()=>{
+      const sel=fvWallSel();
       if(id==="custom"&&!fvWallImg){mget("phoneWallFile").click();return;}
-      changeSetting("phoneWallpaper",id);
+      changeSetting(sel,id);
     });
     mget("phoneWallThumbs").append(b);fvWallThumbs.push(b);
   }
   function fvThumbsRender(){
-    const key=[settings.phoneAccentColor,settings.phoneWallFit,fvWallMeta?fvWallMeta.id:0].join("|");
+    const lap=fvWallDev==="L";
+    const key=[lap?"L":"P",settings.phoneAccentColor,settings.phoneWallFit,fvWallMeta?fvWallMeta.id:0].join("|");
     if(key===fvThumbKey)return;
     fvThumbKey=key;
+    const TW=192,TH=lap?120:370,SW=lap?LP_W:WALL_W,SH=lap?LP_H:WALL_H,u=lap?2.7:1;   // laptop tiles are wide (16 : 10), phone tiles are tall
     for(const b of fvWallThumbs){
-      const id=b.dataset.wall,cv=b.firstChild,c=cv.getContext("2d");
-      c.setTransform(192/WALL_W,0,0,192/WALL_W,0,0);c.clearRect(0,0,WALL_W,WALL_H);
+      const id=b.dataset.wall,cv=b.firstChild;
+      if(cv.height!==TH||cv.width!==TW){cv.width=TW;cv.height=TH;}
+      cv.style.aspectRatio=lap?"960 / 600":"";
+      const c=cv.getContext("2d");
+      c.setTransform(TW/SW,0,0,TW/SW,0,0);c.clearRect(0,0,SW,SH);
       if(id==="custom"){
-        if(fvWallImg)wallPaintPicture(c);
+        if(fvWallImg)wallPaintPicture(c,SW,SH);
         else{
-          c.fillStyle="#12202a";c.fillRect(0,0,WALL_W,WALL_H);
-          c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=3;c.setLineDash([10,8]);c.strokeRect(14,14,WALL_W-28,WALL_H-28);c.setLineDash([]);
-          c.lineCap="round";c.lineWidth=8;c.beginPath();c.moveTo(150,347);c.lineTo(210,347);c.moveTo(180,317);c.lineTo(180,377);c.stroke();
+          c.fillStyle="#12202a";c.fillRect(0,0,SW,SH);
+          c.strokeStyle="rgba(255,255,255,.35)";c.lineWidth=3*u;c.setLineDash([10*u,8*u]);c.strokeRect(14*u,14*u,SW-28*u,SH-28*u);c.setLineDash([]);
+          c.lineCap="round";c.lineWidth=8*u;c.beginPath();c.moveTo(SW/2-30*u,SH/2);c.lineTo(SW/2+30*u,SH/2);c.moveTo(SW/2,SH/2-30*u);c.lineTo(SW/2,SH/2+30*u);c.stroke();
         }
-      }else wallPaintBuiltin(c,id,settings.phoneAccentColor);
+      }else if(lap)wallPaintLaptop(c,id,settings.phoneAccentColor,SW,SH);else wallPaintBuiltin(c,id,settings.phoneAccentColor);
     }
   }
   function fvWallRender(){
     fvWallDirty=false;
+    const wsel=fvWallSel();
     fvThumbsRender();
-    const w=settings.phoneWallpaper,kind=w==="custom"?(fvWallImg?"custom":"aurora"):w;
-    const key=[kind,settings.phoneWallFit,settings.phoneAccentColor,fvWallMeta?fvWallMeta.id:0].join("|");
-    if(!fvWallBase){fvWallBase=document.createElement("canvas");fvWallBase.width=2*WALL_W;fvWallBase.height=2*WALL_H;}
+    const lap=fvWallDev==="L",W=lap?LP_W:WALL_W,H=lap?LP_H:WALL_H;
+    const k=deviceDensity(settings),PW=Math.round(W*k),PH=Math.round(H*k);
+    const w=settings[wsel],kind=w==="custom"?(fvWallImg?"custom":"aurora"):w;
+    const key=[lap?"L":"P",kind,settings.phoneWallFit,settings.phoneAccentColor,fvWallMeta?fvWallMeta.id:0].join("|");
+    if(!fvWallBase||fvWallBase.width!==PW||fvWallBase.height!==PH){fvWallBase=document.createElement("canvas");fvWallBase.width=PW;fvWallBase.height=PH;fvWallKey="";}
+    if(fvWall.width!==PW||fvWall.height!==PH){fvWall.width=PW;fvWall.height=PH;}
     if(key!==fvWallKey){
-      const c=fvWallBase.getContext("2d");c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,WALL_W,WALL_H);
-      if(kind==="custom")wallPaintPicture(c);else wallPaintBuiltin(c,kind,settings.phoneAccentColor);
+      const c=fvWallBase.getContext("2d");c.setTransform(PW/W,0,0,PH/H,0,0);c.clearRect(0,0,W,H);
+      if(kind==="custom")wallPaintPicture(c,W,H);else if(lap)wallPaintLaptop(c,kind,settings.phoneAccentColor,W,H);else wallPaintBuiltin(c,kind,settings.phoneAccentColor);
       fvWallKey=key;
     }
     const x=fvWall.getContext("2d");x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";
     x.drawImage(fvWallBase,0,0);
     if(settings.phoneTheme==="frontvex"){
-      const w=2*WALL_W,h=2*WALL_H,g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"rgba(4,8,13,.86)");g.addColorStop(.54,"rgba(4,17,24,.63)");g.addColorStop(1,"rgba(2,15,24,.82)");x.fillStyle=g;x.fillRect(0,0,w,h);
+      const w=PW,h=PH,g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"rgba(4,8,13,.86)");g.addColorStop(.54,"rgba(4,17,24,.63)");g.addColorStop(1,"rgba(2,15,24,.82)");x.fillStyle=g;x.fillRect(0,0,w,h);
       x.save();x.strokeStyle="rgba(57,217,243,.27)";x.lineWidth=3;x.beginPath();x.moveTo(w*.12,h);x.lineTo(w*.82,h*.62);x.lineTo(w,h*.62);x.stroke();x.restore();
     }
     const dim=settings.phoneWallDim/100;
-    if(dim>0){x.fillStyle="rgba(0,0,0,"+dim.toFixed(2)+")";x.fillRect(0,0,2*WALL_W,2*WALL_H);}
+    if(dim>0){x.fillStyle="rgba(0,0,0,"+dim.toFixed(2)+")";x.fillRect(0,0,PW,PH);}
   }
   function fvWallDraw(){ // at most one repaint per frame (the dimming slider fires many events)
     fvWallDirty=true;
     if(!phoneActive||fvWallRaf)return;
     fvWallRaf=requestAnimationFrame(()=>{fvWallRaf=0;if(phoneActive&&fvWallDirty)fvWallRender();});
   }
-  async function fvWallSetImage(m){
+  async function fvWallSetImage(m,dev){
+    dev=dev||fvWallDev;
     const bin=atob(m.data),arr=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     const bmp=await createImageBitmap(new Blob([arr],{type:m.mime||"image/jpeg"}));
-    if(fvWallImg&&fvWallImg.close)fvWallImg.close();
-    fvWallImg=bmp;fvWallMeta={id:m.savedAt||1,w:m.w||bmp.width,h:m.h||bmp.height,kb:Math.max(1,Math.round(bin.length/1024))};
+    const meta={id:m.savedAt||1,w:m.w||bmp.width,h:m.h||bmp.height,kb:Math.max(1,Math.round(bin.length/1024))};
+    if(dev===fvWallDev){
+      if(fvWallImg&&fvWallImg.close)fvWallImg.close();
+      fvWallImg=bmp;fvWallMeta=meta;
+    }else{
+      const o=fvWallSlots[dev].img;if(o&&o.close)o.close();
+      fvWallSlots[dev]={img:bmp,meta};
+    }
     fvWallDraw();phoneSyncMenu();
   }
   async function fvWallLoadStored(){
-    try{
-      const r=hudStorage?await hudStorage.get(WALL_KEY):null,m=r&&r[WALL_KEY];
-      if(m&&typeof m.data==="string"&&m.data)await fvWallSetImage(m);
-    }catch(_){}
+    for(const dev of ["P","L"]){
+      try{
+        const k=WALL_KEYS[dev],r=hudStorage?await hudStorage.get(k):null,m=r&&r[k];
+        if(m&&typeof m.data==="string"&&m.data)await fvWallSetImage(m,dev);
+      }catch(_){}
+    }
   }
   async function fvWallUpload(file){
     if(!file)return;
     if(!hudStorage){saveStatus("Browser storage is not available, so the picture cannot be saved.",true);return;}
     if(!/^image\//.test(file.type||"")&&!/\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(file.name||"")){saveStatus("That file is not a picture.",true);return;}
     if(file.size>12*1024*1024){saveStatus("That picture is larger than 12 MB. Choose a smaller one.",true);return;}
+    const sel=fvWallSel(),dev=fvWallDev;   // the picture belongs to the device that is shown now (phone or laptop)
     let bmp;
     try{bmp=await createImageBitmap(file);}catch(_){saveStatus("This picture could not be read. Use PNG, JPEG, WebP, GIF or AVIF.",true);return;}
     try{
@@ -11333,20 +12624,21 @@ void main(){
       if(!blob||blob.size>2*1024*1024)throw new Error("too large");
       const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(blob);});
       const m={version:1,w:cw,h:ch,mime:"image/jpeg",data:String(url).split(",")[1]||"",savedAt:Date.now()};
-      await hudStorage.set({[WALL_KEY]:m});
-      await fvWallSetImage(m);
-      changeSetting("phoneWallpaper","custom");
-      saveStatus(`Wallpaper saved (${cw} × ${ch}).`);
+      await hudStorage.set({[WALL_KEYS[dev]]:m});
+      await fvWallSetImage(m,dev);
+      changeSetting(sel,"custom");
+      saveStatus(`${dev==="L"?"Laptop":"Phone"} wallpaper saved (${cw} × ${ch}).`);
     }catch(_){saveStatus("The picture could not be saved. Try a smaller one.",true);}
     finally{if(bmp&&bmp.close)bmp.close();}
   }
   async function fvWallRemove(){
-    try{if(hudStorage)await hudStorage.set({[WALL_KEY]:null});}catch(_){}
-    if(fvWallImg&&fvWallImg.close)fvWallImg.close();
-    fvWallImg=null;fvWallMeta=null;
-    if(settings.phoneWallpaper==="custom")changeSetting("phoneWallpaper","aurora");
+    const sel=fvWallSel(),dev=fvWallDev;
+    try{if(hudStorage)await hudStorage.set({[WALL_KEYS[dev]]:null});}catch(_){}
+    if(dev===fvWallDev){if(fvWallImg&&fvWallImg.close)fvWallImg.close();fvWallImg=null;fvWallMeta=null;}
+    else{const o=fvWallSlots[dev].img;if(o&&o.close)o.close();fvWallSlots[dev]={img:null,meta:null};}
+    if(settings[sel]==="custom")changeSetting(sel,"aurora");
     else{fvWallDraw();phoneSyncMenu();}
-    saveStatus("Your wallpaper picture was removed.");
+    saveStatus(`Your ${dev==="L"?"laptop":"phone"} wallpaper picture was removed.`);
   }
   mget("phoneWallChoose").addEventListener("click",()=>mget("phoneWallFile").click());
   mget("phoneWallFile").addEventListener("change",event=>{
@@ -11354,7 +12646,7 @@ void main(){
   });
   mget("phoneWallRemove").addEventListener("click",fvWallRemove);
 
-  for(const [id,design] of Object.entries(PHONE_DESIGNS)){
+  for(const [id,design] of Object.entries({...PHONE_DESIGNS,...LAPTOP_DESIGNS})){
     const b=document.createElement("button");
     b.type="button";b.className="preset-btn";b.dataset.phDesign=id;b.setAttribute("aria-pressed","false");
     const dot=document.createElement("span");dot.className="dot";dot.style.setProperty("background",design.body);dot.style.setProperty("border-color",design.accent);
@@ -11372,7 +12664,7 @@ void main(){
   });
   mget("phoneReset").addEventListener("click",()=>{
     for(const key of ["phoneScalePct",...phoneKeys()])changeSetting(key,DEFAULTS[key]);
-    saveStatus("Phone size and position reset.");
+    saveStatus(phWord("Phone size and position reset."));
   });
   // Drag the phone by the menu header or by its frame (not by the screen).
   function phoneDragStart(event){
@@ -11891,6 +13183,7 @@ void main(){
     pmSyncFeed();
     const on=!!settings.markersEnabled,any=pm.list.length>0;
     mget("markerDrop").disabled=!on;
+    mget("markerDropShortcut").textContent="Shortcut: "+Hotkeys.display(settings.shortcutMarker)+" (while driving, menu closed)";
     mget("markerDelLast").disabled=!pmLocal().length;
     mget("markerDelNear").disabled=!pmLocal().length;
     const all=mget("markerDelAll"),armed=performance.now()<pm.delAllUntil;
@@ -11943,6 +13236,20 @@ void main(){
   pmApplyStyle();
   pmReady=true;
   pmLoad();
+  // One map engine, existing settings/pin storage, no network calls.
+  var worldMap=null;
+  try{
+    worldMap=globalThis.__frontvexWorldMap.create({settings:()=>settings,pins:()=>pm.loaded?pmLocal():[],change:changeSetting,race:()=>fvRacing.mapRace(settings.markersCity),raceBusy:()=>fvRacing.notificationBusy(),manage:()=>{if(!menuOpen)toggleMenu(true);fvGo("markers");}});
+    worldMap.mountPhone(mget("worldMapPhone"),()=>menuOpen&&phoneActive&&fvView==="markers"&&phRig.dataset.face!=="back");
+    mget("mapHudCustomize").addEventListener("click",()=>{if(worldMap.customizeHud()){mget("mapHudCustomizeStatus").textContent="";if(menuOpen)toggleMenu(false);}else mget("mapHudCustomizeStatus").textContent="Requires fresh Car Feed and no hidden game race.";});
+    for(const k of ["mapHudX","mapHudY"])mget(k+"Number").addEventListener("change",()=>changeSetting(k,mget(k+"Number").value));
+    mget("mapHudArrowReset").addEventListener("click",()=>{for(const k of ["mapHudArrowColor","mapHudArrowSize"])changeSetting(k,DEFAULTS[k]);worldMap?.kick();});
+    mget("mapShopReset").addEventListener("click",()=>{for(const k of ["mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapShopMiniSize","mapShopPhoneSize","mapShopLaptopSize"])changeSetting(k,DEFAULTS[k]);worldMap?.kick();});
+    mget("mapHudCarbonReset").addEventListener("click",()=>{for(const k of ["mapHudCarbonRoadThickness","mapHudFrontvexBackground","mapHudArrowSize"])changeSetting(k,DEFAULTS[k]);worldMap?.kick();});
+    mget("mapHudAppearanceReset").addEventListener("click",()=>{for(const k of ["mapHudShape","mapHudStyle","mapHudMaterial","mapHudFrameColor","mapHudFrameThickness","mapHudFrameOpacity","mapHudRoadOpacity","mapHudCarbonRoadThickness","mapHudFrontvexBackground","mapHudArrowColor","mapHudArrowSize","mapHudCompass","mapHudStyleRoute","mapHudBackground"])changeSetting(k,DEFAULTS[k]);});
+    mget("mapHudReset").addEventListener("click",()=>{for(const k of ["mapHudX","mapHudY","mapHudSize","mapHudHeight"])changeSetting(k,DEFAULTS[k]);});
+    mget("mapCalibrationReset").addEventListener("click",()=>{for(const k of ["mapRotation","mapMirrorX","mapCoordinateScale","mapOffsetX","mapOffsetY"])changeSetting(k,DEFAULTS[k]);});
+  }catch(e){console.warn("[FRONTVEX MAP] Initialization failed",e?.name||"Error");}
 
   function toggleMenu(force) {
     menuOpen = typeof force === "boolean" ? force : !menuOpen;
@@ -11961,11 +13268,12 @@ void main(){
   // The closed shadow root retargets page-level keyboard events to menuHost.
   // Read the real focused control here, instead of exposing the private root.
   function menuHasKeyboardInput() {
-    return globalThis.FrontvexCoachWindow?.isOpen()===true || (menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && (isInput(menuShadow.activeElement)||globalThis.FrontvexCharactersIsEditing?.()));
+    return worldMap?.isOpen()===true || globalThis.FrontvexCoachWindow?.isOpen()===true || (menuOpen && !shortcutCaptureAction && document.activeElement===menuHost && (isInput(menuShadow.activeElement)||globalThis.FrontvexCharactersIsEditing?.()));
   }
   throttleGuard?.setMenuKeyboardGuard({
     isEditing:menuHasKeyboardInput,
-    onEscape:()=>globalThis.FrontvexCoachWindow?.closeActive()|| (helpDialog.open?closeHelpPopup():globalThis.__frontvexSmartNav.closeAll(true)||toggleMenu(false))
+    onKey:e=>fvSearchKey(e),
+    onEscape:()=>worldMap?.isOpen()?(worldMap.close(),true):fvSresClose()||globalThis.FrontvexCoachWindow?.closeActive()|| (helpDialog.open?closeHelpPopup():globalThis.__frontvexSmartNav.closeAll(true)||toggleMenu(false))
   });
   const saveToast=document.createElement("div");
   saveToast.id="nfsu2-modern-hud-save-toast";
@@ -12196,7 +13504,7 @@ void main(){
     const el = mget(key);
     if (!el) continue;
     el.addEventListener(el.type === "range" || el.type === "color" ? "input" : "change", () =>
-      key==="hudStyle"?userSelectCarHud(el.value):changeSetting(key, el.type === "checkbox" ? el.checked : el.value));
+      key==="hudStyle"?userSelectCarHud(el.value):key==="menuStyle"?userMenuStyle(el.value):changeSetting(key, el.type === "checkbox" ? el.checked : el.value));
   }
   // Whole-HUD positions are independent from the local dial offsets.
   for(const key of ["hudOffsetX","hudOffsetY"]){
@@ -12284,13 +13592,16 @@ void main(){
     };
     analogGearFrame=requestAnimationFrame(frame);
   }
+  // v0.12.8.22: the 60 Hz rate and High Performance mode. Eco still wins and keeps the cap at 15 Hz.
+  function hudEffectiveHz(){const m=settings.hudPerformanceMode;return m==="eco"?Math.min(settings.hudUpdateFps,15):m==="high"?60:settings.hudUpdateFps;}
+  function hudNextSlot(now,iv){const t=nextEligibleAt+iv;return t>now-iv&&t<=now+iv?t:now+iv;}   // fixed 60 Hz grid, so a 144 Hz monitor still gets 60 draws a second
   function render(now) {
     renderQueued = false;
     if (!latest || !settings.hudEnabled || !received || latest.state?.driving === false) return;
     // Cap the extension's DOM and SVG updates independently of game frame rate.
-    if (now < nextEligibleAt) return;
-    const effectiveHz = settings.hudPerformanceMode === "eco" ? Math.min(settings.hudUpdateFps,15) : settings.hudUpdateFps;
-    nextEligibleAt = now + (1000/effectiveHz);
+    const effectiveHz = hudEffectiveHz();
+    if (now < nextEligibleAt - (effectiveHz>=60?2:0)) return;   // 60 Hz: 2 ms of slack, so display jitter never drops a frame
+    nextEligibleAt = effectiveHz>=60 ? hudNextSlot(now,1000/effectiveHz) : now + (1000/effectiveHz);
     lastPaintAt = now;
     const d = latest;
     if(settings.damageEnabled)updateDamageHud(now);
@@ -12395,8 +13706,10 @@ void main(){
     if (!m || typeof m !== "object") return;
     if (m.nfsu2 === "feed-ready") {feedReady = true; return;}
     if(m.nfsu2==="car"){const hadFeed=fvCarFeedGate.active();fvCarFeedGate.observe(m);if(hadFeed!==fvCarFeedGate.active()||m.car!==true)fvContacts.feedChanged();try{fvAdminPin.feed(m);}catch(e){console.warn("[FRONTVEX PIN] Car Feed handler",e?.name||"Error");}}
-    if(m.nfsu2==="car"){try{fvRacing.feed(m,readCarIdentity(m));}catch(_racingError){/* Isolate Racing. */}}
-    if(m.nfsu2==="car"){try{fvMyCar.feed(m,readCarIdentity(m));}catch(_myCarError){/* My Car must not interrupt the main HUD. */}}
+    const carIdentity=m.nfsu2==='car'?readCarIdentity(m):null;
+    if(m.nfsu2==="car"){try{fvRacing.feed(m,carIdentity);}catch(_racingError){/* Isolate Racing. */}try{fvNews.feed(m);}catch(_newsError){/* Isolate News. */}}
+    if(m.nfsu2==="car"){try{fvMyCar.feed(m,carIdentity);}catch(_myCarError){/* My Car must not interrupt the main HUD. */}}
+    if(m.nfsu2==="car"){try{lapLive.feed(m);worldMap?.feed(m);}catch(_lapError){/* the laptop dashboard and map must never interrupt the HUD */}}
     if (m.nfsu2 !== "car" || m.car !== true || m.state?.driving === false) {
       if(m.nfsu2==="car"&&pmReady&&pm.car.at>=0)pmClearPass();
       if (m.nfsu2 === "car" && m.car !== true){ssNoCarAt = performance.now();handleCarIdentity(null);}
@@ -12419,7 +13732,7 @@ void main(){
       }
       return;
     }
-    handleCarIdentity(m);
+    handleCarIdentity(m,carIdentity);
     latest = m;
     received = true;
     lastSpeedFxFeedAt = performance.now();
@@ -12439,12 +13752,11 @@ void main(){
     processHelmetShake(m,now);
     processDrink(m,now);
     pedalsUpdate(m,now);
-    hbRecompute();
-    updateVignette();
+    hbRecompute(); // speed sensation already updates its vignette above
     if(settings.damageEnabled)processDamageCollision(m,now);
     // Process event counters on EVERY feed message, even if rendering is throttled.
     // Cap icon calculations and SVG work to lower CPU/GPU load on busy free roam scenes.
-    const telemetryCadence = settings.hudPerformanceMode === "eco" ? 100 : settings.hudPerformanceMode === "smooth" ? 40 : 60;
+    const telemetryCadence = settings.hudPerformanceMode === "eco" ? 100 : settings.hudPerformanceMode === "high" ? 25 : settings.hudPerformanceMode === "smooth" ? 40 : 60;
     if ((settings.statusHudEnabled || (settings.hudEnabled && settings.showIcons && settings.hudMode === "full" &&
           (settings.showTyreIcon || settings.showEngineIcon || settings.showSuspIcon))) &&
         document.visibilityState !== "hidden" && now-lastTelemetryAt >= telemetryCadence) {
@@ -12453,7 +13765,7 @@ void main(){
     }
     if(settings.damageEnabled)updateDamageHud(now);
     if (!lastHudWorldDriving) {lastHudWorldDriving=true;applyVisibility();wshUpdateVisibility();}
-    if (now >= nextEligibleAt) scheduleRender();
+    if (now >= nextEligibleAt - (hudEffectiveHz()>=60?2:0)) scheduleRender();
   });
 
   try {
@@ -12527,6 +13839,7 @@ void main(){
       odometerReady=true;
       odometerLastPersistAt=performance.now();
       updateOdometerDisplay();
+      odoFollowCar();
       if(odometerDirty)void saveOdometer(true);
       const active=saved[ACTIVE_SETTINGS_KEY];
       const complete=active && [2,3,4].includes(active.schema) && active.settings && typeof active.settings==="object" && !Array.isArray(active.settings) ? active.settings : null;
@@ -12591,12 +13904,27 @@ void main(){
       if(migrateTurboTiming && Number(merged.turboResponseMs)===300){
         merged.turboResponseMs=1000;
       }
+      const classicGone=merged.menuStyle==="classic";   // v0.12.8.23: the classic panel is not a choice any more — it becomes the phone
+      if(classicGone)merged.menuStyle="phone";
+      let phoneDevMigrated=false;
+      if(prior.phoneDevice===undefined){   // v0.12.8.22: phone and laptop now keep their own options; both start from today's values
+        phoneDevMigrated=true;
+        merged.phoneDevice=merged.menuStyle==="laptop"?"laptop":"phone";
+        for(const k of PHONE_DEV_KEYS)merged["alt_"+k]=merged[k];
+      }
+      if(prior.alt_phoneCutout===undefined){merged.alt_phoneCutout=merged.phoneCutout;}
       for (const key of Object.keys(DEFAULTS)) {
         // A user may have changed a slider while the asynchronous initial read ran.
         if (!dirtyKeys.has(key))settings[key]=normalize(key,merged[key]);
       }
       settingsReady=true;
+      if(classicGone){dirtyKeys.add("menuStyle");persistSoon();}
+      if(phoneDeviceEnsure()||phoneDevMigrated){
+        if(phoneDevMigrated){dirtyKeys.add("phoneDevice");for(const k of PHONE_DEV_KEYS)dirtyKeys.add("alt_"+k);}
+        persistSoon();
+      }
       refreshCarHud(true);
+      odoFollowCar();
       if(migrateLayoutZeroOrigin || pendingCivicProfileMigration){
         Object.keys(ZERO_POSITION_BASELINE).forEach(key=>dirtyKeys.add(key));
         // The whole snapshot and saved profiles are migrated atomically.
@@ -12737,10 +14065,10 @@ void main(){
   },{passive:true});
 
   // 3D characters; shared view-feed ownership, no writes to game state.
-  try { const head=globalThis.__frontvexDriverHeadRender.mount({setFeed:on=>vfSet("driver-head-render",on),getCanvas:()=>document.getElementById(vf.canvasId),isCalibrating:()=>false});
+  try {
     const staticPassenger=globalThis.FrontvexPassengerStatic.mount({setFeed:on=>vfSet("passenger-static",on)});
     const animatedPassenger=globalThis.FrontvexPassengerAnimated.mount({setFeed:on=>vfSet("passenger-animated",on)});
-    globalThis.FrontvexCharacters.mount(mget("fvCharacters"),{head,static:staticPassenger,animated:animatedPassenger,closePhone:()=>{}});
+    globalThis.FrontvexCharacters.mount(mget("fvCharacters"),{static:staticPassenger,animated:animatedPassenger,closePhone:()=>{}});
   } catch(e) { console.warn("[FRONTVEX] 3D Characters initialization failed",e?.message); }
 
   // Input guard is inert unless the user enables the Damage System and critical damage is active.

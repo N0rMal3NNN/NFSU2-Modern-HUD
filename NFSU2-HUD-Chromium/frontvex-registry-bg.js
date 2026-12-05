@@ -1,6 +1,6 @@
 /* Frontvex number registry. Only this fixed HTTPS endpoint is allowed. */
 'use strict';
-importScripts('frontvex-character-assets-bg.js','frontvex-update-bg.js','frontvex-resources-bg.js','frontvex-recovery-bg.js','frontvex-backup-keys.js','frontvex-backup-bg.js');
+importScripts('frontvex-news-bg.js','frontvex-character-assets-bg.js','frontvex-update-bg.js','frontvex-resources-bg.js','frontvex-recovery-bg.js','frontvex-backup-keys.js','frontvex-backup-bg.js');
 const BASE='https://api.frontvex.com';
 const PRIVACY_VERSION='2026-11-30.3', PRIVACY_MIN_AGE=16;
 const ID_KEY='nfsu2FrontvexRegistryIdentityV1';
@@ -100,6 +100,7 @@ chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
   if(!Number.isInteger(sender.tab?.id))return;
   let url;try{url=new URL(sender.url);}catch{return;}
   const game=sender.frameId===0&&['https://nfsu2.xyz','https://www.nfsu2.xyz'].includes(url.origin);
+  if(game&&msg?.type==='frontvex-news-v1'){fvxNewsBG.handle(msg).then(reply,()=>reply({ok:false}));return true;}
   if(game&&msg?.type==='frontvex-registry-diagnostic-v1'){(async()=>{const result={ok:false,challenge:'NOT_CHECKED',privacy:'NOT_CHECKED'};try{await challenge();result.challenge='OK';}catch(e){result.challenge=failure(e).code;}try{await post('/v1/privacy',{});result.privacy='UNEXPECTED_RESPONSE';}catch(e){result.privacy=failure(e).code;}result.ok=result.challenge==='OK';return result;})().then(reply,()=>reply({ok:false}));return true;}
   if(game&&msg?.type==='frontvex-character-assets-v1'){fvxCharacterAssets.handle(msg).then(reply,e=>reply({ok:false,error:String(e?.message||'Storage error').slice(0,160)}));return true;}
   if(game&&msg?.type==='frontvex-resources-cache-v1'){fvxResources.snapshot().then(reply,()=>reply({ok:false}));return true;}

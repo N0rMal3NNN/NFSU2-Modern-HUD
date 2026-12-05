@@ -1,1 +1,0 @@
-v0.12.7.7 RC — sharing pauses rather than loses tab consent on visibility changes; no sample when hidden; same account only; owner subscription renewed every 15 seconds and on reconnect. Server ACK diagnostics require matching server PR. Stop/close/disable Communication cancels consent. No coordinate history. Live test required.

@@ -15,7 +15,7 @@ function mount(home,content,storage){
  let state=layout(null,...viewport()),expanded=false,host=null,shadow=null,frame=null,body=null,scaleLabel=null,drag=null,changed=false,disposed=false,queue=Promise.resolve();
  const el=(tag,t)=>{const e=doc.createElement(tag);if(t!==undefined)e.textContent=t;return e;};
  const placeholder=el('div');placeholder.hidden=true;const note=el('p','Driving Coach is open in Expanded View.');placeholder.append(note);
- const returnBtn=el('button','Back to Phone');returnBtn.type='button';returnBtn.className='fc-btn';returnBtn.addEventListener('click',e=>{if(e.isTrusted)close();});placeholder.append(returnBtn);home.append(placeholder);
+ const returnBtn=el('button','Back to Phone');returnBtn.setAttribute('data-fvx-w','1');returnBtn.type='button';returnBtn.className='fc-btn';returnBtn.addEventListener('click',e=>{if(e.isTrusted)close();});placeholder.append(returnBtn);home.append(placeholder);
  function save(){changed=true;const copy={...state};queue=queue.catch(()=>{}).then(()=>storage.set({[KEY]:copy}));queue.catch(()=>{if(frame)frame.dataset.layoutStatus='not saved';});}
  const initial=storage.get(KEY).then(v=>{if(!changed&&!disposed){state=layout(v[KEY],...viewport());if(expanded)paint();}}).catch(()=>{});
  function paint(){if(!frame)return;state=layout(state,...viewport());Object.assign(frame.style,{left:state.x+'px',top:state.y+'px',width:state.width+'px',height:state.height+'px'});content.style.zoom=String(state.scale/100);if(body)body.dataset.scale=String(state.scale);if(scaleLabel)scaleLabel.textContent=state.scale+'%';}
@@ -30,7 +30,7 @@ function mount(home,content,storage){
   function resizeScale(d){state.scale=clamp(state.scale+d,50,200);scaleText.textContent=state.scale+'%';paint();save();}
   minus.setAttribute('aria-label','Decrease UI scale');plus.setAttribute('aria-label','Increase UI scale');
   btn('Reset Layout',()=>{state=layout(null,...viewport());scaleText.textContent=state.scale+'%';paint();save();});
-  btn('Back to Phone',close);btn('×',close).setAttribute('aria-label','Return to phone');
+  btn((globalThis.__fvxWord||(t=>t))('Back to Phone'),close);btn('×',close).setAttribute('aria-label',(globalThis.__fvxWord||(t=>t))('Return to phone'));
   body=el('div');body.className='coach-body';body.append(content);content.dataset.expanded='true';const handle=el('div');handle.className='coach-resize';handle.setAttribute('aria-label','Resize window');
   frame.append(bar,body,handle);shadow.append(style,frame);placeholder.hidden=false;place();frame.tabIndex=-1;frame.style.cursor='default';try{frame.focus({preventScroll:true});}catch{}
   function begin(e,kind){if(!e.isTrusted||e.button!==0)return;drag={kind,id:e.pointerId,x:e.clientX,y:e.clientY,start:{...state}};e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault();}

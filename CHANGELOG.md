@@ -1,8 +1,22 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.20 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.21 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.21 — Map & Interface Update
+
+**Released: December 5, 2026**
+
+- **Phone & Laptop:** responsive scaling, independent display preferences, customizable Home layouts and 3D laptop menu.
+- **World Map & Minimap:** original and extended world maps, standalone minimap, Frontvex/Carbon-inspired appearance, shop icons and custom race map integration. Shop coordinates are estimates.
+- **Driver Head:** disabled; passenger models remain available.
+- **Driving Coach & Racing:** updated analysis and racing features.
+- **News:** read-only client with race-aware notifications; live endpoint availability is not independently verified.
+- **Communication & Privacy:** P2P protocol 2 with legacy fallback, identity, recovery and optional consent-based position sharing retained. Private administration and map editing tools are excluded.
+- **Online services:** protocol 2 and Advanced AI availability depend on server rollout; no server change in this release.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.21.md) · [Installation & update guide](INSTALLATION.md). Mobile Userscript BETA 5 is unchanged. Online services remain experimental.
 
 ## v0.12.8.20 — Communication & Responsive Display Update
 

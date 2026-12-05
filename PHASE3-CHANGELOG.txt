@@ -1,6 +1,0 @@
-v0.12.7.2 Phase 3 RC
-- Unfriend with confirmation and durable server delivery, including offline recipient.
-- Connection Broken notification and read-only former conversations.
-- Phase 3 server PR required for remote synchronization.
-- Existing Car Feed Lock, account identity, recovery, and local settings unchanged.
-- Review data-processing notice before public release.

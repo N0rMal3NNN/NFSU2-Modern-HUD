@@ -1,5 +1,0 @@
-v0.12.7.3 — Phase 4 Dashboard RC
-- Neutral Connection Broken notification for online and deferred Unfriend events. No initiator named.
-- Existing notification sound, friendship sync, read-only history and Car Feed behavior retained.
-- Server dashboard charts and compact cooldown controls are in separate server PR #23.
-- Admin Player PIN deferred: game feed does not expose a verified world/lobby identifier. No additional location collection.

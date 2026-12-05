@@ -26,7 +26,7 @@
   }
   function fromEvent(e){
     if(!e || e.metaKey || (typeof e.getModifierState==="function" && e.getModifierState("AltGraph")))return null;
-    const code=e.code;
+    const code=(e.location===3&&e.code==="Delete")?"NumpadDecimal":e.code;
     if(modifierCodes.has(code))return null;
     const parts=[];
     if(e.ctrlKey)parts.push("Ctrl");

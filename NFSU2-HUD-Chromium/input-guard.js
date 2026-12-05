@@ -44,6 +44,8 @@
     if (!menuEditing()) return false;
     const key = keyIdentity(e);
     if (key) menuKeysDown.add(key);
+    // v0.12.8.23: the menu may answer a few keys itself (Enter and the arrows in the search bar); the game still never sees them.
+    try { if (!e.isComposing && menuKeyboard.onKey && menuKeyboard.onKey(e) === true) e.preventDefault(); } catch (_) {}
     // Never preventDefault for editing: Chromium must perform insertion,
     // selection, clipboard shortcuts, deletion, navigation and IME itself.
     e.stopImmediatePropagation();
@@ -224,9 +226,9 @@
     // Never block a real keyup for a previously forwarded driving key.
   }
   const controller = Object.freeze({
-    setMenuKeyboardGuard({isEditing, onEscape} = {}) {
+    setMenuKeyboardGuard({isEditing, onEscape, onKey} = {}) {
       menuKeyboard = typeof isEditing === 'function' && typeof onEscape === 'function'
-        ? {isEditing, onEscape} : null;
+        ? {isEditing, onEscape, onKey: typeof onKey === 'function' ? onKey : null} : null;
     },
     configure({active:nextActive=false, scope:nextScope="throttle", pattern:nextPattern="stutter"} = {}) {
       const wasActive = active, oldPattern = pattern, oldScope = scope;

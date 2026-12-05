@@ -1,7 +1,0 @@
-v0.12.7 Phase 1 RC
-Reconnect backoff 5/15/30/60/120/240/300s + jitter; manual actions respect retry deadline.
-Registry status retry 5 min; auto renew based on last successful renewal (6 hours).
-Public update checks 6h auto, 5min manual.
-Resource manifest 1h auto, 5min manual; persistent retry attempt across tabs.
-Friend lookup local cooldown 10s.
-Server PR #20 separate, not deployed. No Car Feed Lock, PIN or dashboard changes in this build.

@@ -1,1 +1,0 @@
-v0.12.8.3 RC: separate legal documents in Contacts, registration, policy update and About; bundle policy 2026-11-30.3; previous text archived, local previously received receipt summaries, current receipt download. Mandatory online-only lock retained; optional sharing separate. Owner identity and legal review required before public rollout.

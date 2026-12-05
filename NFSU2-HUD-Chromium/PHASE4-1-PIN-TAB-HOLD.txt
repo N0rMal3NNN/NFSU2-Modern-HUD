@@ -1,1 +1,0 @@
-v0.12.7.9 RC: explicit separate last-position hold consent, no hidden coordinate samples, bounded 60s last-known marker, owner-only hold relay, immediate revoke when delivered; timeout fallback. Requires server PR #27. Both extensions must be updated. No changes to friend PIN, account or settings.
