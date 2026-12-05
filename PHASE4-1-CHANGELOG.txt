@@ -1,0 +1,2 @@
+v0.12.7.4 — Phase 4.1 RC
+Optional in-game map position sharing (OFF by default; explicit consent for current visible tab). Admin Private owner-only ON/OFF and selected/all shared players. Last reported map coordinates, not verified lobby or player visibility. No location history, no real-world location, no extra HTTP requests. About one WebSocket update every five seconds per opted-in sender. Existing Friend PIN, settings, update checking and history unchanged. Requires server PR #25. Not a public release.
