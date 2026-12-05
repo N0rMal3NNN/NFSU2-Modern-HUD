@@ -1,0 +1,108 @@
+{
+  "manifest_version": 3,
+  "name": "FRONTVEX NFSU2 Modern HUD",
+  "version": "0.12.8.21",
+  "description": "FRONTVEX community gaming companion for NFSU2.xyz. HUD, contacts, driving analysis and racing.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "FRONTVEX NFSU2 Modern HUD",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://nfsu2.xyz/*",
+        "https://www.nfsu2.xyz/*"
+      ],
+      "js": [
+        "input-guard.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://nfsu2.xyz/*",
+        "https://www.nfsu2.xyz/*"
+      ],
+      "js": [
+        "storage-adapter.js",
+        "shift-logic.js",
+        "hotkeys.js",
+        "frontvex-resources.js",
+        "frontvex-sounds.js",
+        "frontvex-notifications.js",
+        "frontvex-communication.js",
+        "frontvex-smart-nav.js",
+        "frontvex-contacts.js",
+        "frontvex-updates.js",
+        "frontvex-driving-stats.js",
+        "frontvex-driving-coach.js",
+        "frontvex-coach-memory.js",
+        "frontvex-custom-coach.js",
+        "frontvex-coach-map.js",
+        "frontvex-coach-window.js",
+        "frontvex-vehicle-reference.js",
+        "frontvex-vehicle-intelligence.js",
+        "frontvex-coach-tuning.js",
+        "frontvex-coach-comparison.js",
+        "frontvex-coach-insights.js",
+        "frontvex-coach-contract-v2.js",
+        "frontvex-coach-advanced-v2.js",
+        "frontvex-coach-ui.js",
+        "frontvex-mycar.js",
+        "frontvex-racing-phase2.js",
+        "frontvex-racing.js",
+        "windshield-geometry.js",
+        "windshield-vision.js",
+        "windshield-universal.js",
+        "windshield-rain.js",
+        "windshield-engine.js",
+        "interior-rain-roof-asset.js",
+        "interior-rain-audio.js",
+        "frontvex-car-feed.js",
+        "frontvex-admin-pin.js",
+        "frontvex-character-assets.js",
+        "passenger-tracking.js",
+        "passenger-static-webgl.js",
+        "passenger-animated-webgl.js",
+        "passenger-static.js",
+        "passenger-animated.js",
+        "frontvex-characters.js",
+        "frontvex-world-data.js",
+        "frontvex-world-extended-data.js",
+        "frontvex-shop-markers.js",
+        "frontvex-world-map.js",
+        "frontvex-news.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://auth.frontvex.com/register*"
+      ],
+      "js": [
+        "frontvex-auth.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "https://api.frontvex.com/*",
+    "https://auth.frontvex.com/*",
+    "https://signal.frontvex.com/*",
+    "https://nfsu2.xyz/*",
+    "https://www.nfsu2.xyz/*",
+    "https://raw.githubusercontent.com/*",
+    "https://github.com/*",
+    "https://release-assets.githubusercontent.com/*",
+    "https://objects.githubusercontent.com/*"
+  ],
+  "background": {
+    "service_worker": "frontvex-registry-bg.js"
+  },
+  "version_name": "0.12.8.21 Public BETA"
+}
