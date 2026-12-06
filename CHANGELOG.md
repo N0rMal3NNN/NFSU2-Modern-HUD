@@ -1,8 +1,20 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.21 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.22 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.22 — Public UI Hotfix
+
+**Released: December 6, 2026**
+
+- Removed the floating top-of-screen position-sharing banner to avoid obstructing gameplay.
+- Sharing status and diagnostics remain available in Phone/Laptop → Contacts Settings.
+- Optional account-bound consent and the existing sharing OFF control remain unchanged.
+- No server, protocol or permission changes.
+- Browser runtime verification pending; mobile Userscript BETA 5 is unchanged.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.22.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.21 — Map & Interface Update
 
