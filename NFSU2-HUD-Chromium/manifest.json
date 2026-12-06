@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FRONTVEX NFSU2 Modern HUD",
-  "version": "0.12.8.21",
+  "version": "0.12.8.22",
   "description": "FRONTVEX community gaming companion for NFSU2.xyz. HUD, contacts, driving analysis and racing.",
   "permissions": [
     "storage"
@@ -104,5 +104,5 @@
   "background": {
     "service_worker": "frontvex-registry-bg.js"
   },
-  "version_name": "0.12.8.21 Public BETA"
+  "version_name": "0.12.8.22 Public BETA"
 }
