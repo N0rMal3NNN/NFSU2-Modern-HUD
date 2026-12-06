@@ -1,15 +1,15 @@
 # FRONTVEX — Independent Gaming Companion
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.21 to use current online services; offline HUD functions remain available.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.22 to use current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.8.21 — Public LIVE BETA.**
+> **Desktop v0.12.8.22 — Public LIVE BETA.**
 >
-> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.21.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.22.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.8.21 Public LIVE BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.22 Public LIVE BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -35,7 +35,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.8.21 Public LIVE BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.22 Public LIVE BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -60,6 +60,18 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 
 ---
+
+## v0.12.8.22 — Public UI Hotfix
+
+**Released: December 6, 2026**
+
+- Removed the floating top-of-screen position-sharing banner to avoid obstructing gameplay.
+- Sharing status and diagnostics remain available in Phone/Laptop → Contacts Settings.
+- Optional account-bound consent and the existing sharing OFF control remain unchanged.
+- No server, protocol or permission changes.
+- Browser runtime verification pending; mobile Userscript BETA 5 is unchanged.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.22.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.21 — Map & Interface Update
 
