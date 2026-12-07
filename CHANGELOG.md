@@ -1,8 +1,20 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.22 Public LIVE BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.25 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.25 — Official Telemetry & HUD Update
+
+**Release date: December 7, 2026 · Public BETA (Chromium)**
+
+- **Official Turbo Feed:** direct signed boost (−1 to +1), including vacuum and zero boost. Non-turbo cars automatically hide the gauge. No inferred BAR or PSI values.
+- **Lights and turn signals:** headlights, high beam, left/right arrows and hazards follow the official Car Feed, including synchronized blinking. Independent Speedometer and Standalone HUD ON/OFF controls, adjustable size and inactive visibility.
+- **Speedometer layouts:** internal indicator slots for all 12 default styles; symmetrical arrows around the headlight icon, fixed positions and an external fallback for custom layouts.
+- **Phone & Laptop:** indicators remain visible when device menus are open and the HUD is visible. Applying a Speedometer Profile preserves device positions, sizes and independent light settings. Improved responsive fitting.
+- **Validation:** local Chromium fixture tests passed; live-game verification remains pending. No server, protocol, permission or Desktop application changes. Mobile Userscript BETA 5 is unchanged.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.25.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.22 — Public UI Hotfix
 

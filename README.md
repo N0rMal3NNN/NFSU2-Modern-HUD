@@ -1,23 +1,23 @@
 # FRONTVEX — Independent Gaming Companion
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.22 to use current online services; offline HUD functions remain available.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.25 for the latest HUD improvements and current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.8.22 — Public LIVE BETA.**
+> **Desktop v0.12.8.25 — Public BETA.**
 >
-> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.22.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.25.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.8.22 Public LIVE BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.25 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
-**Current compatibility:** tested with [NFSU2.xyz](https://nfsu2.xyz) through its publicly provided [telemetry feeds](https://nfsu2.xyz/feeds.txt). No compatibility with other games is currently claimed.
+**Current compatibility:** tested with [NFSU2.xyz](https://nfsu2.xyz) through its publicly provided [telemetry feeds](https://nfsu2.xyz/feeds.html). No compatibility with other games is currently claimed.
 
 FRONTVEX does not modify game files or game physics, or distribute original game assets. Optional local driving-input effects are described under Privacy, Safety and Limitations below.
 
-> **Independent project:** FRONTVEX is not affiliated with, approved by or endorsed by Electronic Arts (EA), its licensors or NFSU2.xyz. Third-party names and trademarks belong to their respective owners and are used for identification and compatibility information. Some warnings, turbo, VTEC, mileage and damage signals are estimates or simulations based on the Car Feed; not guaranteed direct game sensors. Live-play behavior and FPS vary by browser and machine.
+> **Independent project:** FRONTVEX is not affiliated with, approved by or endorsed by Electronic Arts (EA), its licensors or NFSU2.xyz. Third-party names and trademarks belong to their respective owners and are used for identification and compatibility information. Some warnings, VTEC, mileage and damage signals are estimates or simulations based on the Car Feed; not guaranteed direct game sensors. Turbo boost and light indicators use the documented game feed; boost is normalized, not BAR or PSI. Live-play behavior and FPS vary by browser and machine.
 
 ## Project Status & Vision
 
@@ -35,7 +35,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.8.22 Public LIVE BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.25 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -60,6 +60,18 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 
 ---
+
+## v0.12.8.25 — Official Telemetry & HUD Update
+
+**Release date: December 7, 2026 · Public BETA (Chromium)**
+
+- **Official Turbo Feed:** direct signed boost (−1 to +1), including vacuum and zero boost. Non-turbo cars automatically hide the gauge. No inferred BAR or PSI values.
+- **Lights and turn signals:** headlights, high beam, left/right arrows and hazards follow the official Car Feed, including synchronized blinking. Independent Speedometer and Standalone HUD ON/OFF controls, adjustable size and inactive visibility.
+- **Speedometer layouts:** internal indicator slots for all 12 default styles; symmetrical arrows around the headlight icon, fixed positions and an external fallback for custom layouts.
+- **Phone & Laptop:** indicators remain visible when device menus are open and the HUD is visible. Applying a Speedometer Profile preserves device positions, sizes and independent light settings. Improved responsive fitting.
+- **Validation:** local Chromium fixture tests passed; live-game verification remains pending. No server, protocol, permission or Desktop application changes. Mobile Userscript BETA 5 is unchanged.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.25.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.22 — Public UI Hotfix
 
@@ -652,7 +664,7 @@ See the [Installation & Upgrade Guide](INSTALLATION.md).
 
 - Uses the public/read-only Car Feed and extension-local UI / storage.
 - No changes to game assets, game memory or in-game physics.
-- Collision, turbo, tyre, suspension and engine-warning indicators can be approximations rather than real ECU/mechanical sensor values.
+- Collision, tyre, suspension and engine-warning indicators can be approximations rather than real ECU/mechanical sensor values. The turbo gauge follows the game's normalized boost feed, not physical pressure units.
 - Optional Limp Mode may temporarily intercept driving input on your own browser when enabled; it does not change the game's physical simulation.
 - Visual effects may affect FPS on some hardware; tune intensity/performance in Settings.
 - Saved settings and ODO data do not automatically sync across browsers, devices, extension identities, userscript managers or game accounts. The phone userscript and the desktop extension keep separate data.

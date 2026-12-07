@@ -1,4 +1,4 @@
-/* FRONTVEX NFSU2 Modern HUD v0.12.8.21 Public BETA — public feature port.
+/* FRONTVEX NFSU2 Modern HUD v0.12.8.25 Public BETA — public feature port.
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -315,7 +315,7 @@
     hudPosition: "bottom-right", hudScale: 100, analogHudScalePct: 100, hudBackgroundOpacity: 90, hudTextOpacity: 100, hudUpdateFps: 20,
     showSpeed: true, showRpm: true, showGear: true, showNitro: true, showShift: true,
     showIcons: true, showTyreIcon: true, showEngineIcon: true, showSuspIcon: true, showHandbrakeIcon: true,
-    showTurbo: true, showTelemetryWarnings: true,
+    showTurbo: true, showTelemetryWarnings: true, hudLightsEnabled: false, statusHudLightsEnabled: false, lightsHideInactive: true, lightsSizePct: 100,
     // Standalone 2026 warning panel: not tied to speedometer visibility.
     // Owner-approved Current_Settings(5) factory standalone layout (0 px origin).
     // Existing users' saved settings are intentionally kept unchanged.
@@ -418,7 +418,7 @@
   const DEFAULTS = Object.freeze({...DEFAULTS_BASE, phoneDevice: "phone", ...Object.fromEntries(PHONE_DEV_KEYS.map(k => ["alt_" + k, DEFAULTS_BASE[k]]))});
   const SHORTCUT_KEYS = Object.keys(Hotkeys.DEFAULTS);
   const allowedPositions = new Set(["bottom-right", "bottom-left", "top-right", "top-left"]);
-  const boolKeys = ["laptopIconLabels","laptopHomeSnap","laptopHomeGrid","phoneSharpUI","phoneHighContrastMap","mapHudEnabled","mapHudCustomOnly","mapHudHideGameRace","mapHudCompass","mapHudStyleRoute","mapHudFollow","mapHudRotate","mapHudTitle","mapHudLocked","mapHudClickThrough","mapShowPersonal","mapShowShared","mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapMirrorX","interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "odometerFollowCar", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
+  const boolKeys = ["hudLightsEnabled","statusHudLightsEnabled","lightsHideInactive","laptopIconLabels","laptopHomeSnap","laptopHomeGrid","phoneSharpUI","phoneHighContrastMap","mapHudEnabled","mapHudCustomOnly","mapHudHideGameRace","mapHudCompass","mapHudStyleRoute","mapHudFollow","mapHudRotate","mapHudTitle","mapHudLocked","mapHudClickThrough","mapShowPersonal","mapShowShared","mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapMirrorX","interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "odometerFollowCar", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
   const WSH_RAIN_RANGES={interiorRainAudioVolume:[0,100],windshieldDryingSpeed:[25,200],windshieldRainIntensity:[0,150],windshieldRainSize:[40,200],windshieldRainOpacity:[0,100],windshieldRainFlow:[0,250],windshieldRainLife:[25,200],windshieldRainMargin:[0,20],windshieldRainFps:[15,60],windshieldRainSearch:[1,13]};
   const WSH_PCT_KEYS = ["windshieldReflPct","windshieldDustPct","windshieldWiperPct","windshieldSunPct","windshieldCracksPct","windshieldLimpPct","windshieldClearZonePct"];
   const WSH_KEYS = ["windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldEnabled","windshieldReflEnabled","windshieldDustEnabled","windshieldWiperEnabled","windshieldSunEnabled",...WSH_PCT_KEYS,"windshieldHitDv","windshieldFadeSeconds","windshieldSunColor"];
@@ -698,11 +698,13 @@
   });
 
   const DEFAULT_TURBO_START_RPM = 1000;
-  let turboTarget = 0, turboDisplay = 0;
+  let officialBoost = null, turboDisplay = 0.5;
+  const turboVisible = () => settings.showTurbo && officialBoost !== null;
   let lastRpmScale = 0;
   const dirtyKeys = new Set();
 
   function normalize(key, val) {
+    if (key === "lightsSizePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),50,150) : 100;
     if (key.startsWith("alt_")) return normalize(key.slice(4), val);   // the other device's copy follows the same rules
     if (key === "phoneDevice") return val === "laptop" ? "laptop" : "phone";
     if (SHORTCUT_KEYS.includes(key)) return Hotkeys.canonical(val) || Hotkeys.DEFAULTS[key];
@@ -2116,8 +2118,8 @@
           <span class="icon-txt"><span class="icon-name">HANDBRAKE</span><i class="hb-lamp"></i></span>
         </div>
       </div>
-      <div class="engine-load" id="turbo-section" title="Simulated Turbo PSI visual (0–3.0). Derived from engine load and RPM, not measured boost pressure.">
-        <div class="load-title"><span>TURBO · PSI</span><b id="turbo-pct">0.0</b></div>
+      <div class="engine-load" id="turbo-section" title="Official game boost dial: −1 to +1, normalized, not BAR or PSI.">
+        <div class="load-title"><span>TURBO · BOOST</span><b id="turbo-pct">0.0</b></div>
         <div class="load-track"><div class="load-fill" id="turbo-fill"></div></div>
       </div>
       <div class="shift-strip" id="shift-strip" aria-label="Shift light: normal">
@@ -2224,7 +2226,7 @@
               <circle class="analog-hub" cx="89" cy="236" r="7"/>
               <circle class="analog-hub-inner" cx="89" cy="236" r="3.3"/>
               <text class="analog-label" x="89" y="275" style="font-size:11px">TURBO</text>
-              <text class="analog-sub" x="89" y="286">PSI</text>
+              <text class="analog-sub" x="89" y="286">BOOST</text>
               <text id="corolla-turbo-unit" x="89" y="299" class="analog-sub" style="font-size:8px;fill:#c5b49b">simulated · not measured</text>
             </g>
             <g id="analog-rpm-face">
@@ -2504,7 +2506,7 @@
           </div>
           <div class="rx7v2-gauge rx7v2-small" id="rx7-turbo-group" style="--rx7-needle-len:60.4px">
             <div class="rx7v2-ticks" id="rx7-turbo-ticks"></div><div class="rx7v2-labels" id="rx7-turbo-labels"></div>
-            <div class="rx7v2-title">TURBO<small>PSI</small></div>
+            <div class="rx7v2-title">TURBO<small>BOOST</small></div>
             <div class="rx7v2-needle" id="rx7-turbo-needle"></div><div class="rx7v2-cap"></div><div class="rx7v2-glass"></div>
           </div>
           <div class="rx7v2-gauge rx7v2-small" id="rx7-nitro-group" style="--rx7-needle-len:60.4px">
@@ -2625,7 +2627,7 @@
       <div id="aud-pair-group" class="aud-pair">
         <div id="aud-turbo-group" class="aud-gauge aud-small"><svg class="aud-dial" viewBox="0 0 116 116">
           ${audFaceMarkup(58,58,AUD_SML.R,AUD_SML.ring)}<g id="aud-turbo-scale"></g>
-          <text class="aud-scap" x="58" y="91">TURBO</text><text class="aud-scap2" x="58" y="102.5">PSI</text>
+          <text class="aud-scap" x="58" y="91">TURBO</text><text class="aud-scap2" x="58" y="102.5">BOOST</text>
           ${audNeedleMarkup('aud-turbo-needle',58,58,audTip(AUD_SML),1.9,9,-120)}
           ${audHub(58,58,7.5,2.2)}
         </svg></div>
@@ -2890,7 +2892,7 @@
       </svg><div class="ep-lcd" style="left:128px;top:226px;width:80px"><span class="ep-lcd-cap">GEAR</span><b id="ep-gear">N</b></div></div>
       <div id="ep-dual-group" class="ep-gauge ep-dual"><svg class="ep-dial" viewBox="0 0 296 296">
         <g id="ep-dual-face">${epFace(148,148,132)}</g>
-        <g id="ep-turbo-grp"><g id="ep-turbo-scale"></g><text class="ep-scap" x="194" y="82">TURBO</text><text class="ep-scap2" x="194" y="95">PSI</text>
+        <g id="ep-turbo-grp"><g id="ep-turbo-scale"></g><text class="ep-scap" x="194" y="82">TURBO</text><text class="ep-scap2" x="194" y="95">BOOST</text>
           ${epNeedle('ep-turbo-needle',178,90,epTip({rOut:62,majLen:12}),2.7,16,11,205)}</g>
         <g id="ep-nitro-grp"><g id="ep-nitro-scale"></g><text class="ep-scap" x="194" y="204">NITRO</text><text class="ep-scap2" x="194" y="217">F / E</text>
           ${epNeedle('ep-nitro-needle',178,212,epTip({rOut:62,majLen:12}),2.7,16,11,205)}</g>
@@ -3017,7 +3019,7 @@
           <div id="rl-susp" class="rl-warning" role="img" aria-label="Suspension warning"><svg viewBox="0 0 48 48" aria-hidden="true">${warningSymbols.susp}</svg><span class="rl-lamp"></span></div>
           <div id="rl-hand" class="rl-warning" data-hb role="img" aria-label="Handbrake (Space)"><svg viewBox="0 0 48 48" aria-hidden="true">${warningSymbols.hand}</svg><span class="rl-lamp"></span></div>
         </div>
-        ${rlHalf('rl-turbo-grp','rl-turbo-scale','rl-turbo-needle','TURBO · PSI')}
+        ${rlHalf('rl-turbo-grp','rl-turbo-scale','rl-turbo-needle','TURBO · BOOST')}
         ${rlHalf('rl-nitro-grp','rl-nitro-scale','rl-nitro-needle','NITRO')}
         <svg class="rl-brand" viewBox="0 0 188 64" aria-hidden="true">
           <text class="rl-brand-sm rl-e" x="94" y="16">MITSUBISHI LANCER</text><text class="rl-brand-lg rl-e" x="94" y="42">Evolution VIII</text>
@@ -3251,7 +3253,7 @@
         <div id="s2k-odobox" class="s2k-lcd-odo"><div id="s2k-odo" class="s2k-odo"></div><div class="s2k-trip"><span class="s2k-trip-cap">TRIP A</span><b id="s2k-trip-val" class="s2k-trip-val">0.0</b></div></div>
       </div>
       <div id="s2k-dual-group" class="s2k-gauge s2k-strip"><svg viewBox="50 330 900 50">
-        <g id="s2k-temp-grp"><text class="s2k-bcap" x="62" y="364">C</text>${s2kBar('s2k-temp',76,348)}<text class="s2k-bcap" x="240" y="364">H</text><text class="s2k-scap" x="156" y="343">TEMP</text></g>
+        <g id="s2k-temp-grp"><text class="s2k-bcap" x="62" y="364">−1</text>${s2kBar('s2k-temp',76,348)}<text class="s2k-bcap" x="240" y="364">+1</text><text class="s2k-scap" x="156" y="343">BOOST</text></g>
         <g id="s2k-nitro-grp"><text class="s2k-bcap" x="752" y="364">E</text>${s2kBar('s2k-nitro',766,348)}<text class="s2k-bcap" x="930" y="364">F</text><text class="s2k-scap" x="846" y="343">NITRO</text></g>
       </svg>
         <div id="s2k-warnings" class="s2k-warnings" aria-label="Telemetry warnings">
@@ -3280,7 +3282,7 @@
   };
   s2kUi.tempBlk=[...s2kGet('s2k-temp').querySelectorAll('.s2k-blk')];
   s2kUi.nitroBlk=[...s2kGet('s2k-nitro').querySelectorAll('.s2k-blk')];
-  s2kUi.tempBlk.forEach((el,i)=>el.classList.toggle('on',i<5));      // coolant: decorative, sits at "normal" (the game has no engine temperature)
+  s2kUi.tempBlk.forEach(el=>el.classList.remove('on')); // official signed boost
 
   // ===================== v0.11.24 Honda Integra Type R (DC2) + Subaru Impreza RS analogue clusters =====================
   /* Integra Type R: two large black dials (tach 0-10, red zone from 8.4, speedo to 180 km/h) with amber needles, a TURBO gauge on the left and a NITRO gauge on the right.
@@ -3358,7 +3360,7 @@
     pad:24,rim:6,rimFill:'#6B7078',bodyFill:'#2A3038',
     tach:CC_IG_T,spd:CC_IG_S,sub:CC_IG_B,turboAt:{cx:84,cy:185},nitroAt:{cx:384,cy:185},
     turboIn:'rpm',nitroIn:'speed',gearIn:'rpm',odoIn:'speed',nitroKind:'needle',initRpm:[10000,8400],speedCfg:ccSpeedCfg(228,250,140,180),
-    turboScale:{majorCount:3,minorPer:4,midEvery:2,label:i=>String(i),redFrom:.84},
+    turboScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84},
     nitroScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>['E','½','F'][i],redFrom:null},
     defs:`<radialGradient id="ig-face" cx=".42" cy=".34" r=".9"><stop offset="0" stop-color="#34363b"/><stop offset=".6" stop-color="#1f2024"/><stop offset="1" stop-color="#121315"/></radialGradient>
 <linearGradient id="ig-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa0a9"/><stop offset=".3" stop-color="#3a3e45"/><stop offset=".55" stop-color="#737982"/><stop offset=".8" stop-color="#25282d"/><stop offset="1" stop-color="#868c95"/></linearGradient>
@@ -3384,7 +3386,7 @@
     pad:24,rim:6,rimFill:'#4A4F57',bodyFill:'#1B1E23',
     tach:CC_IM_T,spd:CC_IM_S,sub:CC_IM_B,turboAt:{cx:140,cy:257},nitroAt:null,
     turboIn:'dual',nitroIn:'dual',gearIn:'dual',odoIn:'dual',nitroKind:'bar',initRpm:[9000,8000],speedCfg:ccSpeedCfg(262,262,160,240),
-    turboScale:{majorCount:3,minorPer:4,midEvery:2,label:i=>String(i),redFrom:.84},
+    turboScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84},
     nitroScale:null,
     defs:`<radialGradient id="im-face" cx=".42" cy=".3" r=".95"><stop offset="0" stop-color="#2b2d31"/><stop offset=".55" stop-color="#17181b"/><stop offset="1" stop-color="#08090a"/></radialGradient>
 <linearGradient id="im-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a7f88"/><stop offset=".3" stop-color="#1a1c1f"/><stop offset=".6" stop-color="#555a62"/><stop offset="1" stop-color="#101112"/></linearGradient>
@@ -3473,7 +3475,7 @@
         if(D.nitroKind==='bar'){const v=`scaleX(${clamp(nitro/NITRO_CAPACITY,0,1).toFixed(3)})`;if(nitroKey!==v){nitroKey=v;ui.nitroFill.style.transform=v;}}
         else ccRot(ui.nitroNeedle,nitro/NITRO_CAPACITY,b.start,b.start+b.sweep,D.nitroAt.cx,D.nitroAt.cy);
       }
-      if(settings.showTurbo)ccRot(ui.turboNeedle,turboDisplay,b.start,b.start+b.sweep,D.turboAt.cx,D.turboAt.cy);
+      if(turboVisible())ccRot(ui.turboNeedle,turboDisplay,b.start,b.start+b.sweep,D.turboAt.cx,D.turboAt.cy);
       if(settings.showGear&&ui.gear.textContent!==String(gear))ui.gear.textContent=String(gear);
     }
     const iconsOn=()=>settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon);
@@ -3483,13 +3485,13 @@
       if(!active)return;
       const show=(el,on)=>{el.style.display=on?'':'none';};
       const icons=iconsOn(),odoOn=settings.analogOdometerEnabled;
-      show(ui.rpm,settings.showRpm||settings.showShift||(D.turboIn==='rpm'&&settings.showTurbo)||(D.gearIn==='rpm'&&settings.showGear));
+      show(ui.rpm,settings.showRpm||settings.showShift||(D.turboIn==='rpm'&&turboVisible())||(D.gearIn==='rpm'&&settings.showGear));
       show(ui.rpmDial,settings.showRpm);show(ui.rpmNeedle,settings.showRpm);show(ui.shift,settings.showShift);
       show(ui.speed,settings.showSpeed||(D.odoIn==='speed'&&odoOn)||(D.nitroIn==='speed'&&settings.showNitro));
       show(ui.speedDial,settings.showSpeed);show(ui.speedNeedle,settings.showSpeed);show(ui.odoBox,odoOn);
-      show(ui.dual,icons||(D.turboIn==='dual'&&settings.showTurbo)||(D.nitroIn==='dual'&&settings.showNitro)||(D.gearIn==='dual'&&settings.showGear)||(D.odoIn==='dual'&&odoOn));
+      show(ui.dual,icons||(D.turboIn==='dual'&&turboVisible())||(D.nitroIn==='dual'&&settings.showNitro)||(D.gearIn==='dual'&&settings.showGear)||(D.odoIn==='dual'&&odoOn));
       if(ui.disp)show(ui.disp,settings.showGear||settings.showNitro||icons||odoOn);
-      show(ui.turboGrp,settings.showTurbo);show(ui.nitroGrp,settings.showNitro);show(ui.gearBox,settings.showGear);
+      show(ui.turboGrp,turboVisible());show(ui.nitroGrp,settings.showNitro);show(ui.gearBox,settings.showGear);
       show(ui.warnings,icons);
       ui.icons.tyre.style.display=settings.showTyreIcon?'':'none';
       ui.icons.engine.style.display=settings.showEngineIcon?'':'none';
@@ -3503,7 +3505,7 @@
       put(ui.rpm,o.rpm);put(ui.speed,o.speed);put(ui.dual,o.dual);
       // one smooth hood around the visible gauges: circles / rounded rectangles that follow every size + position slider, blended by the blur-threshold mask
       const icons=iconsOn();
-      const on={rpm:settings.showRpm,speed:settings.showSpeed,turbo:settings.showTurbo,nitro:settings.showNitro,warn:icons,
+      const on={rpm:settings.showRpm,speed:settings.showSpeed,turbo:turboVisible(),nitro:settings.showNitro,warn:icons,
         disp:settings.showGear||settings.showNitro||icons||settings.analogOdometerEnabled};
       let rim='',body='';
       for(const sh of D.hood){
@@ -3594,7 +3596,7 @@
       <text class="civ2-aux-title" x="56" y="49">NITRO</text>
       <text class="civ2-aux-title" x="149" y="49">TURBO</text>
       <text class="civ2-aux-sub" x="56" y="61">F / E</text>
-      <text class="civ2-aux-sub" x="149" y="61">PSI</text>
+      <text class="civ2-aux-sub" x="149" y="61">BOOST</text>
       <g id="civ2-nitro-ticks"></g><g id="civ2-turbo-ticks"></g>
       <g id="civ2-nitro-needle"><path class="civ2-aux-needle" d="M99.1 117 L102.5 51.7 L105.9 117 L104.7 131 L100.3 131 Z"/></g>
       <g id="civ2-turbo-needle"><path class="civ2-aux-needle" d="M99.1 117 L102.5 51.7 L105.9 117 L104.7 131 L100.3 131 Z"/></g>
@@ -4439,7 +4441,7 @@
         <div class="help" id="phoneRenderHelp"></div>
         <label for="phonePlacement" class="mk-lab">Phone position</label>
         <select id="phonePlacement" aria-label="Where the phone appears"><option value="hands">In your hands (centre of the screen)</option><option value="corner">Right corner, beside the speedometer (GTA 5 style)</option></select>
-        <label class="line" id="phoneCornerAvoidRow"><input type="checkbox" id="phoneCornerAvoid"> Keep the speedometer visible (the phone sits beside it)</label>
+        <label class="line" id="phoneCornerAvoidRow"><input type="checkbox" id="phoneCornerAvoid"> Initial corner placement beside the speedometer (position stays fixed)</label>
         <div id="phoneHandsWrap">
         <label for="phoneHands" style="display:block;margin:9px 0 6px">Hands</label>
         <select id="phoneHands" aria-label="Hands holding the phone"><option value="gloves">Driving gloves</option><option value="bare">Bare hands</option><option value="none">No hands</option></select>
@@ -4602,6 +4604,7 @@
       </fieldset>
       <fieldset id="standaloneStatusSettings"><legend>Independent 2026 Status HUD</legend>
         <label class="line"><input type="checkbox" id="statusHudEnabled"> Standalone status panel ON/OFF</label>
+        <label class="line"><input type="checkbox" id="statusHudLightsEnabled"> Standalone headlights &amp; turn signals ON/OFF</label>
         <div class="help">Independent of all speedometers. Uses the same TYRES / ENGINE / SUSP Car Feed conditions with our custom icons and ONE glowing square per icon. No text labels.</div>
         <div class="help"><strong>Ctrl + Alt + N</strong> or <strong>Numpad /</strong> toggles this panel, even when the main HUD is OFF.</div>
         <div class="space"><label for="statusHudLayout">Layout</label>
@@ -5036,7 +5039,8 @@
           <label class="line"><input type="checkbox" id="showEngineIcon"> Engine</label>
           <label class="line"><input type="checkbox" id="showSuspIcon"> Suspension</label>
           <label class="line" title="Lamp lights red while the game's handbrake is on (Car Feed handbrake, works with keyboard, pad and wheel). If the game does not send it, the SPACE key is used instead."><input type="checkbox" id="showHandbrakeIcon"> Handbrake (game handbrake)</label>
-          <label class="line"><input type="checkbox" id="showTurbo"> Engine Load mini gauge</label>
+          <label class="line"><input type="checkbox" id="showTurbo"> Turbo Boost (official feed)</label>
+          <label class="line"><input type="checkbox" id="hudLightsEnabled"> Speedometer lights &amp; turn signals ON/OFF</label>
         </div>
       </fieldset>
       <fieldset><legend>Engine Damage — optional throttle-cut experiment</legend>
@@ -5082,7 +5086,7 @@
         <div class="space"><label for="impactRedThreshold">Strong impact</label><span class="value" id="impactRedThresholdValue">9.0 m/s</span></div>
         <input id="impactRedThreshold" type="range" min="3" max="12" step="0.5">
       </fieldset>
-      <fieldset><legend>Turbo PSI — rise &amp; release</legend>
+      <fieldset hidden aria-hidden="true" style="display:none!important"><legend>Legacy Turbo simulation (unused)</legend>
         <div class="help">Visual 0–3.0 PSI-style scale, estimated from RPM and engine load (NOT real measured turbo pressure). Default rise: 1.0 second from 0 to 3.0. Default release: 0.2 seconds from 3.0 to 0. This does not change the game's turbo or physics.</div>
         <label for="turboStartMode" style="display:block;margin:8px 0 5px">Activation RPM</label>
         <select id="turboStartMode"><option value="default">Default — 1,000 RPM</option><option value="custom">Custom RPM</option></select>
@@ -5095,6 +5099,8 @@
         <input id="turboReleaseMs" type="range" min="100" max="1500" step="50">
         <div class="help">The gauge follows engine load after its selected activation RPM; it cannot read the throttle pedal or actual turbo pressure directly.</div>
       </fieldset>
+      <fieldset><legend>Light Indicators</legend><label class="line"><input type="checkbox" id="lightsHideInactive"> Hide inactive indicators</label><div class="space"><label for="lightsSizePct">Indicator size (%)</label><input type="range" id="lightsSizePct" min="50" max="150" step="5"></div><div class="help">Headlights, high beam, turn signals and hazards. Blinking follows the game feed. Compact indicators inside the instrument panel where space permits. Custom layouts and small gauges use safe external placement.</div></fieldset>
+      <fieldset><legend>Official Turbo Boost</legend><div class="help">The gauge follows the game's signed boost value (−1 vacuum, 0 neutral, +1 boost). No simulated PSI/BAR, no artificial rise/release. Automatically hidden without a turbo or without valid feed data.</div></fieldset>
       <fieldset><legend>Shift Light (existing v0.3.1)</legend>
         <label for="shiftMode" style="display:block;margin-bottom:5px">Gearbox mode</label>
         <select id="shiftMode"><option value="auto">Automatic — 250 RPM early</option><option value="manual">Manual — near redline</option></select>
@@ -6021,7 +6027,7 @@
   }
   // Nitro: E at lower-left, F at upper-left. Turbo: 0 to 3 on right arc.
   civ2AuxMarks(civ2Ui.nitroTicks,102.5,116,72,230,310,16,4,{0:'E',8:'\u00bd',16:'F'},2,null);
-  civ2AuxMarks(civ2Ui.turboTicks,102.5,116,72,50,130,15,5,{0:'3',5:'2',10:'1',15:'0'},3,null);
+  civ2AuxMarks(civ2Ui.turboTicks,102.5,116,72,50,130,16,4,{0:'+1',8:'0',16:'−1'},null,null);
   civ2RpmScale(9000,7700);civ2SpeedScale();
   function civ2Layout(){
     // Owner-approved Honda 85% corresponds to 100% of the new RX-7-style dials.
@@ -6044,13 +6050,15 @@
     const active=settings.hudStyle==='civic'&&settings.hudMode==='full';
     civ2Ui.panel.style.display=active?'block':'none';
     if(!active){civ2LastGear=null;return;}
-    civ2Ui.aux.style.display=settings.showTurbo||settings.showNitro?'':'none';
+    civ2Ui.aux.style.display=turboVisible()||settings.showNitro?'':'none';
     civ2Ui.rpm.style.display=settings.showRpm||settings.showGear?'':'none';
     civ2Ui.speed.style.display=settings.showSpeed||settings.analogOdometerEnabled?'':'none';
     civ2Ui.rpmNeedle.style.display=settings.showRpm?'':'none';
     civ2Ui.speedNeedle.style.display=settings.showSpeed?'':'none';
     civ2Ui.nitroNeedle.style.display=settings.showNitro?'':'none';
-    civ2Ui.turboNeedle.style.display=settings.showTurbo?'':'none';
+    civ2Ui.turboNeedle.style.display=turboVisible()?'':'none';
+    civ2Ui.turboTicks.style.display=turboVisible()?'':'none';
+    for(const el of civ2Ui.aux.querySelectorAll('.civ2-aux-title,.civ2-aux-sub')) if(['TURBO','BOOST'].includes(el.textContent.trim())) el.style.display=turboVisible()?'':'none';
     civ2Ui.rpmTicks.style.display=settings.showRpm?'':'none';
     civ2Ui.rpmLabels.style.display=settings.showRpm?'':'none';
     civ2Ui.speedTicks.style.display=settings.showSpeed?'':'none';
@@ -6093,14 +6101,14 @@
       (settings.speedUnit==='mph'?kmh/1.609344:kmh)/(settings.speedUnit==='mph'?250:400));
     const rot=(node,val,a,b,cx,cy)=>node.setAttribute('transform',`rotate(${(a+(b-a)*clamp(val,0,1)).toFixed(2)} ${cx} ${cy})`);
     if(settings.showNitro)rot(civ2Ui.nitroNeedle,nitro/NITRO_CAPACITY,230,310,102.5,116);
-    if(settings.showTurbo)rot(civ2Ui.turboNeedle,turboDisplay,130,50,102.5,116);
+    if(turboVisible())rot(civ2Ui.turboNeedle,turboDisplay,130,50,102.5,116);
     if(settings.showGear)civ2RollingGearUpdate(gear);
     civ2Ui.vtec.classList.toggle('is-on',civicVtecActive);
     civ2Ui.vtec.setAttribute('aria-label',civicVtecActive?'VTEC simulated: active':'VTEC simulated: off');
   }
 
   const rx7v2Config={
-    turbo:{max:3,major:1,div:4,radius:44,fontSize:12,needleRadius:63},
+    turbo:{max:2,major:1,div:6,radius:44,fontSize:12,needleRadius:63},
     nitro:{max:100,major:25,div:5,radius:41,fontSize:11,needleRadius:63},
     rpm:{max:10,major:1,div:5,radius:117,fontSize:17,needleRadius:143},
     speed:{max:400,major:40,div:4,radius:88,fontSize:14,needleRadius:126}
@@ -6121,7 +6129,7 @@
       tickFragment.append(tick);
       if(major){
         const lab=document.createElement('span');lab.className="rx7v2-dial-number";
-        lab.textContent=key==="rpm"?String(Math.round(value)):key==="turbo"?String(Math.round(value)):String(Math.round(value));
+        lab.textContent=key==="rpm"?String(Math.round(value)):key==="turbo"?["−1","0","+1"][Math.round(value)]:String(Math.round(value));
         // v0.10.7: the gauge has a 5px border, so size/2 was 5px off the true centre (ticks use 50%/50%). Use the same 50% origin as the ticks.
         lab.style.left=`calc(50% + ${(cfg.radius*Math.sin(rad)).toFixed(2)}px)`;
         lab.style.top=`calc(50% + ${(-cfg.radius*Math.cos(rad)).toFixed(2)}px)`;
@@ -6175,7 +6183,7 @@
     const active=settings.hudStyle==='rx7'&&settings.hudMode==='full';
     rx7Ui.panel.style.display=active?'block':'none';
     if(!active){rx7LastGear=null;return;}
-    rx7Ui.groups.turbo.style.display=settings.showTurbo?'':'none';
+    rx7Ui.groups.turbo.style.display=turboVisible()?'':'none';
     rx7Ui.groups.nitro.style.display=settings.showNitro?'':'none';
     rx7Ui.groups.rpm.style.display=(settings.showRpm||settings.showGear)?'':'none';
     rx7Ui.groups.speed.style.display=(settings.showSpeed||settings.analogOdometerEnabled)?'':'none';
@@ -6198,7 +6206,7 @@
     if(settings.showRpm)rx7Angle(rx7Ui.rpmNeedle,rpm/cap);
     if(settings.showSpeed)rx7Angle(rx7Ui.speedNeedle,(settings.speedUnit==='mph'?kmh/1.609344:kmh)/(settings.speedUnit==='mph'?250:400));
     if(settings.showNitro)rx7Angle(rx7Ui.nitroNeedle,nitro/NITRO_CAPACITY);
-    if(settings.showTurbo)rx7Angle(rx7Ui.turboNeedle,turboDisplay);
+    if(turboVisible())rx7Angle(rx7Ui.turboNeedle,turboDisplay);
     if(settings.showGear)rx7GearUpdate(gear);
   }
 
@@ -6255,7 +6263,7 @@
   // The right dial is one housing but has two completely separate needles.
   civicDrawScale(civicUi.nitroTicks,{cx:706,cy:245,r:65,start:225,end:315,max:100,major:50,minor:10,numberRadius:38,numClass:"civic-mph-num",formatter:v=>v===0?"E":v===100?"F":""});
   // Four major numbers instead of seven tightly stacked ones on the Turbo half-dial.
-  civicDrawScale(civicUi.turboTicks,{cx:817,cy:245,r:67,start:160,end:20,max:3,major:1,minor:.25,numberRadius:38,numClass:"civic-mph-num",formatter:v=>v.toFixed(0)});
+  civicDrawScale(civicUi.turboTicks,{cx:817,cy:245,r:67,start:160,end:20,max:2,major:1,minor:.25,numberRadius:38,numClass:"civic-mph-num",formatter:v=>["−1","0","+1"][v]||""});
   civicRpmScale(9000,7700);
   const civicOdoWheels=[];
   for(let i=0;i<8;i++){
@@ -6433,11 +6441,12 @@
     if(!enabled)return;
     civicUi.rpm.style.display=settings.showRpm?"":"none";
     civicUi.speed.style.display=(settings.showSpeed||settings.showGear||settings.analogOdometerEnabled)?"":"none";
-    civicUi.aux.style.display=(settings.showTurbo||settings.showNitro)?"":"none";
+    civicUi.aux.style.display=(turboVisible()||settings.showNitro)?"":"none";
     civicGet("civic-rpm-needle").style.display=settings.showRpm?"":"none";
     civicGet("civic-speed-needle").style.display=settings.showSpeed?"":"none";
     civicGet("civic-nitro-needle").style.display=settings.showNitro?"":"none";
-    civicGet("civic-turbo-needle").style.display=settings.showTurbo?"":"none";
+    civicGet("civic-turbo-needle").style.display=turboVisible()?"":"none";
+    civicUi.turboTicks.style.display=turboVisible()?"":"none";
     civicGet("civic-odometer").style.display=settings.analogOdometerEnabled?"":"none";
     civicGet("civic-gear").style.display=settings.showGear?"":"none";
     civicGet("civic-shift-lights").style.display=settings.showShift?"":"none";
@@ -6685,9 +6694,9 @@
   // geometry and asymmetric needle smoothing from v0.9.34. Place the short
   // redline ENTIRELY between 2.5 and 3.0, without extending past the 3.0 tick.
   // Simulated engine load, NOT actual turbo boost/PSI.
-  analogDialScale(analogUi.turboTicks,89,236,61,3,0.5,0.1,v=>v===0?"0":v.toFixed(1),TURBO_SWEEP);
-  const turboRedStart=A_START+TURBO_SWEEP*(2.65/3);
-  const turboRedEnd=A_START+TURBO_SWEEP*(2.95/3);
+  analogDialScale(analogUi.turboTicks,89,236,61,2,0.5,0.1,v=>v===1?"0":v>1?`+${v-1}`:`−${1-v}`,TURBO_SWEEP);
+  const turboRedStart=A_START+TURBO_SWEEP*.9;
+  const turboRedEnd=A_START+TURBO_SWEEP*.99;
   analogUi.turboRed.setAttribute("d",analogArc(89,236,62,turboRedStart,turboRedEnd));
   function analogScaleForRpm(max,redline){
     if(analogLastRpmMax===max&&analogLastRpmRedline===redline)return;
@@ -6782,7 +6791,7 @@
     const active=(settings.hudStyle==="analog"||settings.hudStyle==="corolla")&&settings.hudMode==="full";
     analogUi.panel.classList.toggle("analog-hide",!active);
     const vis=(id,v)=>aget(id).classList.toggle("analog-hide",!v);
-    vis("analog-turbo-face",settings.showTurbo);
+    vis("analog-turbo-face",turboVisible());
     vis("analog-rpm-face",settings.showRpm);
     vis("analog-nitro",settings.showRpm&&settings.showNitro);
     vis("analog-shift",settings.showRpm&&settings.showShift);
@@ -7047,7 +7056,7 @@
     setHtml(audUi.speedScale, audDialMarkup({...AUD_BIG,fs:25,start:-135,sweep:270,majorCount:10,minorPer:unit==='mph'?5:4,label:i=>String(i*(unit==='mph'?25:40)),redFrom:null}));
     audUi.speedUnit.textContent=unit==='mph'?'MPH':'KM/H';
   }
-  setHtml(audUi.turboScale, audDialMarkup({...AUD_SML,fs:15,start:-120,sweep:240,majorCount:3,minorPer:2,label:i=>String(i),redFrom:null}));
+  setHtml(audUi.turboScale, audDialMarkup({...AUD_SML,fs:15,start:-120,sweep:240,majorCount:2,minorPer:2,label:i=>["−1","0","+1"][i],redFrom:null}));
   setHtml(audUi.nitroScale, audDialMarkup({...AUD_SML,fs:15,start:-120,sweep:240,majorCount:2,minorPer:4,label:i=>['E','½','F'][i],redFrom:null}));
   audRpmScale(9000,7700);audSpeedScale();
   const audRotCache=new WeakMap();
@@ -7061,7 +7070,7 @@
     if(settings.showRpm)audRot(audUi.rpmNeedle,rpm/(cap*1000),-135,135,200,200);
     if(settings.showSpeed){const mph=settings.speedUnit==='mph';audRot(audUi.speedNeedle,(mph?kmh/1.609344:kmh)/(mph?250:400),-135,135,200,200);}
     if(settings.showNitro)audRot(audUi.nitroNeedle,nitro/NITRO_CAPACITY,-120,120,58,58);
-    if(settings.showTurbo)audRot(audUi.turboNeedle,turboDisplay,-120,120,58,58);
+    if(turboVisible())audRot(audUi.turboNeedle,turboDisplay,-120,120,58,58);
     if(settings.showGear&&audUi.gear.textContent!==String(gear))audUi.gear.textContent=String(gear);
   }
   function audVisibility(){
@@ -7071,8 +7080,8 @@
     const show=(el,on)=>{el.style.display=on?'':'none';};
     show(audUi.rpm,settings.showRpm||settings.showGear);
     show(audUi.speed,settings.showSpeed||settings.analogOdometerEnabled);
-    show(audUi.pair,settings.showTurbo||settings.showNitro);
-    show(audGet('aud-turbo-group'),settings.showTurbo);show(audGet('aud-nitro-group'),settings.showNitro);
+    show(audUi.pair,turboVisible()||settings.showNitro);
+    show(audGet('aud-turbo-group'),turboVisible());show(audGet('aud-nitro-group'),settings.showNitro);
     show(audUi.rpmNeedle,settings.showRpm);show(audUi.speedNeedle,settings.showSpeed);
     show(audUi.rpmScale,settings.showRpm);show(audUi.speedScale,settings.showSpeed);
     show(audUi.gear.parentNode,settings.showGear);show(audUi.odo.parentNode,settings.analogOdometerEnabled);
@@ -7130,7 +7139,7 @@
     nisUi.speedUnit.textContent=unit==='mph'?'MPH':'KM/H';
   }
   setHtml(nisUi.nitroScale, nisDialMarkup({...NIS_NIT,fs:19,start:38,sweep:104,majorCount:2,minorPer:4,label:i=>['F','½','E'][i],redFrom:null}));
-  setHtml(nisUi.turboScale, nisDialMarkup({...NIS_TRB,fs:19,start:218,sweep:104,majorCount:3,minorPer:4,label:i=>String(i),redFrom:null}));
+  setHtml(nisUi.turboScale, nisDialMarkup({...NIS_TRB,fs:19,start:218,sweep:104,majorCount:2,minorPer:4,label:i=>["−1","0","+1"][i],redFrom:null}));
   nisRpmScale(9000,7700);nisSpeedScale();
   const nisRotCache=new WeakMap();
   function nisRot(node,frac,a,b,cx,cy){
@@ -7143,7 +7152,7 @@
     if(settings.showRpm)nisRot(nisUi.rpmNeedle,rpm/(cap*1000),-128,128,158,158);
     if(settings.showSpeed){const mph=settings.speedUnit==='mph';nisRot(nisUi.speedNeedle,(mph?kmh/1.609344:kmh)/(mph?250:400),-128,128,140,140);}
     if(settings.showNitro)nisRot(nisUi.nitroNeedle,nitro/NITRO_CAPACITY,142,38,60,112);
-    if(settings.showTurbo)nisRot(nisUi.turboNeedle,turboDisplay,218,322,220,112);
+    if(turboVisible())nisRot(nisUi.turboNeedle,turboDisplay,218,322,220,112);
     if(settings.showGear&&nisUi.gear.textContent!==String(gear))nisUi.gear.textContent=String(gear);
   }
   function nisVisibility(){
@@ -7155,8 +7164,8 @@
     show(nisUi.rpmDial,settings.showRpm);show(nisUi.rpmNeedle,settings.showRpm);show(nisUi.badge,settings.showRpm);
     show(nisUi.speed,settings.showSpeed||settings.analogOdometerEnabled);
     show(nisUi.speedNeedle,settings.showSpeed);show(nisUi.speedScale,settings.showSpeed);show(nisUi.speedUnit,settings.showSpeed);
-    show(nisUi.dual,settings.showTurbo||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
-    show(nisUi.turboGrp,settings.showTurbo);show(nisUi.nitroGrp,settings.showNitro);
+    show(nisUi.dual,turboVisible()||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
+    show(nisUi.turboGrp,turboVisible());show(nisUi.nitroGrp,settings.showNitro);
     show(nisUi.gear.parentNode,settings.showGear);show(nisUi.odo.parentNode,settings.analogOdometerEnabled);
     show(nisUi.shift,settings.showShift);
     show(nisUi.warnings,settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon));
@@ -7239,7 +7248,7 @@
     setHtml(epUi.speedInner, epInner({cx:196,cy:196,rIn:102,majLen:9,minLen:4.5,rNum:78,fs:12.5,start:-128,sweep:256,items}));
     epUi.speedUnit.textContent=mph?'MPH':'KM/H';epUi.speedUnit2.textContent=mph?'km/h':'mph';
   }
-  setHtml(epUi.turboScale, epDial({...EP_SUB,cx:178,cy:90,majorCount:3,minorPer:4,midEvery:2,label:i=>String(i),redFrom:.84,rBand:65,bandW:3.4,arc:true}));
+  setHtml(epUi.turboScale, epDial({...EP_SUB,cx:178,cy:90,majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84,rBand:65,bandW:3.4,arc:true}));
   setHtml(epUi.nitroScale, epDial({...EP_SUB,cx:178,cy:212,majorCount:2,minorPer:4,midEvery:2,label:i=>['E','½','F'][i],redFrom:null,arc:true}));
   epRpmScale(9000,7700);epSpeedScale();
   const epRotCache=new WeakMap();
@@ -7253,7 +7262,7 @@
     if(settings.showRpm)epRot(epUi.rpmNeedle,rpm/(cap*1000),-134,98,156,156);
     if(settings.showSpeed){const mph=settings.speedUnit==='mph';epRot(epUi.speedNeedle,(mph?kmh/1.609344:kmh)/(mph?250:400),-128,128,196,196);}
     if(settings.showNitro)epRot(epUi.nitroNeedle,nitro/NITRO_CAPACITY,205,310,178,212);
-    if(settings.showTurbo)epRot(epUi.turboNeedle,turboDisplay,205,310,178,90);
+    if(turboVisible())epRot(epUi.turboNeedle,turboDisplay,205,310,178,90);
     if(settings.showGear&&epUi.gear.textContent!==String(gear))epUi.gear.textContent=String(gear);
     epUi.vtec.classList.toggle('is-on',!!civicVtecActive);
   }
@@ -7266,9 +7275,9 @@
     show(epUi.rpmDial,settings.showRpm);show(epUi.rpmNeedle,settings.showRpm);show(epUi.vtec,settings.showRpm);
     show(epUi.speed,settings.showSpeed||settings.analogOdometerEnabled);
     show(epUi.speedDial,settings.showSpeed);show(epUi.speedNeedle,settings.showSpeed);
-    show(epUi.dual,settings.showTurbo||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
-    show(epUi.dualFace,settings.showTurbo||settings.showNitro);
-    show(epUi.turboGrp,settings.showTurbo);show(epUi.nitroGrp,settings.showNitro);
+    show(epUi.dual,turboVisible()||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
+    show(epUi.dualFace,turboVisible()||settings.showNitro);
+    show(epUi.turboGrp,turboVisible());show(epUi.nitroGrp,settings.showNitro);
     show(epUi.gear.parentNode,settings.showGear);show(epUi.odo.parentNode,settings.analogOdometerEnabled);
     show(epUi.shift,settings.showShift);
     show(epUi.warnings,settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon));
@@ -7344,7 +7353,7 @@
     setHtml(rlUi.speedScale, rlDial({...RL_SPD,fs:23,majorCount:10,minorPer:mph?5:4,midEvery:mph?0:2,label:i=>String(Math.round(i*(mph?25:40)))}));
     rlUi.speedUnit.textContent=mph?'MPH':'KM/H';
   }
-  setHtml(rlUi.turboScale, rlDial({...RL_SUB,majorCount:3,minorPer:4,midEvery:2,label:i=>String(i),redFrom:.84}));
+  setHtml(rlUi.turboScale, rlDial({...RL_SUB,majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84}));
   setHtml(rlUi.nitroScale, rlDial({...RL_SUB,majorCount:2,minorPer:4,midEvery:2,label:i=>['E','½','F'][i],redFrom:null}));
   rlRpmScale(9000,7700);rlSpeedScale();
   const rlRotCache=new WeakMap();
@@ -7358,7 +7367,7 @@
     if(settings.showRpm)rlRot(rlUi.rpmNeedle,rpm/(cap*1000),-130,130,176,176);
     if(settings.showSpeed){const mph=settings.speedUnit==='mph';rlRot(rlUi.speedNeedle,(mph?kmh/1.609344:kmh)/(mph?250:400),-130,130,176,176);}
     if(settings.showNitro)rlRot(rlUi.nitroNeedle,nitro/NITRO_CAPACITY,-90,90,94,74);
-    if(settings.showTurbo)rlRot(rlUi.turboNeedle,turboDisplay,-90,90,94,74);
+    if(turboVisible())rlRot(rlUi.turboNeedle,turboDisplay,-90,90,94,74);
     if(settings.showGear&&rlUi.gear.textContent!==String(gear))rlUi.gear.textContent=String(gear);
   }
   function rlVisibility(){
@@ -7370,8 +7379,8 @@
     show(rlUi.rpmDial,settings.showRpm);show(rlUi.rpmNeedle,settings.showRpm);
     show(rlUi.speed,settings.showSpeed||settings.analogOdometerEnabled);
     show(rlUi.speedDial,settings.showSpeed);show(rlUi.speedNeedle,settings.showSpeed);
-    show(rlUi.dual,settings.showTurbo||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
-    show(rlUi.turboGrp,settings.showTurbo);show(rlUi.nitroGrp,settings.showNitro);
+    show(rlUi.dual,turboVisible()||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
+    show(rlUi.turboGrp,turboVisible());show(rlUi.nitroGrp,settings.showNitro);
     show(rlUi.gear.parentNode,settings.showGear);show(rlUi.odo.parentNode,settings.analogOdometerEnabled);
     show(rlUi.shift,settings.showShift);
     show(rlUi.warnings,settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon));
@@ -7423,7 +7432,7 @@
     sxUi.speedUnit.textContent=mph?'MPH':'KM/H';
     sxUi.dunit.textContent=mph?'mph':'km/h';
   }
-  setHtml(sxUi.turboScale, sxDial({...SX_SUB,majorCount:3,minorPer:4,midEvery:2,label:i=>String(i),redFrom:.84}));
+  setHtml(sxUi.turboScale, sxDial({...SX_SUB,majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84}));
   let sxNitroLit=-1;
   sxRpmScale(9000,7700);sxSpeedScale();
   const sxRotCache=new WeakMap();
@@ -7441,7 +7450,7 @@
       const txt=String(Math.max(0,Math.round(shown)));if(sxUi.dval.textContent!==txt)sxUi.dval.textContent=txt;
     }
     if(settings.showNitro){const n=Math.round(clamp(nitro/NITRO_CAPACITY,0,1)*SX_NB);if(n!==sxNitroLit){sxNitroLit=n;sxUi.nitroBlocks.forEach((el,i)=>el.classList.toggle('on',i<n));}}
-    if(settings.showTurbo)sxRot(sxUi.turboNeedle,turboDisplay,-135,135,52,52);
+    if(turboVisible())sxRot(sxUi.turboNeedle,turboDisplay,-135,135,52,52);
     if(settings.showGear&&sxUi.gear.textContent!==String(gear))sxUi.gear.textContent=String(gear);
   }
   function sxVisibility(){
@@ -7454,8 +7463,8 @@
     sxUi.dspeed.style.visibility=settings.showSpeed?'':'hidden';
     show(sxUi.speed,settings.showSpeed||settings.analogOdometerEnabled);
     show(sxUi.speedDial,settings.showSpeed);show(sxUi.speedNeedle,settings.showSpeed);
-    show(sxUi.dual,settings.showTurbo||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
-    show(sxUi.turboGrp,settings.showTurbo);show(sxUi.nitroGrp,settings.showNitro);
+    show(sxUi.dual,turboVisible()||settings.showNitro||(settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon)));
+    show(sxUi.turboGrp,turboVisible());show(sxUi.nitroGrp,settings.showNitro);
     show(sxUi.gear.parentNode,settings.showGear);show(sxUi.odo.parentNode,settings.analogOdometerEnabled);
     show(sxUi.shift,settings.showShift);
     show(sxUi.warnings,settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon));
@@ -7565,8 +7574,8 @@
     show(s2kUi.lcd,settings.showSpeed||settings.showGear);
     show(s2kUi.spdGrp,settings.showSpeed);show(s2kUi.unit,settings.showSpeed);show(s2kUi.gearGrp,settings.showGear);
     show(s2kUi.odoBox,settings.analogOdometerEnabled);
-    show(s2kUi.dual,settings.showTurbo||settings.showNitro||icons);
-    show(s2kUi.tempGrp,settings.showTurbo);show(s2kUi.nitroGrp,settings.showNitro);
+    show(s2kUi.dual,turboVisible()||settings.showNitro||icons);
+    show(s2kUi.tempGrp,turboVisible());show(s2kUi.nitroGrp,settings.showNitro);
     show(s2kUi.warnings,icons);
     s2kUi.icons.tyre.style.display=settings.showTyreIcon?'':'none';
     s2kUi.icons.engine.style.display=settings.showEngineIcon?'':'none';
@@ -7964,6 +7973,8 @@
   }
   const speedFxWatchdog=setInterval(()=>{
     syncStandaloneVisibility();
+    officialLights.refresh();
+    if(officialBoost!==null&&performance.now()-lastSpeedFxFeedAt>2500){officialBoost=null;updateTurbo(performance.now());applyVisibility();}
     ssUpdateStatus();
     if(speedFx.classList.contains("active")) updateSpeedSensation();
     if(vigOn) updateVignette(); // feed stopped / paused / preview ended while the vignette is on -> update it
@@ -7972,6 +7983,7 @@
     cgUpdateVisibility();       // v0.11.4 cigarette: same rule
   },450);
   (document.documentElement || document.body).append(speedFxHost, host, statusHost, pedalsHost, limpHost, menuHost);
+  const officialLights=globalThis.FrontvexOfficialTelemetry.mount({hud,host,statusHost,pedalsHost,limpHost,settings:()=>settings,defaultLayout:style=>Object.keys(DEFAULTS).filter(k=>k.startsWith(style)&&/(?:Turbo|Rpm|Speed|Nitro|Frame|Gear|Status|Shift|Odo|Icon)(?:Offset[XY]|SizePct|ScalePct)$/.test(k)).every(k=>settings[k]===DEFAULTS[k])});
   mget("speedSensationPreview").addEventListener("click",()=>{
     speedFxPreviewUntil=performance.now()+5000;
     updateSpeedSensation(340);
@@ -9279,29 +9291,26 @@
   // maximum or minimum). This is visual telemetry, not measured boost/PSI.
   // All three HUD skins share this state and no extra animation timers run.
   function updateTurbo(now) {
-    const elapsed = lastTurboRenderAt ? clamp(now-lastTurboRenderAt,0,1000) : 0;
-    lastTurboRenderAt = now;
-    const target=clamp(Number.isFinite(turboTarget)?turboTarget:0,0,1);
-    const delta=target-turboDisplay;
-    if(delta!==0){
-      const travel=elapsed/Math.max(1,delta>0?settings.turboResponseMs:settings.turboReleaseMs);
-      turboDisplay += Math.sign(delta)*Math.min(Math.abs(delta),travel);
-      turboDisplay=clamp(turboDisplay,0,1);
-    }
-    if(target===0 && turboDisplay<.00001)turboDisplay=0;
-    const displayTenths=Math.round(turboDisplay*30);
-    const displayText=(displayTenths/10).toFixed(1);
-    // Keep the original internal percentage cache for efficient DOM updates.
-    const pct=Math.round(100*turboDisplay);
+    const b=officialBoost;
+    turboDisplay=b===null?.5:(b+1)/2;
+    const displayText=b===null?'—':`${b>0?'+':''}${b.toFixed(2)}`;
+    const pct=b===null?null:Math.round(b*1000);
     if(pct!==turboLastPct || ui.turboPct.textContent!==displayText){
       turboLastPct=pct;
-      ui.turboFill.style.transform=`scaleX(${turboDisplay.toFixed(4)})`;
+      ui.turboFill.style.width=`${Math.abs(b??0)*50}%`;
+      ui.turboFill.style.marginLeft=`${b!==null&&b<0?50+b*50:50}%`;
+      ui.turboFill.style.transform='none';
+      ui.turboFill.style.background=b!==null&&b<0?'#779cde':'';
       setText(ui.turboPct,displayText);
     }
-    if(settings.hudStyle==="civic")civicRotate(civicUi.turboNeedle,160-140*clamp(turboDisplay,0,1),817,245);
+    if(settings.hudStyle==="civic")civicRotate(civicUi.turboNeedle,160-140*turboDisplay,817,245);
     if(["analog","corolla"].includes(settings.hudStyle) && Math.abs(analogLastTurboValue-turboDisplay)>=.0005){
       analogLastTurboValue=turboDisplay;
-      analogNeedle(analogUi.turboNeedle,turboDisplay*3,3,89,236,TURBO_SWEEP);
+      analogNeedle(analogUi.turboNeedle,turboDisplay*2,2,89,236,TURBO_SWEEP);
+    }
+    if(settings.hudStyle==='s2000'){
+      const n=s2kUi.tempBlk.length,mid=n/2;
+      s2kUi.tempBlk.forEach((el,i)=>el.classList.toggle('on',b!==null&&(b<0?i<mid&&i>=mid-Math.round(-b*mid):i>=mid&&i<mid+Math.round(b*(n-mid)))));
     }
   }
   function setText(el, value) {
@@ -9538,7 +9547,7 @@
     ui.tyreIcon.classList.toggle("is-hidden",!settings.showTyreIcon);
     ui.engineIcon.classList.toggle("is-hidden",!settings.showEngineIcon);
     ui.suspIcon.classList.toggle("is-hidden",!settings.showSuspIcon);
-    get("turbo-section").classList.toggle("is-hidden", !settings.showTurbo);
+    get("turbo-section").classList.toggle("is-hidden", !turboVisible());
     get("modern-odometer").classList.toggle("is-hidden", !settings.analogOdometerEnabled || compact || settings.hudStyle!=="modern");
     hbApplyVisibility();
     analogVisibility();
@@ -9552,10 +9561,11 @@
     s2kVisibility();
     ccIg.visibility();ccIm.visibility();
     const anyEnabled = compact ? settings.showGear || settings.showShift || settings.showNitro
-      : settings.showSpeed || settings.showGear || settings.showRpm || settings.showShift || settings.showNitro || (settings.showIcons && (settings.showTyreIcon || settings.showEngineIcon || settings.showSuspIcon||settings.showHandbrakeIcon)) || settings.showTurbo;
+      : settings.showSpeed || settings.showGear || settings.showRpm || settings.showShift || settings.showNitro || (settings.showIcons && (settings.showTyreIcon || settings.showEngineIcon || settings.showSuspIcon||settings.showHandbrakeIcon)) || turboVisible();
     host.style.display = settings.hudEnabled && anyEnabled && received && latest?.state?.driving !== false ? "block" : "none";
     updateStandaloneAppearance();
     updateDamageHud();
+    officialLights.refresh(true);
   }
 
   let hudPicture=null,hudPictureAt=-Infinity;
@@ -10027,8 +10037,11 @@
     catch(error) {item.settings=previous;throw new Error("Profile update failed: "+error.message);}
     return item.name;
   }
-  function applySnapshot(snapshot) {
+  function applySnapshot(snapshot, preserveDevices=false) {
     const validated=normalizeSnapshot(snapshot);
+    if(preserveDevices){
+      for(const key of Object.keys(validated))if(/^(?:alt_phone|phone|laptop)/.test(key)||['menuStyle','hudLightsEnabled','statusHudLightsEnabled','lightsHideInactive','lightsSizePct'].includes(key))validated[key]=settings[key];
+    }
     const legacyDev=validated.phoneDevice==="";   // saved before v0.12.8.22: one set of phone / laptop options only
     const prevDev=settings.phoneDevice,prevOwn=PHONE_DEV_KEYS.map(k=>settings[k]),prevAlt=PHONE_DEV_KEYS.map(k=>settings["alt_"+k]);
     for (const [key,val] of Object.entries(validated)) {
@@ -10174,7 +10187,7 @@
   mget("profileApply").addEventListener("click",async()=>{
     const entry=profileEntry(selectedProfileId);
     if(!entry)return profileMessage("Select a profile first.",true);
-    try {await applySnapshot(entry.settings);profileMessage(`Applied and saved: ${entry.name}.`);}
+    try {await applySnapshot(entry.settings,true);profileMessage(`Applied and saved: ${entry.name}. Phone/Laptop settings preserved.`);}
     catch(err){profileMessage(err.message,true);}
   });
   mget("profileDownload").addEventListener("click",exportSelectedProfile);
@@ -10387,9 +10400,12 @@
   const phoneBaseScale=d=>{const f=phoneFit(d);if(d.dev==="laptop")return phoneCorner()?Math.min(f,.62*innerHeight/d.th,.45*innerWidth/d.tw):f;return phoneCorner()?Math.min(f,PH_CORNER_H*innerHeight/d.bh):f;};
   const phoneFits=()=>{const d=phoneDims();return phoneCorner()?phoneBaseScale(d)>=PH_CORNER_MIN:phoneFit(d)>=(d.dev==="laptop"?LP_MIN_FIT:PH_MIN_FIT);};
   const phoneNum=v=>Math.round(v*10)/10+"px";
+  const deviceCornerAnchors=new Map();
   function phonePosition(d,s){
-    const corner=phoneCorner(),lap=d.dev==="laptop",requested=phoneBaseScale(d)*s.phoneScalePct/100*(lap&&!corner?LP_BASE:1),sc=s.phoneKeepOnScreen?Math.min(requested,Math.max(.01,(innerWidth-10)/(d.tw||d.bw)),Math.max(.01,(innerHeight-10)/(d.th||d.bh))):requested;
-    function bound(tx,ty,lift){if(!s.phoneKeepOnScreen)return {tx,ty};const half=(d.tw||d.bw)*sc/2;return {tx:clamp(tx,5+half-innerWidth/2,innerWidth/2-5-half),ty:clamp(ty,5-innerHeight+(d.bh+lift)*sc,lift*sc-5)};}
+    const corner=phoneCorner(),lap=d.dev==="laptop",requested=phoneBaseScale(d)*s.phoneScalePct/100*(lap&&!corner?LP_BASE:1),
+      extentH=(d.th||d.bh)+(corner?0:lap?d.lift0:PH_LIFT),
+      sc=s.phoneKeepOnScreen?Math.max(.01,Math.min(requested,(innerWidth-10)/(d.tw||d.bw),(innerHeight-10)/extentH)):Math.max(.01,requested);
+    function bound(tx,ty,lift){if(!s.phoneKeepOnScreen)return {tx,ty};const half=(d.tw||d.bw)*sc/2;const minX=5+half-innerWidth/2,maxX=innerWidth/2-5-half;const minY=5-innerHeight+(d.bh+lift)*sc,maxY=lap?(lift-d.ext)*sc-5:lift*sc-5;return {tx:minX>maxX?0:clamp(tx,minX,maxX),ty:minY>maxY?(minY+maxY)/2:clamp(ty,minY,maxY)};}
     if(!corner){
       phoneBase.tx=0;phoneBase.ty=0;
       if(lap){const L=d.ext+d.lift0;return {corner:false,sc,...bound(s.phoneX,s.phoneY,L),lift:L,off:Math.ceil((d.th+d.lift0)*sc+80)};}
@@ -10397,7 +10413,10 @@
     }
     const pw=(d.tw||d.bw)*sc,ph=(d.th||d.bh)*sc;
     let right=innerWidth-PH_CORNER_M,bottom=innerHeight-PH_CORNER_B;       // right / bottom edge of the phone, in window pixels
-    if(s.phoneCornerAvoid){
+    const anchorKey=JSON.stringify([d.dev,innerWidth,innerHeight,pw,ph,s.phoneCornerAvoid]);
+    const savedAnchor=deviceCornerAnchors.get(d.dev);
+    if(s.phoneCornerAvoid&&savedAnchor?.key===anchorKey){right=savedAnchor.right;bottom=savedAnchor.bottom;}
+    else if(s.phoneCornerAvoid){
       let r=null;try{r=hud.getBoundingClientRect();}catch(_ph){}
       if(r&&r.width>8&&r.height>8){
         const g=PH_CORNER_GAP;
@@ -10407,6 +10426,7 @@
         }
       }
     }
+    deviceCornerAnchors.set(d.dev,{key:anchorKey,right,bottom});
     phoneBase.tx=right-pw/2-innerWidth/2;phoneBase.ty=bottom-innerHeight;
     const cy=s.phoneCornerY;
     return {corner:true,sc,...bound(phoneBase.tx+s.phoneCornerX,phoneBase.ty+cy,lap?d.ext:0),lift:lap?d.ext:0,off:Math.ceil(ph+(innerHeight-bottom-cy)+40)};
@@ -10576,6 +10596,7 @@
   }
   function phoneOnSetting(key){
     if(!phoneReady)return;
+    if(["phonePlacement","phoneCornerAvoid","phoneScalePct","phoneKeepOnScreen"].includes(key))deviceCornerAnchors.delete(settings.phoneDevice);
     if(!phoneApplying&&settings.phoneDesign!=="custom"&&["phoneFrame","phoneMaterial","phoneBodyColor","phoneBezelColor","phoneAccentColor","phoneCase","phoneCutout"].includes(key)){
       phoneApplying=true;try{changeSetting("phoneDesign","custom");}finally{phoneApplying=false;}
     }
@@ -10653,7 +10674,7 @@
     chk("phoneKeepOnScreen","Keep "+d+" within screen");
     chk("phoneSunlight","Day & night sunlight on the "+d+" (follows the game's weather)");
     chk("phoneAnimation",lap?"Opening animation":"Pull-out animation");
-    chk("phoneCornerAvoid","Keep the speedometer visible (the "+d+" sits beside it)");
+    chk("phoneCornerAvoid","Initial corner placement beside the speedometer ("+d+" stays fixed)");
     const rs=mget("phoneReset");if(rs)rs.textContent="Reset "+d+" size / position";
     const gl=menuShadow.querySelector('[data-fv-link="phone"]');if(gl)gl.textContent=D+" appearance, size & position ›";
     swap("phPosHelp",()=>PH_POS_HELP_LAP);swap("phAppHelp",()=>PH_APP_HELP_LAP);swap("phWxNote",o=>o.replace(/\bphone\b/g,"laptop"));
@@ -13604,6 +13625,7 @@ void main(){
     nextEligibleAt = effectiveHz>=60 ? hudNextSlot(now,1000/effectiveHz) : now + (1000/effectiveHz);
     lastPaintAt = now;
     const d = latest;
+    updateTurbo(now);
     if(settings.damageEnabled)updateDamageHud(now);
     const kmh = Number.isFinite(d.speed) ? Math.abs(d.speed) * 3.6 : 0;
     updateSpeedSensation(kmh);
@@ -13645,13 +13667,6 @@ void main(){
       const redStart = Math.max(0, redlinePct-3);
       const redDash = `0 ${redStart} 3 ${Math.max(0,100-redStart-3)}`;
       if (ui.redline.style.strokeDasharray !== redDash) ui.redline.style.strokeDasharray=redDash;
-    }
-    if (settings.showTurbo && settings.hudMode === "full") {
-      const load=Number.isFinite(d.engineLoad) ? clamp(d.engineLoad,0,1) : 0;
-      const startAt=settings.turboStartMode === "custom" ? settings.turboStartRpm : DEFAULT_TURBO_START_RPM;
-      const spool=clamp((rpm-startAt)/400,0,1);
-      turboTarget=load*spool;
-      updateTurbo(now);
     }
     if(rx7Active)rx7Update(rpm,scaleMax,redline,kmh,nitro,gear);
     if(settings.hudStyle==="audi"&&settings.hudMode==="full")audUpdate(rpm,scaleMax,redline,kmh,nitro,gear);
@@ -13704,7 +13719,13 @@ void main(){
     if (event.source !== window || event.origin !== origin) return;
     const m = event.data;
     if (!m || typeof m !== "object") return;
-    if (m.nfsu2 === "feed-ready") {feedReady = true; return;}
+    if (m.nfsu2 === "feed-ready") {if(m.v===1&&Array.isArray(m.feeds)&&m.feeds.includes("car"))feedReady = true; return;}
+    if(m.nfsu2==="car"){
+      const previous=officialBoost!==null;
+      officialBoost=globalThis.FrontvexOfficialTelemetry.boost(m);
+      officialLights.observe(m);
+      if(previous!==(officialBoost!==null))applyVisibility();
+    }
     if(m.nfsu2==="car"){const hadFeed=fvCarFeedGate.active();fvCarFeedGate.observe(m);if(hadFeed!==fvCarFeedGate.active()||m.car!==true)fvContacts.feedChanged();try{fvAdminPin.feed(m);}catch(e){console.warn("[FRONTVEX PIN] Car Feed handler",e?.name||"Error");}}
     const carIdentity=m.nfsu2==='car'?readCarIdentity(m):null;
     if(m.nfsu2==="car"){try{fvRacing.feed(m,carIdentity);}catch(_racingError){/* Isolate Racing. */}try{fvNews.feed(m);}catch(_newsError){/* Isolate News. */}}
@@ -13718,7 +13739,7 @@ void main(){
         odometerLastSampleAt=0;odometerLastSpeedKmh=null;
         if(odometerDirty)void saveOdometer();
         shiftGuide.reset();
-        turboTarget=0;turboDisplay=0;turboLastPct=-1;updateTurbo(performance.now());
+        officialBoost=null;turboDisplay=.5;turboLastPct=-1;updateTurbo(performance.now());
         oldTelemetry=null;impactAlertUntil=0;engineRedSince=0;resetTyreBrakeState();clearIndicators();
         resetImpactFeedbackCounter();
         observedImpactCounter=null;observedImpact=null;
