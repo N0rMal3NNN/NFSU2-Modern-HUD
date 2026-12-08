@@ -15,7 +15,7 @@ This cumulative changelog describes the updates **since the first public GitHub 
 - **Performance Lab:** recorded vehicle and test-condition context, map and race detection, impact/reset information and improved comparisons.
 - **View Feed:** camera and Look Back detection, HUD visibility, rain/wetness, picture alignment and bounded recovery.
 - **Notifications and privacy:** session notification center, race-aware suppression and privacy controls. No new repair history, repair notifications or separate damage HUD; existing Limp Mode remains unchanged.
-- **Validation:** 89 automated tests, 20 AI Chromium fixture checks and 7 full offline integration checks passed for the public candidate. Recorded extended telemetry was confirmed in live gameplay on the preceding private build. A live Schema V3 server report completed successfully on Admin .68 after gateway and JSON hotfixes. The later drift-aware server update was merged; its deployment and live response quality remain unverified. Full public FPS/regression validation remains pending; no new permissions, mobile update, Police Pursuit HUD or Music integration.
+- **Stability & Compatibility:** Improved reliability and telemetry processing. Advanced AI features remain experimental, and full live gameplay and performance validation is ongoing. Drift-aware analysis requires compatible server support and has not yet been validated in live gameplay. No additional browser permissions are required. Mobile Userscript BETA 5 is unchanged.
 
 [Full release notes](RELEASE_NOTES_v0.12.8.26.md) · [Installation & update guide](INSTALLATION.md).
 
