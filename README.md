@@ -4,16 +4,16 @@
 >
 > A special thank you to our friend OBD Gaming for the original idea behind the FRONTVEX in-game phone. Your inspiration helped bring this feature to life!
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.25 for the latest HUD improvements and current online services; offline HUD functions remain available.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.26 for the latest HUD improvements and current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.8.25 — Public BETA.**
+> **Desktop v0.12.8.26 — Public BETA.**
 >
-> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.25.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.26.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.8.25 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.26 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -39,7 +39,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.8.25 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.26 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -64,6 +64,19 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 
 ---
+
+## v0.12.8.26 — Official Telemetry & View Integration
+
+**Public BETA (Chromium) · December 8, 2026**
+
+- **Drag HUD:** dedicated configurable speedometer, launch/run information, reactive shift indicators and Over-Rev Meter; stable Power / Mass display across race start.
+- **My Car and Driving Coach:** official vehicle facts and drift statistics, recorded-session telemetry and improved local report recovery. Additional Advanced AI telemetry requires a compatible server deployment and explicit consent; the existing server contract remains supported.
+- **Performance Lab:** recorded vehicle and test-condition context, map and race detection, impact/reset information and improved comparisons.
+- **View Feed:** camera and Look Back detection, HUD visibility, rain/wetness, picture alignment and bounded recovery.
+- **Notifications and privacy:** session notification center, race-aware suppression and privacy controls. No new repair history, repair notifications or separate damage HUD; existing Limp Mode remains unchanged.
+- **Validation:** 81 automated tests and offline Chromium checks passed. Full live-game and FPS validation remain pending; no new permissions, server deployment, mobile update, Police Pursuit HUD or Music integration.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.26.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.25 — Official Telemetry & HUD Update
 
