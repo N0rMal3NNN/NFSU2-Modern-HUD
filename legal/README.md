@@ -20,3 +20,7 @@ Privacy requests, support and private security reports: [contact@frontvex.com](m
 ## Optional Driving Coach — version 2026-12-01.1
 
 - [Advanced AI Privacy Notice](2026-12-01.1/Advanced-AI-Notice.txt) — separate optional per-request disclosure, prepared for the upcoming public Driving Coach release. Legal and deployment review remains pending. Existing registration policy 2026-11-30.3 and its acceptance receipts remain unchanged.
+
+## Optional Driving Coach — version 2026-12-08.1
+
+- [Advanced AI Intelligence privacy notice](2026-12-08.1/Advanced-AI-Notice.txt) — includes optional same-session vehicle facts, sampled driving summaries, selected corner estimates and opt-in Performance Lab comparison under Schema V3. Legal and deployment review remains pending. Registration policy and acceptance receipts are unchanged.
