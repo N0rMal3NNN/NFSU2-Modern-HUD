@@ -25,7 +25,7 @@ function entry(v){
  // Route ID refers to a locally established comparable route/reference, not a player-entered name.
  const e={id:v.id,at:v.at,car:v.car,route:v.route,race:v.race,goal:v.goal,metrics:m,good:TOPICS.includes(v.good)?v.good:'none',bad:TOPICS.includes(v.bad)?v.bad:'none',summary:safeText(v.summary,24000)};
  if(token(v.runId))e.runId=v.runId;
- if(v.snapshot&&globalThis.FrontvexCoachContractV2?.normalize){const snapshot=globalThis.FrontvexCoachContractV2.normalize(v.snapshot);if(snapshot)e.snapshot=snapshot;}
+ if(v.snapshot&&globalThis.FrontvexCoachContractV2?.normalize){const snapshot=(globalThis.FrontvexCoachContractV3||globalThis.FrontvexCoachContractV2).normalize(v.snapshot);if(snapshot)e.snapshot=snapshot;}
  const a=v.analysis;if(a&&typeof a==='object'){const cleanList=(x,n=30)=>Array.isArray(x)?x.slice(0,n).filter(y=>typeof y==='string').map(y=>y.slice(0,4000)):[];e.analysis={strengths:cleanList(a.strengths),weaknesses:cleanList(a.weaknesses),recommendations:cleanList(a.recommendations),caution:safeText(a.caution,4000),tuning:cleanList(a.tuning),physics:cleanList(a.physics),adaptive:cleanList(a.adaptive)};}
  if(finite(v.elapsed,0,3600))e.elapsed=v.elapsed;
  if(typeof v.physicsKey==='string'&&/^[a-zA-Z0-9_.:-]{1,100}$/.test(v.physicsKey))e.physicsKey=v.physicsKey;

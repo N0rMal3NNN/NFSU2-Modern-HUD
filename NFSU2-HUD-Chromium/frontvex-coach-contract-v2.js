@@ -15,7 +15,22 @@ const one=(v,a)=>a.includes(v);
 function metric(m){if(!keys(m,['distanceM','cornerCount','maxKmh','referenceMatched','wetComparable','cornerDeltaSeconds','nonCornerDeltaSeconds','impacts','zero100Seconds'])||!integer(m.distanceM,50,100000)||!integer(m.cornerCount,0,500)||!finite(m.maxKmh,1,720)||typeof m.referenceMatched!=='boolean'||typeof m.wetComparable!=='boolean')return false;
  if(m.referenceMatched){if(!m.wetComparable||!finite(m.cornerDeltaSeconds,-3600,3600)||!finite(m.nonCornerDeltaSeconds,-3600,3600))return false;}else if(m.wetComparable||Object.hasOwn(m,'cornerDeltaSeconds')||Object.hasOwn(m,'nonCornerDeltaSeconds'))return false;
  return (!Object.hasOwn(m,'impacts')||integer(m.impacts,0,10000))&&(!Object.hasOwn(m,'zero100Seconds')||finite(m.zero100Seconds,.1,300));}
-function context(c,race,m){if(!keys(c,['vehicle','physics','setup','corners','comparison','conditions','cornerProfile'])||!['vehicle','physics','setup','corners','comparison','conditions'].every(k=>Object.hasOwn(c,k)))return false;
+// Optional, bounded same-run game feed context. No identities, positions, timestamps or raw driving samples.
+function officialTelemetry(o){
+ if(!exact(o,['vehicle','drift'])||o.vehicle===null&&o.drift===null)return false;
+ const nullable=(v,a,b)=>v===null||finite(v,a,b),vector=(v,n,a,b)=>Array.isArray(v)&&v.length===n&&v.every(x=>finite(x,a,b));
+ if(o.vehicle!==null){const v=o.vehicle;
+  if(!exact(v,['powerW','massKg','topSpeedMps','drivetrain','rearShare','gears','gearRatios','finalDrive','curve'])||!nullable(v.powerW,0.000001,1e8)||!nullable(v.massKg,1,1e5)||!nullable(v.topSpeedMps,0.000001,1000)||!(v.drivetrain===null||one(v.drivetrain,['FWD','RWD','AWD']))||!nullable(v.rearShare,0,1)||!(v.gears===null||integer(v.gears,1,32))||!(v.gearRatios===null||v.gears!==null&&vector(v.gearRatios,v.gears,0.000001,100))||!(v.finalDrive===null||vector(v.finalDrive,2,0,100)))return false;
+  if(v.curve!==null&&(!exact(v.curve,['rpm','torque'])||!vector(v.curve.rpm,9,0,100000)||!vector(v.curve.torque,9,-100000,100000)||!v.curve.rpm.every((x,i)=>!i||x>v.curve.rpm[i-1])))return false;
+  if(Object.values(v).every(x=>x===null))return false;
+ }
+ if(o.drift!==null){const d=o.drift;if(!exact(d,['mode','count','seconds','distanceM','meanAngleDeg','maxAngleDeg','meanKmh','bankedScore','maxMultiplier'])||!one(d.mode,['original','drift','assisted','event'])||!integer(d.count,1,36000)||!finite(d.seconds,.5,36000)||!finite(d.distanceM,0,1e7)||!finite(d.meanAngleDeg,12,90)||!finite(d.maxAngleDeg,d.meanAngleDeg,90)||!finite(d.meanKmh,15,720)||!(d.bankedScore===null||integer(d.bankedScore,0,Number.MAX_SAFE_INTEGER))||!(d.maxMultiplier===null||integer(d.maxMultiplier,1,5)))return false;
+  if(d.mode!=='event'&&(d.bankedScore!==null||d.maxMultiplier!==null))return false;
+ }return true;
+}
+function forServer(v,supported){if(!v)return null;const context={...v.context};if(supported!==true)delete context.officialTelemetry;return normalize({...v,context});}
+function context(c,race,m){if(!keys(c,['vehicle','physics','setup','corners','comparison','conditions','cornerProfile','officialTelemetry'])||!['vehicle','physics','setup','corners','comparison','conditions'].every(k=>Object.hasOwn(c,k)))return false;
+ if(Object.hasOwn(c,'officialTelemetry')&&(!officialTelemetry(c.officialTelemetry)||(c.officialTelemetry.drift?.mode==='event'&&race!=='drift')||(c.officialTelemetry.drift&&c.officialTelemetry.drift.mode!=='event'&&race!=='roam')))return false;
  if(Object.hasOwn(c,'cornerProfile')){const q=c.cornerProfile;if(!exact(q,['source','counts'])||!one(q.source,['estimated','declared'])||!Array.isArray(q.counts)||q.counts.length!==5||!q.counts.every(x=>integer(x,0,500))||q.counts.reduce((a,b)=>a+b,0)>500)return false;if(q.source==='estimated'&&q.counts.reduce((a,b)=>a+b,0)!==m.cornerCount)return false;}
  if(!one(c.vehicle,MODELS)||!exact(c.physics,['profile','balance','version'])||!one(c.physics.profile,['xyz','original','custom','unknown'])||!one(c.physics.balance,['on','off','unknown'])||c.physics.version!=='2026-11-30.1'||(c.physics.profile!=='xyz'&&c.physics.balance!=='unknown'&&c.physics.balance!=='off'))return false;
  const s=c.setup;if(!exact(s,['confirmed','parts','weight','transmission','dynoStale','dyno']))return false;
@@ -36,5 +51,5 @@ function normalize(v){if(!exact(v,['schema','race','goal','good','bad','metrics'
  const json=JSON.stringify(v);return json.length<=8500?JSON.parse(json):null;}
 // Derived on server; never accept caller-supplied balance multipliers.
 function balanceFacts(v){const c=v.context,p=c.physics;if(p.profile==='custom'||p.profile==='unknown')return {status:'unknown physics',referenceOnly:true};if(p.profile==='original')return {status:['S2000','INTEGRA','IMPREZA','unknown'].includes(c.vehicle)?'original UG2 reference unavailable':'original UG2 reference selected',referenceOnly:true};if(p.balance==='on'&&v.race==='streetx'&&c.vehicle==='COROLLA')return {status:'partial balance data',enginePercent:-8,weightPercent:10,sourceDate:'2026-11-30',referenceOnly:true};return {status:'unknown modifications',referenceOnly:true};}
-Object.defineProperty(globalThis,'FrontvexCoachContractV2',{value:Object.freeze({normalize,balanceFacts,MODELS:Object.freeze(MODELS),PARTS:Object.freeze(PARTS),FIELDS:Object.freeze(FIELDS)}),writable:false,configurable:false});
+Object.defineProperty(globalThis,'FrontvexCoachContractV2',{value:Object.freeze({normalize,balanceFacts,forServer,officialTelemetry,MODELS:Object.freeze(MODELS),PARTS:Object.freeze(PARTS),FIELDS:Object.freeze(FIELDS)}),writable:false,configurable:false});
 })();
