@@ -1,8 +1,21 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.25 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.26 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.26 — Official Telemetry & View Integration
+
+**Public BETA (Chromium) · December 8, 2026**
+
+- **Drag HUD:** dedicated configurable speedometer, launch/run information, reactive shift indicators and Over-Rev Meter; stable Power / Mass display across race start.
+- **My Car and Driving Coach:** official vehicle facts and drift statistics, recorded-session telemetry and improved local report recovery. Additional Advanced AI telemetry requires a compatible server deployment and explicit consent; the existing server contract remains supported.
+- **Performance Lab:** recorded vehicle and test-condition context, map and race detection, impact/reset information and improved comparisons.
+- **View Feed:** camera and Look Back detection, HUD visibility, rain/wetness, picture alignment and bounded recovery.
+- **Notifications and privacy:** session notification center, race-aware suppression and privacy controls. No new repair history, repair notifications or separate damage HUD; existing Limp Mode remains unchanged.
+- **Validation:** 81 automated tests and offline Chromium checks passed. Full live-game and FPS validation remain pending; no new permissions, server deployment, mobile update, Police Pursuit HUD or Music integration.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.26.md) · [Installation & update guide](INSTALLATION.md).
 
 ## v0.12.8.25 — Official Telemetry & HUD Update
 
