@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FRONTVEX NFSU2 Modern HUD",
-  "version": "0.12.8.25",
+  "version": "0.12.8.26",
   "description": "FRONTVEX community gaming companion for NFSU2.xyz. HUD, contacts, driving analysis and racing.",
   "permissions": [
     "storage"
@@ -49,8 +49,14 @@
         "frontvex-coach-comparison.js",
         "frontvex-coach-insights.js",
         "frontvex-coach-contract-v2.js",
+        "frontvex-coach-contract-v3.js",
+        "frontvex-coach-driving-telemetry.js",
         "frontvex-coach-advanced-v2.js",
+        "frontvex-coach-official-session.js",
         "frontvex-coach-ui.js",
+        "frontvex-official-vehicle-info.js",
+        "frontvex-view-context.js",
+        "frontvex-session-context.js",
         "frontvex-mycar.js",
         "frontvex-racing-phase2.js",
         "frontvex-racing.js",
@@ -76,6 +82,7 @@
         "frontvex-world-map.js",
         "frontvex-news.js",
         "frontvex-official-telemetry.js",
+        "frontvex-drag-hud.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -105,5 +112,5 @@
   "background": {
     "service_worker": "frontvex-registry-bg.js"
   },
-  "version_name": "0.12.8.25 Public BETA"
+  "version_name": "0.12.8.26 Public BETA"
 }

@@ -22,6 +22,8 @@ function recorder(){
   if(last&&(p.car!==last.car||p.key!==last.key||p.t<last.t||p.t-last.t>1||dist(p.p,last.p)>Math.max(12,(Math.max(p.speed,last.speed)/3.6+15)*(p.t-last.t)))){status='interrupted';reason='Vehicle, time or position discontinuity';return;}
   if(last&&p.t-last.t<.095)return;
   if(data.length>=MAX_SAMPLES){status='complete';reason='Recording limit reached';return;}
+  // Capture additional fields only at the existing accepted recording rate.
+  if(globalThis.FrontvexCoachDrivingTelemetry)p.detail=globalThis.FrontvexCoachDrivingTelemetry.capture(m);
   data.push(p);last=p;
  },stop(){if(status==='recording')status='complete';return {status,reason,samples:data.slice()};},status(){return {status,reason,count:data.length};}};
 }

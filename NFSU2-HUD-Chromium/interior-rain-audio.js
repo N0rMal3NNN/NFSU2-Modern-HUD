@@ -11,8 +11,9 @@ function target(s,p,now,preview,hidden){
  if(!p||now-p.at>1800)return 0;
  const {c,v}=p,st=c.state||{};
  if(c.car!==true||st.driving===false||st.world===false||st.paused||st.menu||st.photo||st.drone||st.replay||st.skate||st.cutscene||st.autopilot)return 0;
- if(s.cockpit){try{const a=G.cam(v,c);if(!(Math.abs(a.pos[1])<1.2&&a.pos[2]>.25&&a.pos[2]<2&&Math.abs(a.pos[0])<2&&a.forward[0]>.85))return 0;}catch(_){return 0;}}
- const rain=clamp(Number(v.rain)||0,0,1);return rain>.002?clamp(s.volume/100,0,1)*BOOST*(s.dynamic?Math.pow(rain,1.25):1):0;
+ if(globalThis.FrontvexViewContext.special(v)||v.state?.paused||v.state?.menu||v.state?.lookBack||st.lookBack)return 0;
+ if(s.cockpit){try{const mode=globalThis.FrontvexViewContext.cockpit(v,c);if(mode===false)return 0;if(mode===null){const a=G.cam(v,c);if(!(Math.abs(a.pos[1])<1.2&&a.pos[2]>.25&&a.pos[2]<2&&Math.abs(a.pos[0])<2&&a.forward[0]>.85))return 0;}}catch(_){return 0;}}
+ const rain=G.rainValue(v.rain);if(rain===null)return 0;return rain>.002?clamp(s.volume/100,0,1)*BOOST*(s.dynamic?Math.pow(rain,1.25):1):0;
 }
 function mount({settings,storage,feedOwner,status}){
  let ctx=null,gain=null,buffer=null,source=null,pair=null,preview=0,timer=0,owned=false,zeroAt=0,lastGain=-1,closed=false,loading=false,errorMessage="",fileName='',lastStatus='',maxBoost=BOOST,fade={from:0,to:0,at:0,duration:0};
@@ -32,7 +33,7 @@ function mount({settings,storage,feedOwner,status}){
  }
  const valid=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
  function onMessage(e){if(!owned||e.source!==window||e.origin!==location.origin||!e.data)return;const m=e.data;if(m.nfsu2==='car'&&(m.car!==true||m.state?.driving===false||m.state?.paused===true||m.state?.menu)){pair=null;cars.clear();views.clear();return;}
- if(!Number.isSafeInteger(m.frame))return;let a,b;if(m.nfsu2==='view'&&valid(m.view,16)&&valid(m.proj,16)){a=views;b=cars;}else if(m.nfsu2==='car'&&m.car===true&&valid(m.pos,3)&&[m.yaw,m.pitch,m.roll].every(Number.isFinite)){a=cars;b=views;}else return;
+ if(!Number.isSafeInteger(m.frame))return;let a,b;if(m.nfsu2==='view'&&globalThis.FrontvexViewContext.validView(m)){a=views;b=cars;}else if(m.nfsu2==='car'&&m.car===true&&valid(m.pos,3)&&[m.yaw,m.pitch,m.roll].every(Number.isFinite)){a=cars;b=views;}else return;
  a.set(m.frame,m);while(a.size>16)a.delete(a.keys().next().value);const now=performance.now();if(b.has(m.frame)&&(!pair||m.frame>pair.v.frame||now-pair.at>750))pair={c:cars.get(m.frame),v:views.get(m.frame),at:now};}
  function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);}
  function encode(b){const rate=24000,n=Math.max(1,Math.round(b.duration*rate)),channels=Math.min(2,b.numberOfChannels),bytes=new Uint8Array(n*channels*2),dv=new DataView(bytes.buffer);for(let c=0;c<channels;c++){const a=b.getChannelData(c);for(let i=0;i<n;i++){const p=i*b.sampleRate/rate,j=Math.min(a.length-1,Math.floor(p)),f=p-j,x=a[j]*(1-f)+a[Math.min(j+1,a.length-1)]*f;dv.setInt16((i*channels+c)*2,Math.round(clamp(x,-1,1)*32767),true);}}return {rate,n,channels,pcm:b64(bytes)};}

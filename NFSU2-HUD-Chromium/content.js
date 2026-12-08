@@ -1,4 +1,4 @@
-/* FRONTVEX NFSU2 Modern HUD v0.12.8.25 Public BETA — public feature port.
+/* FRONTVEX NFSU2 Modern HUD v0.12.8.26 Public BETA — Advanced AI Intelligence & Official Telemetry. 
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -175,6 +175,7 @@
   const ShiftGuide = window.__nfsu2ShiftGuide;
   if (typeof ShiftGuide !== "function") return;
   const shiftGuide = new ShiftGuide();
+  let dragHUD=null;
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const TYRE_SLIP_STRICTER = 1.2705;   // TYRES lamp requires 10% more slip than v0.11.5 (27.05% above slider)
   const DEFAULT_COLORS = Object.freeze({
@@ -307,7 +308,7 @@
     "phoneSunlight","phoneSunStrength","phoneTheme","phoneWeatherScale","phoneScalePct","phoneKeepOnScreen","phoneX","phoneY","phonePlacement",
     "phoneCornerX","phoneCornerY","phoneCornerAvoid","phoneWallFit","phoneWallDim"];
   const DEFAULTS_BASE = ({
-    hudEnabled: true, hudMode: "full", hudStyle: "modern", autoSpeedometer: false, speedUnit: "kmh", speedDepth: "subtle",
+    dragHudEnabled: true, dragMainVisible: true, dragMainSize: 85, dragMainX: 0, dragMainY: 0, dragMainOpacity: 100, dragInfoVisible: true, dragInfoSize: 100, dragInfoX: 0, dragInfoY: 0, dragInfoOpacity: 100, dragRunVisible: true, dragRunSize: 100, dragRunX: 0, dragRunY: 0, dragRunOpacity: 100, dragBrandVisible: true, dragBrandSize: 100, dragBrandX: 0, dragBrandY: 0, dragBrandOpacity: 100, hudEnabled: true, hudMode: "full", hudStyle: "modern", autoSpeedometer: false, speedUnit: "kmh", speedDepth: "subtle",
     hudPerformanceMode: "balanced", shiftMode: "auto", manualGreenLead: 100,
     shortcutMenu: Hotkeys.DEFAULTS.shortcutMenu, shortcutToggleHud: Hotkeys.DEFAULTS.shortcutToggleHud, shortcutSaveAll: Hotkeys.DEFAULTS.shortcutSaveAll,
     // Whole-HUD offsets in CSS pixels, separately saved for each skin.
@@ -353,7 +354,7 @@
     phoneRender: "2d", phoneRotateMode: "right", phoneRotateKey: "Shift", phoneTheme: "default",
     // v0.11.30 Pin Markers (default OFF)
     mapVersion:"original", mapUpdateRate:30, mapHudEnabled:false, mapHudCustomOnly:false, mapHudHideGameRace:false, mapHudShape:"rounded", mapHudStyle:"modern", mapHudMaterial:"matte", mapHudFrameColor:"#608597", mapHudFrameThickness:2, mapHudFrameOpacity:100, mapHudRoadOpacity:100, mapHudCarbonRoadThickness:100, mapHudCarbonBackground:85, mapHudFrontvexBackground:90, mapShowShopIcons:true, mapShopAnimation:true, mapShopNames:false, mapShopIconSize:100, mapShopMiniSize:100, mapShopPhoneSize:75, mapShopLaptopSize:90, mapShopShadow:true, mapHudArrowColor:"#ecffff", mapHudArrowSize:100, mapHudCompass:false, mapHudStyleRoute:false, mapHudSize:300, mapHudHeight:180, mapHudOpacity:85, mapHudBackground:70, mapHudZoom:6, mapHudFollow:true, mapHudRotate:true, mapHudTitle:false, mapHudLocked:true, mapHudClickThrough:true, mapHudX:24, mapHudY:100, mapShowPersonal:true, mapShowShared:true, mapPinOpacity:100, mapCoordinateScale:1000, mapRotation:0, mapMirrorX:false, mapOffsetX:0, mapOffsetY:0,
-    markersEnabled: false, markersCity: "Bayview", markersMode: "press", markersPolicy: "best", markersRadius: 25, markersHideM: 1000, markersColor: "#FFB020", markersScale: 100, markersEdgeArrows: false,
+    markersEnabled: false, markersAutoCity: true, aiOfficialShare: true, markersCity: "Bayview", markersMode: "press", markersPolicy: "best", markersRadius: 25, markersHideM: 1000, markersColor: "#FFB020", markersScale: 100, markersEdgeArrows: false,
     markersKeyDelete: "nearest", shortcutMarker: "NumpadDecimal", shortcutMarkerDelete: "Ctrl+Alt+NumpadDecimal",
     analogTurboOffsetX: 0, analogTurboOffsetY: 0,
     analogRpmOffsetX: 0, analogRpmOffsetY: 0,
@@ -418,7 +419,7 @@
   const DEFAULTS = Object.freeze({...DEFAULTS_BASE, phoneDevice: "phone", ...Object.fromEntries(PHONE_DEV_KEYS.map(k => ["alt_" + k, DEFAULTS_BASE[k]]))});
   const SHORTCUT_KEYS = Object.keys(Hotkeys.DEFAULTS);
   const allowedPositions = new Set(["bottom-right", "bottom-left", "top-right", "top-left"]);
-  const boolKeys = ["hudLightsEnabled","statusHudLightsEnabled","lightsHideInactive","laptopIconLabels","laptopHomeSnap","laptopHomeGrid","phoneSharpUI","phoneHighContrastMap","mapHudEnabled","mapHudCustomOnly","mapHudHideGameRace","mapHudCompass","mapHudStyleRoute","mapHudFollow","mapHudRotate","mapHudTitle","mapHudLocked","mapHudClickThrough","mapShowPersonal","mapShowShared","mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapMirrorX","interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "odometerFollowCar", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
+  const boolKeys = ["markersAutoCity","aiOfficialShare","dragHudEnabled","dragMainVisible","dragInfoVisible","dragRunVisible","dragBrandVisible","hudLightsEnabled","statusHudLightsEnabled","lightsHideInactive","laptopIconLabels","laptopHomeSnap","laptopHomeGrid","phoneSharpUI","phoneHighContrastMap","mapHudEnabled","mapHudCustomOnly","mapHudHideGameRace","mapHudCompass","mapHudStyleRoute","mapHudFollow","mapHudRotate","mapHudTitle","mapHudLocked","mapHudClickThrough","mapShowPersonal","mapShowShared","mapShowShopIcons","mapShopAnimation","mapShopNames","mapShopShadow","mapMirrorX","interiorRainAudioEnabled","interiorRainAudioDynamic","interiorRainAudioCockpit","interiorRainAudioFade","windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldDynamic","windshieldPersistent","windshieldGradualDrying","windshieldSpeedDrying","windshieldRainEnabled","windshieldRainMerge","windshieldRainTrails","windshieldRainRefraction","windshieldRainDebug","autoSpeedometer","phoneSunlight","phoneCornerAvoid","phoneKeepOnScreen","markersEnabled","markersEdgeArrows","phoneGlare","phoneAnimation","drinkEnabled","drinkPolice","drinkLook","drinkControls","drinkBrake","cigaretteEnabled","cigaretteSmokeEnabled","cigarettePuffEnabled","cigaretteSmokeLean","cigaretteOverHud","helmetEnabled","helmetOverHud","helmetShakeEnabled","gtrHousing","statusHudEnabled","hudEnabled", "showSpeed", "showRpm", "showGear", "showNitro", "showShift", "showIcons", "showTurbo", "showTyreIcon", "showEngineIcon", "showSuspIcon", "showHandbrakeIcon", "damageEnabled", "damageInputCut", "damageImpactIdleReset", "showTelemetryWarnings", "speedSensationEnabled", "speedSensationFogEnabled", "impactFeedbackEnabled", "pedalsEnabled", "impactFeedbackIgnoreReducedMotion", "impactFeedbackFlash", "impactFeedbackShake", "analogOdometerEnabled", "odometerFollowCar", "analogDepthEnabled", "windshieldEnabled", "windshieldReflEnabled", "windshieldDustEnabled", "windshieldWiperEnabled", "windshieldSunEnabled", "windshieldImpactFlip"];
   const WSH_RAIN_RANGES={interiorRainAudioVolume:[0,100],windshieldDryingSpeed:[25,200],windshieldRainIntensity:[0,150],windshieldRainSize:[40,200],windshieldRainOpacity:[0,100],windshieldRainFlow:[0,250],windshieldRainLife:[25,200],windshieldRainMargin:[0,20],windshieldRainFps:[15,60],windshieldRainSearch:[1,13]};
   const WSH_PCT_KEYS = ["windshieldReflPct","windshieldDustPct","windshieldWiperPct","windshieldSunPct","windshieldCracksPct","windshieldLimpPct","windshieldClearZonePct"];
   const WSH_KEYS = ["windshieldImpactCracksEnabled","windshieldLimpGlassEnabled","windshieldEnabled","windshieldReflEnabled","windshieldDustEnabled","windshieldWiperEnabled","windshieldSunEnabled",...WSH_PCT_KEYS,"windshieldHitDv","windshieldFadeSeconds","windshieldSunColor"];
@@ -704,6 +705,10 @@
   const dirtyKeys = new Set();
 
   function normalize(key, val) {
+    if(/^drag(Main|Info|Run|Brand)(Size|X|Y|Opacity)$/.test(key)){
+      const [lo,hi]=key.endsWith('Size')?[50,150]:key.endsWith('Opacity')?[0,100]:[-2000,2000];
+      return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),lo,hi):DEFAULTS[key];
+    }
     if (key === "lightsSizePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),50,150) : 100;
     if (key.startsWith("alt_")) return normalize(key.slice(4), val);   // the other device's copy follows the same rules
     if (key === "phoneDevice") return val === "laptop" ? "laptop" : "phone";
@@ -4515,7 +4520,7 @@
       <fieldset id="markersSettings"><legend>Pin Markers — Map &amp; Pins</legend>
         <div id="worldMapPhone"></div>
         <label class="line"><input type="checkbox" id="markersEnabled"> Pin Markers ON/OFF</label>
-        <label for="markersCity" class="mk-lab">Current city (manual selection)</label><select id="markersCity"><option>Bayview</option><option>Rockport</option><option>Palmont</option></select><div class="help">The feed does not identify the city. Select the city when changing maps; only its pins are shown and recorded.</div>
+        <label><input type="checkbox" id="markersAutoCity"> Automatic map detection (Official Car Feed)</label><div class="help" id="officialMapStatus">Waiting for Official Car Feed</div><label for="markersCity" class="mk-lab">Manual city / fallback</label><select id="markersCity"><option>Bayview</option><option>Rockport</option><option>Palmont</option></select><div class="help">Automatic mode uses the official map. Manual city remains saved as a fallback; unsupported maps do not use Bayview pins.</div>
         <div class="help">Press the pin key while driving to plant a pin that keeps a speed record. The pin is drawn over the game: a softly rounded label with the speed, and a thin line down to the spot. Pins stay saved on this computer. Default OFF.</div>
         <button id="markerDrop" type="button" class="mk-btn mk-btn0">Plant a pin here</button><div class="help" id="markerDropShortcut">Shortcut: Numpad . (while driving, menu closed)</div>
         <div class="three"><button id="markerDelLast" type="button">Delete last</button><button id="markerDelNear" type="button">Delete nearest</button><button id="markerDelAll" type="button">Delete all</button></div>
@@ -4663,6 +4668,10 @@
         <div class="speed-depth-demo" id="depthDemo" data-depth="subtle"><span class="demo-speed">185</span></div>
         <div class="help">Live preview above. Light CSS-only depth; no game physics change.</div>
         </div>
+      </fieldset>
+      <fieldset><legend>Drag Race HUD</legend>
+        <label class="line"><input type="checkbox" id="dragHudEnabled"> Dedicated FRONTVEX Drag HUD</label>
+        <div class="help">Automatically shows in Drag Race and countdown. Uses the main HUD update rate. Shift and launch guidance are estimates, not game ratings. RPM colors appear only in the current zone; no future target RPM or colored zones. Over-rev meter charges above redline and gradually drains below redline (5-second visual scale), not engine damage or a blow threshold. Turn off to use the original behavior.</div><div class="help">Independent controls for every Drag HUD panel. Negative X/Y moves left/up; positive moves right/down. Positions are clamped to the screen. Changes are saved with SAVE ALL.</div><details><summary>Drag Speedometer</summary><label class="line"><input type="checkbox" id="dragMainVisible"> Show Drag Speedometer</label><div class="space"><label for="dragMainSize">Size</label><span class="value" id="dragMainSizeValue"></span></div><input type="range" id="dragMainSize" min="50" max="150" step="5"><div class="space"><label for="dragMainX">X (left / right)</label><span class="value" id="dragMainXValue"></span></div><input type="range" id="dragMainX" min="-2000" max="2000" step="1"><label for="dragMainXNumber">Precise X (px)</label><input type="number" id="dragMainXNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragMainY">Y (up / down)</label><span class="value" id="dragMainYValue"></span></div><input type="range" id="dragMainY" min="-2000" max="2000" step="1"><label for="dragMainYNumber">Precise Y (px)</label><input type="number" id="dragMainYNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragMainOpacity">Visibility / Opacity</label><span class="value" id="dragMainOpacityValue"></span></div><input type="range" id="dragMainOpacity" min="0" max="100" step="5"><button type="button" id="dragMainReset">Reset Drag Speedometer</button></details><details><summary>Drag Info</summary><label class="line"><input type="checkbox" id="dragInfoVisible"> Show Drag Info</label><div class="space"><label for="dragInfoSize">Size</label><span class="value" id="dragInfoSizeValue"></span></div><input type="range" id="dragInfoSize" min="50" max="150" step="5"><div class="space"><label for="dragInfoX">X (left / right)</label><span class="value" id="dragInfoXValue"></span></div><input type="range" id="dragInfoX" min="-2000" max="2000" step="1"><label for="dragInfoXNumber">Precise X (px)</label><input type="number" id="dragInfoXNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragInfoY">Y (up / down)</label><span class="value" id="dragInfoYValue"></span></div><input type="range" id="dragInfoY" min="-2000" max="2000" step="1"><label for="dragInfoYNumber">Precise Y (px)</label><input type="number" id="dragInfoYNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragInfoOpacity">Visibility / Opacity</label><span class="value" id="dragInfoOpacityValue"></span></div><input type="range" id="dragInfoOpacity" min="0" max="100" step="5"><button type="button" id="dragInfoReset">Reset Drag Info</button></details><details><summary>Run Info</summary><label class="line"><input type="checkbox" id="dragRunVisible"> Show Run Info</label><div class="space"><label for="dragRunSize">Size</label><span class="value" id="dragRunSizeValue"></span></div><input type="range" id="dragRunSize" min="50" max="150" step="5"><div class="space"><label for="dragRunX">X (left / right)</label><span class="value" id="dragRunXValue"></span></div><input type="range" id="dragRunX" min="-2000" max="2000" step="1"><label for="dragRunXNumber">Precise X (px)</label><input type="number" id="dragRunXNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragRunY">Y (up / down)</label><span class="value" id="dragRunYValue"></span></div><input type="range" id="dragRunY" min="-2000" max="2000" step="1"><label for="dragRunYNumber">Precise Y (px)</label><input type="number" id="dragRunYNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragRunOpacity">Visibility / Opacity</label><span class="value" id="dragRunOpacityValue"></span></div><input type="range" id="dragRunOpacity" min="0" max="100" step="5"><button type="button" id="dragRunReset">Reset Run Info</button></details><details><summary>FRONTVEX Header</summary><label class="line"><input type="checkbox" id="dragBrandVisible"> Show FRONTVEX Header</label><div class="space"><label for="dragBrandSize">Size</label><span class="value" id="dragBrandSizeValue"></span></div><input type="range" id="dragBrandSize" min="50" max="150" step="5"><div class="space"><label for="dragBrandX">X (left / right)</label><span class="value" id="dragBrandXValue"></span></div><input type="range" id="dragBrandX" min="-2000" max="2000" step="1"><label for="dragBrandXNumber">Precise X (px)</label><input type="number" id="dragBrandXNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragBrandY">Y (up / down)</label><span class="value" id="dragBrandYValue"></span></div><input type="range" id="dragBrandY" min="-2000" max="2000" step="1"><label for="dragBrandYNumber">Precise Y (px)</label><input type="number" id="dragBrandYNumber" min="-2000" max="2000" step="1"><div class="space"><label for="dragBrandOpacity">Visibility / Opacity</label><span class="value" id="dragBrandOpacityValue"></span></div><input type="range" id="dragBrandOpacity" min="0" max="100" step="5"><button type="button" id="dragBrandReset">Reset FRONTVEX Header</button></details>
       </fieldset>
       <fieldset><legend>Position / Size / Transparency</legend>
         <label for="hudPosition">HUD Position</label>
@@ -5068,7 +5077,7 @@
         <div class="help">Default: 60 seconds (1 minute). Only qualifying, separate collisions restart the inactivity timer. Small bumps and suspension motion do not count. An already active LIMP MODE runs until repair; the inactivity reset applies only to impact progress BEFORE damage.</div>
         <div class="space"><label for="damageMinImpact">Minimum collision severity</label><span id="damageMinImpactValue" class="value">5.0 m/s</span></div>
         <input id="damageMinImpact" type="range" min="2" max="12" step="0.5">
-        <div class="help" id="damageStatus">Damage system is OFF.</div>
+        <div class="help" id="damageStatus">Damage system is OFF.</div><div class="help" id="officialDamageStatus">Official Crash Damage: waiting for feed</div><div class="help" id="officialRaceStatus">Official race: waiting for feed</div><div class="help" id="officialViewStatus" aria-live="polite">Official view: waiting for feed</div>
         <button type="button" id="damageReset" style="width:100%">Reset simulated vehicle damage</button>
       </fieldset>
       <fieldset><legend>Telemetry warnings — real read-only game data</legend>
@@ -5178,7 +5187,7 @@
                     <button type="button" class="fv-app" data-app="news" aria-label="FRONTVEX News" title="FRONTVEX News"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><span class="fv-name">News</span></button>
                     <button type="button" class="fv-app" data-app="updates" aria-label="Software Update" title="Software Update"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="fv-notification-badge" hidden aria-hidden="true">!</span></span><span class="fv-name">Updates</span></button>
                     <button type="button" class="fv-app" data-app="phone" aria-label="Phone" title="Phone"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg></span><span class="fv-name">Phone</span></button>
-                    <button type="button" class="fv-app" data-app="sounds" aria-label="Sounds" title="Sounds"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><span class="fv-name">Sounds</span></button>
+                    <button type="button" class="fv-app" data-app="sounds" aria-label="Sounds &amp; Notifications" title="Sounds &amp; Notifications"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><span class="fv-name">Notifications</span></button>
                     <button type="button" class="fv-app" data-app="characters" aria-label="3D Characters" title="3D Characters"><span class="fv-ico" style="--c1:#95a9f6;--c2:#5152a3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3M8 21v-3m8 3v-3"/></svg></span><span class="fv-name">3D Characters</span></button>
                     <button type="button" class="fv-app" data-app="resources" aria-label="Resources" title="Resources"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></span><span class="fv-name">Resources</span></button>
                     <button type="button" class="fv-app" data-app="about" aria-label="About FRONTVEX" title="About FRONTVEX"><span class="fv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg></span><span class="fv-name">About</span></button>
@@ -5195,7 +5204,7 @@
                 </div>
                 <div class="fv-sub" id="fvSub" hidden>
 <section class="fv-sec" data-sub="resources" hidden><div class="fc-card"><h3>Resource synchronization</h3><p id="fvResourcesStatus" role="status">Bundled fallback · checking cache…</p><dl class="wxp-list"><div><dt>Release</dt><dd id="fvResVersion">—</dd></div><div><dt>Cached files</dt><dd id="fvResCount">—</dd></div><div><dt>Cache size</dt><dd id="fvResSize">—</dd></div><div><dt>Source</dt><dd id="fvResSource">—</dd></div><div><dt>Last successful check</dt><dd id="fvResChecked">—</dd></div><div><dt>Next automatic check</dt><dd id="fvResNext">—</dd></div><div><dt>Downloaded last check</dt><dd id="fvResDownloaded">—</dd></div></dl><button class="fc-btn" id="fvResourcesCheck" type="button">Check resources</button><p>Automatic checks every 30 minutes while the game is open. Cached or bundled assets work when the server is unavailable. Local HUD settings are unchanged.</p></div></section>
-<section class="fv-sec" data-sub="sounds" hidden><div class="fc-card"><h3>Sound &amp; notifications</h3><div id="fvSoundSettings"></div></div><div class="fc-card"><h3>Interior rain audio</h3><button type="button" class="fc-btn" data-fv-link="rainaudio">Rain audio settings ›</button></div></section>
+<section class="fv-sec" data-sub="sounds" hidden><div class="fc-card"><h3>Sound &amp; notifications</h3><div id="fvSoundSettings"></div><h3>Privacy Settings</h3><label><input type="checkbox" id="aiOfficialShare"> Allow optional Official Telemetry in Advanced AI requests</label><p>Local telemetry remains available. Every AI submission still requires an exact preview and consent.</p></div><div class="fc-card"><h3>Interior rain audio</h3><button type="button" class="fc-btn" data-fv-link="rainaudio">Rain audio settings ›</button></div></section>
 <section class="fv-sec" data-sub="characters" hidden><div id="fvCharacters"></div></section>
 <section class="fv-sec fv-about" data-sub="about" hidden>
 <div class="fc-card"><h3>FRONTVEX</h3><p><b>Independent Gaming Companion</b></p><p>Installed version: <b id="fvAboutVersion">v0.12.7</b> · Experimental Public BETA</p><p>Free, independent, community-oriented fan project. FRONTVEX is not currently operated by a registered company.</p><p>Our long-term vision is to expand into a professional, independent gaming companion platform with broader compatibility, appropriate business registration and permissions or licensing where required.</p></div>
@@ -7983,7 +7992,20 @@
     cgUpdateVisibility();       // v0.11.4 cigarette: same rule
   },450);
   (document.documentElement || document.body).append(speedFxHost, host, statusHost, pedalsHost, limpHost, menuHost);
-  const officialLights=globalThis.FrontvexOfficialTelemetry.mount({hud,host,statusHost,pedalsHost,limpHost,settings:()=>settings,defaultLayout:style=>Object.keys(DEFAULTS).filter(k=>k.startsWith(style)&&/(?:Turbo|Rpm|Speed|Nitro|Frame|Gear|Status|Shift|Odo|Icon)(?:Offset[XY]|SizePct|ScalePct)$/.test(k)).every(k=>settings[k]===DEFAULTS[k])});
+  function officialLightHousingTheme(st){
+    if(st==='modern')return {frame:settings.colorPanelBorder||'#B5DEE6',bg:settings.colorPanelBg||'#0A1218'};
+    const d=TH_DEF[st];if(!d)return null;
+    const t=thResolve(st);let fc=d.frameColor,bc=d.bgColor,fm='satin',bm='satin';
+    if(st==='analog'){fc='#B57A45';bc='#2B2623';bm='carbon';}
+    else if(st==='corolla'){fm='brushed';bm='brushed';}
+    else if(st==='nissan'){const g=nisVariant()==='g35';fc=g?'#D1D4D9':'#96999E';bc=g?'#111216':'#35383E';fm='brushed';bm=g?'carbon':'brushed';}
+    else if(st==='integra'){fc='#747981';bc='#343941';}
+    else if(st==='impreza'){fc='#62666D';bc='#282C32';}
+    else if(st==='rx7'){bm='carbon';}
+    // Reuse the actual theme renderer, including the selected texture-library materials.
+    return {frame:thCssBg(t.frame?.mat||fm,t.frame?.c||fc),bg:thCssBg(t.bg?.mat||bm,t.bg?.c||bc)};
+  }
+  const officialLights=globalThis.FrontvexOfficialTelemetry.mount({hud,host,statusHost,pedalsHost,limpHost,settings:()=>settings,housingTheme:officialLightHousingTheme,defaultLayout:style=>Object.keys(DEFAULTS).filter(k=>k.startsWith(style)&&/(?:Turbo|Rpm|Speed|Nitro|Frame|Gear|Status|Shift|Odo|Icon)(?:Offset[XY]|SizePct|ScalePct)$/.test(k)).every(k=>settings[k]===DEFAULTS[k])});
   mget("speedSensationPreview").addEventListener("click",()=>{
     speedFxPreviewUntil=performance.now()+5000;
     updateSpeedSensation(340);
@@ -8286,7 +8308,7 @@
   }
   function wshLive(){
     const now=performance.now(),st=latest&&latest.state;
-    return received&&now-lastSpeedFxFeedAt<=2500&&!(st&&(st.driving===false||st.paused===true));
+    return received&&now-lastSpeedFxFeedAt<=2500&&!(st&&(st.driving===false||st.paused===true))&&!globalThis.FrontvexViewContext.special(latest)&&st?.lookBack!==true;
   }
   function wshUpdateVisibility(){
     const preview=wsh.previewUntil>performance.now();
@@ -9562,7 +9584,7 @@
     ccIg.visibility();ccIm.visibility();
     const anyEnabled = compact ? settings.showGear || settings.showShift || settings.showNitro
       : settings.showSpeed || settings.showGear || settings.showRpm || settings.showShift || settings.showNitro || (settings.showIcons && (settings.showTyreIcon || settings.showEngineIcon || settings.showSuspIcon||settings.showHandbrakeIcon)) || turboVisible();
-    host.style.display = settings.hudEnabled && anyEnabled && received && latest?.state?.driving !== false ? "block" : "none";
+    host.style.display = !dragHUD?.visible() && settings.hudEnabled && anyEnabled && received && latest?.state?.driving !== false ? "block" : "none";
     updateStandaloneAppearance();
     updateDamageHud();
     officialLights.refresh(true);
@@ -9579,7 +9601,7 @@
   }
   function updateHudPicture(m,now){
     if(settings.hudStyle!=='modern'||!settings.hudEnabled||now-hudPictureAt<250)return;hudPictureAt=now;
-    if(m.state?.world===false||m.state?.photo||m.state?.drone||m.state?.replay)return;
+    if(m.state?.world===false||globalThis.FrontvexViewContext.special(m))return;
     const cv=document.getElementById(vf.canvasId);const r=globalThis.FrontvexWindshieldGeometry?.pictureRect(cv?.getBoundingClientRect(),m.rect);
     if(!r)return;hudPicture=r;applyHudAnchor();
   }
@@ -9703,6 +9725,10 @@
     const frontvex=settings.mapHudStyle==="modern";mget("mapHudHeight").disabled=frontvex||["square","circle"].includes(settings.mapHudShape);mget("mapHudShape").disabled=frontvex;mget("mapHudCarbonControls").hidden=!frontvex;mget("mapHudLegacyBackgroundControl").hidden=frontvex;mget("mapHudFrontvexBackgroundControl").hidden=!frontvex;mget("mapHudFrontvexBackground").disabled=false;for(const k of ["mapShopAnimation","mapShopNames","mapShopShadow","mapShopMiniSize","mapShopPhoneSize","mapShopLaptopSize"])mget(k).disabled=!settings.mapShowShopIcons;
   }
   function syncMenu() {
+    for(const part of ['Main','Info','Run','Brand'])for(const field of ['Size','X','Y','Opacity']){
+      const k='drag'+part+field;mget(k+'Value').textContent=settings[k]+(['Size','Opacity'].includes(field)?'%':' px');
+      if(field==='X'||field==='Y')mget(k+'Number').value=String(settings[k]);
+    }
     mget("windshieldVersion").value=settings.windshieldDynamic?"latest":"previous";
     phoneSyncMenu();
     pmSyncMenu();
@@ -10301,26 +10327,43 @@
   // ===================== v0.11.30 shared View Feed link =====================
   // The View Feed is read-only. It is requested ("view-on") while at least one feature needs it (the weather card while it reads the game,
   // Pin Markers while they are ON and at least one pin exists) and released ("view-off") as soon as no feature needs it any more.
+  const viewContext=globalThis.FrontvexViewContext.create();
   const vf={owners:new Set(),pending:false,timer:0,msg:null,at:0,canvasId:"game"};
-  function vfAsk(){vf.pending=true;try{window.postMessage({nfsu2:"view-on"},origin);}catch(_vf){}}
+  const viewModeStyle=document.createElement("style");
+  viewModeStyle.id="frontvex-view-mode-policy";document.documentElement.append(viewModeStyle);
+  const viewHudSelectors=["#nfsu2-modern-hud-root","#nfsu2-standalone-status-root","#nfsu2-pedals-hud-root","#nfsu2-limp-status-root","#frontvex-drag-hud","#frontvex-world-map-root","#nfsu2-racing-overlay","#nfsu2-racing-countdown","#nfsu2-racing-world-pins","#nfsu2-pin-markers-root","#nfsu2-racing-recording","#nfsu2-racing-results","#nfsu2-mycar-results-root"];
+  const viewEffectSelectors=["#nfsu2-modern-hud-speed-fx-root","#nfsu2-modern-hud-impact-fx-root","#nfsu2-windshield-root","#frontvex-dynamic-rain","#nfsu2-helmet-root","#nfsu2-cigarette-root"];
+  let viewModeSignature="",viewAnchorOwned=false;
+  function syncViewMode(){
+    const m=viewContext.get(),api=globalThis.FrontvexViewContext;
+    const hideHud=api.hudHidden(m),hideEffects=api.special(m),lookBack=m?.state?.lookBack===true;
+    const signature=[hideHud,hideEffects,lookBack].join(":");
+    if(signature!==viewModeSignature){viewModeSignature=signature;const selectors=[...(hideHud?viewHudSelectors:[]),...(hideEffects?viewEffectSelectors:lookBack?["#nfsu2-windshield-root","#frontvex-dynamic-rain"]:[])];viewModeStyle.textContent=selectors.length?selectors.join(",")+"{visibility:hidden!important;content-visibility:hidden!important;pointer-events:none!important}":"";}
+    const anchor=!!(settings.hudEnabled&&settings.hudStyle==="modern"&&m?.state?.world===true&&!hideHud&&!hideEffects&&!document.hidden);
+    if(anchor!==viewAnchorOwned){viewAnchorOwned=anchor;vfSet("hud-anchor",anchor);}
+  }
+  function expireView(){if(vf.msg&&!viewContext.viewFresh()){vf.msg=null;resetHudPicture();if(vf.owners.has("pins"))pmPinsShow(false);}}
+
+  function vfAsk(){if(document.hidden||!viewContext.requestDue())return;vf.pending=true;try{window.postMessage({nfsu2:"view-on"},origin);}catch(_vf){}}
   function vfSet(owner,on){
     const had=vf.owners.size>0;
     if(on)vf.owners.add(owner);else vf.owners.delete(owner);
     const has=vf.owners.size>0;
-    if(has===had){if(on&&(!vf.msg||performance.now()-vf.at>1500))vfAsk();return;}
+    if(has===had)return;
+    viewContext.setActive(has);
     if(has){
       vfAsk();
       // A feed-ready can be a reply to car-on, and is not a View frame.
       // Retry until actual frames arrive, and recover after a quiet/loading period.
       if(!vf.timer)vf.timer=setInterval(()=>{
         if(!vf.owners.size){clearInterval(vf.timer);vf.timer=0;return;}
-        if(document.visibilityState!=="hidden"&&(!vf.msg||performance.now()-vf.at>2500))vfAsk();
+        expireView();if(document.visibilityState!=="hidden")vfAsk();
       },1500);
     }else{
       vf.pending=false;
       if(vf.timer){clearInterval(vf.timer);vf.timer=0;}
       try{window.postMessage({nfsu2:"view-off"},origin);}catch(_vf){}
-      vf.msg=null;
+      vf.msg=null;resetHudPicture();
     }
   }
   window.addEventListener("message",event=>{
@@ -10332,15 +10375,15 @@
       if(vf.pending&&(!Array.isArray(m.feeds)||m.feeds.includes("view")))vf.pending=false;
       return;
     }
-    if(m.nfsu2!=="view"||!vf.owners.size)return;
-    vf.pending=false;vf.msg=m;vf.at=performance.now();
+    if(m.nfsu2!=="view"||!vf.owners.size||!viewContext.observeView(m))return;
+    vf.pending=false;vf.msg=m;vf.at=performance.now();syncViewMode();
     try{updateHudPicture(m,vf.at);}catch(_hudPicture){/* keep existing anchor on malformed view */}
     try{if(vf.owners.has("weather"))fvWxOnView(m);}catch(_vf){ /* a bad View Feed message must never break the page */ }
     try{if(vf.owners.has("pins"))pmOnView(m,vf.at);}catch(_vf){ /* same */ }
     try{if(vf.owners.has("racing"))fvRacing.view(m,vf.canvasId);}catch(_vf){ /* same */ }
     try{if(vf.owners.has("light"))phSunOnView(m);}catch(_vf){ /* same */ }
   });
-  window.addEventListener("pagehide",()=>{if(vf.owners.size)try{window.postMessage({nfsu2:"view-off"},origin);}catch(_vf){}},{once:true});
+  window.addEventListener("pagehide",()=>{if(vf.timer)clearInterval(vf.timer);if(vf.owners.size)try{window.postMessage({nfsu2:"view-off"},origin);}catch(_vf){}viewContext.clear();viewModeStyle.remove();},{once:true});
 
   // ===================== v0.11.29 Phone menu + Frontvex =====================
   // The settings menu is shown on a phone held in the player's hands (2D vector art, transform/opacity animation only). The phone runs "Frontvex":
@@ -10610,7 +10653,7 @@
     if(key==="phonePlacement")try{lapWinSync();}catch(_lapWin){}
     if(key==="phoneSunlight"||key==="phoneSunStrength"||key==="menuStyle"||key==="phonePlacement"){
       phSunSync();
-      if(key==="phoneSunStrength"&&vf.msg&&phSunWant())phSunOnView(vf.msg,true);
+      if(key==="phoneSunStrength"&&vf.msg&&viewContext.viewFresh()&&phSunWant())phSunOnView(vf.msg,true);
     }
     if(phoneActive&&phoneCorner()&&settings.phoneCornerAvoid&&!key.startsWith("phone")&&key!=="menuStyle")phoneLayoutSoon();   // the speedometer moved
     if(key==="menuStyle"||key.startsWith("phone")){phoneRefresh();if(key==="phoneDisplayQuality"||key==="phoneHighContrastMap")worldMap?.kick();}
@@ -10813,7 +10856,7 @@
     else if(!want&&phSun.on)phSun.on=false;
     try{vfSet("light",want);}catch(_ph){}
     if(!want){phSunClear();if(!settings.phoneSunlight)phSunText(PH_SUN_IDLE);}
-    else if(vf.msg)phSunOnView(vf.msg,true);
+    else if(vf.msg&&viewContext.viewFresh())phSunOnView(vf.msg,true);
   }
   // Called once a second while the phone is open: no light data for a while means the game is not sending the View Feed.
   function phSunTick(){
@@ -11460,21 +11503,25 @@ void main(){
   const fvGridBtns=[...fvTrack.querySelectorAll(".fv-app")];                    // the icons are re-paged by fvRepage()
   const fvHandsIcon=[...fvHomeEl.querySelectorAll("[data-hand]")],fvHandsFace=[...fvSubEl.querySelectorAll("[data-hand]")];
   const fvBackBtn=mget("fvBack"),fvFwdBtn=mget("fvFwd"),fvHomeBtn=mget("fvHomeBtn"),fvSearch=mget("fvSearch");
-  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Map & Pins",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",news:"FRONTVEX News",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",characters:"3D Characters",sounds:"Sounds",rainaudio:"Rain Audio",odometer:"Odometer"};
+  const FV_TITLES={home:"Frontvex",settings:"Settings",cars:"Cars HUD",colors:"Colors",wallpaper:"Wallpaper",effects:"Effects",driving:"Driving",status:"Status HUD",profiles:"Profiles",keys:"Shortcuts",phone:"Phone",markers:"Map & Pins",clock:"Clock",calendar:"Calendar",weather:"Weather",contacts:"Contacts",messages:"Messages",updates:"Software Update",news:"FRONTVEX News",mycar:"My Car",racing:"Frontvex Racing",about:"About FRONTVEX",resources:"Resources",characters:"3D Characters",sounds:"Sounds & Notifications",rainaudio:"Rain Audio",odometer:"Odometer"};
   const FV_SUBS=new Set(["clock","calendar","weather","contacts","messages","updates","news","mycar","racing","about","resources","sounds","characters"]);   // apps that are not settings pages
   const fvLogoNode=fvBarIco.firstElementChild;
-  const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen});
-  const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
+  const sessionContext=globalThis.FrontvexSessionContext.create();let lastEffectiveCity=null,lastContextUi=0,lastRaceRestartAt=0;
+  const effectiveCity=()=>settings.markersAutoCity&&sessionContext.get()?.city||settings.markersCity;
+  const supportedCity=()=>["Bayview","Rockport","Palmont"].includes(effectiveCity());
+  const mapSettings=()=>{const city=effectiveCity();return city===settings.markersCity?settings:Object.assign(Object.create(settings),{markersCity:city});};
+  const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen,raceBusy:()=>sessionContext.busy()||fvRacing.notificationBusy()});
+  const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",allowOfficial:()=>settings.aiOfficialShare===true,quiet:fvNotifications.quiet,recordCategory:fvNotifications.recordCategory,odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
   // My Car uses its own simplified visible navigation; Racing retains SmartNav.
   const racingIcon=fvHomeEl.querySelector('.fv-app[data-app="racing"]');
   const racingBadge=document.createElement('span');racingBadge.className='fv-notification-badge';racingBadge.hidden=true;racingBadge.setAttribute('aria-hidden','true');racingIcon?.querySelector('.fv-ico')?.append(racingBadge);
   function racingInviteCount(n){racingBadge.hidden=!n;racingBadge.textContent=n?String(n):'';racingIcon?.setAttribute('aria-label','Racing'+(n?' · '+n+' pending invitations':''));}
-  const fvRacing=globalThis.__frontvexRacing.mount(mget("fvRacing"),hudStorage,{close:()=>{if(menuOpen)toggleMenu(false);},isVisible:()=>phoneActive&&menuOpen&&fvView==="racing",city:()=>settings.markersCity,customMapOnly:()=>settings.mapHudCustomOnly===true,notify:msg=>showSaveToast(msg,false),raceNotice:(kind,sender,track)=>fvNotifications.raceNotice(kind,sender,track),inviteCount:racingInviteCount,viewFeed:on=>vfSet("racing",on)});
+  const fvRacing=globalThis.__frontvexRacing.mount(mget("fvRacing"),hudStorage,{close:()=>{if(menuOpen)toggleMenu(false);},isVisible:()=>phoneActive&&menuOpen&&fvView==="racing",city:effectiveCity,customMapOnly:()=>settings.mapHudCustomOnly===true,notify:msg=>showSaveToast(msg,false),raceNotice:(kind,sender,track)=>fvNotifications.raceNotice(kind,sender,track),inviteCount:racingInviteCount,viewFeed:on=>vfSet("racing",on)});
   globalThis.__frontvexSmartNav.mount(mget("fvRacing").querySelector(".mc-tabs"));
-  const fvNews=globalThis.__frontvexNews.mount(mget("fvNews"),fvHomeEl,hudStorage,{customBusy:()=>fvRacing.notificationBusy()});
+  const fvNews=globalThis.__frontvexNews.mount(mget("fvNews"),fvHomeEl,hudStorage,{customBusy:()=>fvRacing.notificationBusy(),quiet:fvNotifications.quiet,recordCategory:fvNotifications.recordCategory});
   const fvUpdates=globalThis.__frontvexUpdates.mount(mget("fvUpdates"),fvHomeEl,fvNotifications);
   const fvCarFeedGate=globalThis.__frontvexCarFeed.create();
-  const fvAdminPin=globalThis.__frontvexAdminPin.create({city:()=>settings.markersCity,style:ensureShadowStyles});
+  const fvAdminPin=globalThis.__frontvexAdminPin.create({city:effectiveCity,style:ensureShadowStyles});
   const fvContacts=globalThis.__frontvexContacts.mount(mget("fvContacts"),hudStorage,fvNotifications,{
     isVisible:()=>phoneActive&&menuOpen&&(fvView==="messages"||fvView==="contacts"),
     compactHelp,
@@ -11783,7 +11830,7 @@ void main(){
     worldMap.mountHome(D.mapCv,()=>lapShellOn&&phoneActive&&menuOpen&&fvView==="home"&&phRig.dataset.face!=="back"&&!lapHome.edit&&!D.map.c.hidden);
     D.mapEmpty.hidden=true;
     const pins=pm.loaded?pmLocal():[],shared=pins.filter(q=>q.auto).length;
-    lapSet(D.map.meta,settings.markersCity+" · "+pins.length+(pins.length===1?" pin":" pins")+(shared?" ("+shared+" shared)":""));
+    lapSet(D.map.meta,effectiveCity()+ (sessionContext.get()?.district?" · "+sessionContext.get().district:"")+" · "+pins.length+(pins.length===1?" pin":" pins")+(shared?" ("+shared+" shared)":""));
   }
   function lapRaceLoad(){
     try{
@@ -12182,7 +12229,7 @@ void main(){
   function fvWxRender(){
     fvClockFormats();
     const d=fvWx.d;
-    const city=["Bayview","Rockport","Palmont"].includes(settings.markersCity)?settings.markersCity:"Bayview";
+    const city=effectiveCity();
     mget("fvWxCity").textContent=city;mget("fvWxpCity").textContent=city;
     const look=d?fvWxLook(d):{text:"No data",cel:"none",cloud:"1",rain:"0",tone:"none"};
     fvWx.timeText=d&&d.hour!=null?fvWxHour(d.hour):"";
@@ -12786,7 +12833,7 @@ void main(){
   const pmDistText=m=>m<1000?Math.round(m)+" m":(m/1000).toFixed(m<10000?2:1)+" km";
   const pmCity=q=>q.city||"Bayview";
   const pmLabel=q=>`${pmCity(q)} #${q.cityN||q.n}`;
-  const pmLocal=()=>pm.list.filter(q=>pmCity(q)===settings.markersCity);
+  const pmLocal=()=>pm.list.filter(q=>pmCity(q)===effectiveCity());
   const pmUnit=()=>settings.speedUnit==="mph"?"mph":"km/h";
   const pmNum=mps=>Math.round(mps*(settings.speedUnit==="mph"?2.236936:3.6));
   const pmSpeed=mps=>pmNum(mps)+" "+pmUnit();
@@ -12926,8 +12973,9 @@ void main(){
     phoneSyncMenuSafe();
   }
   function pmAdd(c,s){
+    if(!supportedCity()){pmSay("This map has no supported pin dataset. Use manual mode only if appropriate.",true);return null;}
     if(pm.list.length>=PM_MAX){pmSay(`Pin limit reached (${PM_MAX}). Delete a pin first.`,true);return null;}
-    const city=settings.markersCity;const q={n:++pm.seq,city,cityN:pmNextCityNumber(city),x:c.x,y:c.y,z:c.z,s,k:s==null?0:1,auto:false,t:Date.now(),in:false,done:true,dmin:Infinity,smin:0,d:-1,el:null,row:null};
+    const city=effectiveCity();const q={n:++pm.seq,city,cityN:pmNextCityNumber(city),x:c.x,y:c.y,z:c.z,s,k:s==null?0:1,auto:false,t:Date.now(),in:false,done:true,dmin:Infinity,smin:0,d:-1,el:null,row:null};
     pm.list.push(q);pmAddEl(q);
     return q;
   }
@@ -13074,7 +13122,7 @@ void main(){
   function pmOnView(m,now){
     if(!pmReady||!settings.markersEnabled||!pm.list.length||document.visibilityState==="hidden"){pmPinsShow(false);return;}
     const st=m.state||{};
-    if(st.menu===true||st.paused===true||st.cutscene===true||!pmOk(m.view,16)||!pmOk(m.proj,16)||!pmOk(m.rect,4)){pmPinsShow(false);return;}
+    if(st.menu===true||st.paused===true||st.cutscene===true||globalThis.FrontvexViewContext.hudHidden(m)||!pmOk(m.view,16)||!pmOk(m.proj,16)||!pmOk(m.rect,4)){pmPinsShow(false);return;}
     const V=m.view,P=m.proj,R=m.rect;
     // camera position in the world (used as the distance reference when the Car Feed is quiet, and for the calibration line)
     const t0=V[12],t1=V[13],t2=V[14];
@@ -13092,7 +13140,7 @@ void main(){
     let shown=0,nearD=Infinity,nearN=0;
     for(const q of pm.list){
       const e=q.el;if(!e)continue;
-      if(pmCity(q)!==settings.markersCity){e.shown=0;e.pin.style.display="none";e.edge.style.display="none";continue;}
+      if(pmCity(q)!==effectiveCity()){e.shown=0;e.pin.style.display="none";e.edge.style.display="none";continue;}
       const d=Math.hypot(q.x-ref.x,q.y-ref.y,q.z-ref.z);
       q.d=d;
       if(d<nearD){nearD=d;nearN=pmLabel(q);}
@@ -13183,7 +13231,7 @@ void main(){
       const r=q.row;if(!r)continue;
       const vt=q.s==null?"waiting…":pmSpeed(q.s)+(q.k>1?` · ${q.k}×`:"");
       if(r.vt!==vt){r.vt=vt;r.val.textContent=vt;}
-      const same=pmCity(q)===settings.markersCity;const dt=carOk&&same?pmDistText(pmDist(q,pm.car)):"—";
+      const same=pmCity(q)===effectiveCity();const dt=carOk&&same?pmDistText(pmDist(q,pm.car)):"—";
       if(r.dt!==dt){r.dt=dt;r.dist.textContent=dt;}
       if(carOk&&same){const d=pmDist(q,pm.car);if(d<nd){nd=d;nearQ=q;}}
     }
@@ -13230,7 +13278,7 @@ void main(){
   // called from changeSetting() for every setting
   function pmOnSetting(key){
     if(!pmReady)return;
-    if(key==="markersCity"){
+    if(key==="markersCity"||key==="markersAutoCity"){
       for(const q of pm.list){q.in=false;q.done=true;q.dmin=Infinity;if(q.el){q.el.shown=0;q.el.pin.style.display="none";q.el.edge.style.display="none";}}
       pm.car.at=-1e9;pm.prev=null;pm.nearD=-1;pmListTick();
       if(phoneActive&&menuOpen)fvWxRender();
@@ -13260,7 +13308,7 @@ void main(){
   // One map engine, existing settings/pin storage, no network calls.
   var worldMap=null;
   try{
-    worldMap=globalThis.__frontvexWorldMap.create({settings:()=>settings,pins:()=>pm.loaded?pmLocal():[],change:changeSetting,race:()=>fvRacing.mapRace(settings.markersCity),raceBusy:()=>fvRacing.notificationBusy(),manage:()=>{if(!menuOpen)toggleMenu(true);fvGo("markers");}});
+    worldMap=globalThis.__frontvexWorldMap.create({settings:()=>mapSettings(),pins:()=>pm.loaded?pmLocal():[],change:changeSetting,race:()=>supportedCity()?fvRacing.mapRace(effectiveCity()):null,raceBusy:()=>fvRacing.notificationBusy(),manage:()=>{if(!menuOpen)toggleMenu(true);fvGo("markers");}});
     worldMap.mountPhone(mget("worldMapPhone"),()=>menuOpen&&phoneActive&&fvView==="markers"&&phRig.dataset.face!=="back");
     mget("mapHudCustomize").addEventListener("click",()=>{if(worldMap.customizeHud()){mget("mapHudCustomizeStatus").textContent="";if(menuOpen)toggleMenu(false);}else mget("mapHudCustomizeStatus").textContent="Requires fresh Car Feed and no hidden game race.";});
     for(const k of ["mapHudX","mapHudY"])mget(k+"Number").addEventListener("change",()=>changeSetting(k,mget(k+"Number").value));
@@ -13527,6 +13575,11 @@ void main(){
     el.addEventListener(el.type === "range" || el.type === "color" ? "input" : "change", () =>
       key==="hudStyle"?userSelectCarHud(el.value):key==="menuStyle"?userMenuStyle(el.value):changeSetting(key, el.type === "checkbox" ? el.checked : el.value));
   }
+  for(const part of ['Main','Info','Run','Brand']){
+    const prefix='drag'+part;
+    for(const axis of ['X','Y']){const key=prefix+axis,el=mget(key+'Number');el.addEventListener('change',()=>{if(el.value.trim()!==''&&Number.isFinite(Number(el.value)))changeSetting(key,el.value);syncMenu();});}
+    mget(prefix+'Reset').addEventListener('click',()=>{for(const suffix of ['Visible','Size','X','Y','Opacity']){const key=prefix+suffix;changeSetting(key,DEFAULTS[key]);}syncMenu();});
+  }
   // Whole-HUD positions are independent from the local dial offsets.
   for(const key of ["hudOffsetX","hudOffsetY"]){
     const field=mget(key+"Number");
@@ -13618,7 +13671,7 @@ void main(){
   function hudNextSlot(now,iv){const t=nextEligibleAt+iv;return t>now-iv&&t<=now+iv?t:now+iv;}   // fixed 60 Hz grid, so a 144 Hz monitor still gets 60 draws a second
   function render(now) {
     renderQueued = false;
-    if (!latest || !settings.hudEnabled || !received || latest.state?.driving === false) return;
+    if (dragHUD?.visible() || !latest || !settings.hudEnabled || !received || latest.state?.driving === false) return;
     // Cap the extension's DOM and SVG updates independently of game frame rate.
     const effectiveHz = hudEffectiveHz();
     if (now < nextEligibleAt - (effectiveHz>=60?2:0)) return;   // 60 Hz: 2 ms of slack, so display jitter never drops a frame
@@ -13715,11 +13768,15 @@ void main(){
     renderQueued=true;
     requestAnimationFrame(render);
   }
+  dragHUD=globalThis.FrontvexDragHUD.mount({externalFeed:true,settings:()=>({hudEnabled:settings.hudEnabled,dragHudEnabled:settings.dragHudEnabled,ready:settingsReady,dragMainVisible:settings.dragMainVisible,dragMainSize:settings.dragMainSize,dragMainX:settings.dragMainX,dragMainY:settings.dragMainY,dragMainOpacity:settings.dragMainOpacity,dragInfoVisible:settings.dragInfoVisible,dragInfoSize:settings.dragInfoSize,dragInfoX:settings.dragInfoX,dragInfoY:settings.dragInfoY,dragInfoOpacity:settings.dragInfoOpacity,dragRunVisible:settings.dragRunVisible,dragRunSize:settings.dragRunSize,dragRunX:settings.dragRunX,dragRunY:settings.dragRunY,dragRunOpacity:settings.dragRunOpacity,dragBrandVisible:settings.dragBrandVisible,dragBrandSize:settings.dragBrandSize,dragBrandX:settings.dragBrandX,dragBrandY:settings.dragBrandY,dragBrandOpacity:settings.dragBrandOpacity}),info:()=>globalThis.FrontvexOfficialVehicleInfo.cache.get(),host,rate:hudEffectiveHz,onChange:()=>applyVisibility(),requestFeed:()=>window.postMessage({nfsu2:"car-on"},origin)});
   window.addEventListener("message", event => {
     if (event.source !== window || event.origin !== origin) return;
     const m = event.data;
     if (!m || typeof m !== "object") return;
     if (m.nfsu2 === "feed-ready") {if(m.v===1&&Array.isArray(m.feeds)&&m.feeds.includes("car"))feedReady = true; return;}
+    if(m.nfsu2==="car-info"){globalThis.FrontvexOfficialVehicleInfo.cache.observe(m);return;}
+    if(m.nfsu2==="car"&&m.v===1){try{viewContext.observeCar(m);syncViewMode();const ev=sessionContext.observe(m);if(ev.includes("finish"))fvNotifications.gameEvent("finish");if(ev.includes("restart"))lastRaceRestartAt=Date.now();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}const now=performance.now();if(now-lastContextUi>=250){lastContextUi=now;updateOfficialContextUi();fvNotifications.feedTick();}}catch(_contextError){/* isolate local context */}}
+    if(m.nfsu2==="car"){const vehicleInfo=globalThis.FrontvexOfficialVehicleInfo.cache;vehicleInfo.observe(m);if(m.v===1){try{dragHUD.feed(m);}catch(_dragError){/* isolate Drag HUD */}}if(vehicleInfo.needsRefresh())window.postMessage({nfsu2:"car-on"},origin);}
     if(m.nfsu2==="car"){
       const previous=officialBoost!==null;
       officialBoost=globalThis.FrontvexOfficialTelemetry.boost(m);
@@ -14079,7 +14136,9 @@ void main(){
       wshImpactPrevious=null;
     }
     if (document.visibilityState === "hidden" && dirtyKeys.size)void flushChanges();
+    syncViewMode();
     if (document.visibilityState === "visible") {
+      if(vf.owners.size)vfAsk();
       nextEligibleAt=0;
       if (latest?.car === true) scheduleRender();
     }
@@ -14094,14 +14153,16 @@ void main(){
 
   // Input guard is inert unless the user enables the Damage System and critical damage is active.
   syncThrottleGuard();
+  function updateOfficialContextUi(){const c=sessionContext.get();const set=(id,t)=>{const e=mget(id);if(e&&e.textContent!==t)e.textContent=t;};const v=viewContext.details();const pct=x=>x===null?"Unknown":Math.round(x*100)+"%";set("officialViewStatus",v?"Official view: "+(v.camera||"Unknown")+(v.lookBack===true?" · Look Back":"")+(v.hidden===true?" · HUD hidden":"")+" · Rain "+pct(v.rain)+" · Wet "+pct(v.wet)+" · "+v.source+(v.viewLive?" · View live":"")+(v.daytime===null?"":v.daytime?" · Daytime ON":" · Daytime OFF"):"Official view: unavailable");set("officialMapStatus",c?.city?"Official map: "+c.city+(c.district?" · "+c.district:"")+(c.track?" · Track "+c.track:"")+(supportedCity()?"":" · No pin dataset"):"Official map unavailable · manual fallback");set("officialRaceStatus",c?"Official event: "+(c.kind||"None")+" · "+c.phase+(c.name?" · "+c.name:"")+(lastRaceRestartAt&&Date.now()-lastRaceRestartAt<5000?" · Restart detected":""):"Official race unavailable");set("officialDamageStatus",c?.damage===null||!c?"Official Crash Damage: unavailable":"Official Crash Damage: "+(c.damage?"ON · Dents "+(c.dents??"—"):"OFF")+" · separate from FRONTVEX simulated damage");}
   const requestFeed = () => window.postMessage({nfsu2:"car-on"},origin);
   requestFeed();
   const retry = setInterval(() => {
     if (feedReady) clearInterval(retry);
     else requestFeed();
   },1500);
+  const contextHeartbeat=setInterval(()=>{expireView();syncViewMode();if(document.hidden)return;updateOfficialContextUi();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}if(sessionContext.recovery())requestFeed();fvNotifications.feedTick();},1000);
   window.addEventListener("pagehide", () => {
-    updateSpeedSensation(0);
+    clearInterval(contextHeartbeat);updateSpeedSensation(0);
     void flushChanges();
     void saveOdometer();
     clearInterval(retry);
