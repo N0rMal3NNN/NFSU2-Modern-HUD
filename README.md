@@ -65,16 +65,17 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 ---
 
-## v0.12.8.26 — Official Telemetry & View Integration
+## v0.12.8.26 — Advanced AI Intelligence & Official Telemetry
 
 **Public BETA (Chromium) · December 8, 2026**
 
 - **Drag HUD:** dedicated configurable speedometer, launch/run information, reactive shift indicators and Over-Rev Meter; stable Power / Mass display across race start.
 - **My Car and Driving Coach:** official vehicle facts and drift statistics, recorded-session telemetry and improved local report recovery. Additional Advanced AI telemetry requires a compatible server deployment and explicit consent; the existing server contract remains supported.
+- **Advanced AI Intelligence 2.0:** sampled RPM, gear usage, engine load, boost, driving controls, traction, acceleration, estimated torque/power utilization and up to eight detailed corner summaries. Optional comparison of two saved Performance Lab tests. Schema V3 requires compatible server support and explicit per-request consent; V2 compatibility and existing quotas are retained. Improved display labels, units and number formatting.
 - **Performance Lab:** recorded vehicle and test-condition context, map and race detection, impact/reset information and improved comparisons.
 - **View Feed:** camera and Look Back detection, HUD visibility, rain/wetness, picture alignment and bounded recovery.
 - **Notifications and privacy:** session notification center, race-aware suppression and privacy controls. No new repair history, repair notifications or separate damage HUD; existing Limp Mode remains unchanged.
-- **Validation:** 81 automated tests and offline Chromium checks passed. Full live-game and FPS validation remain pending; no new permissions, server deployment, mobile update, Police Pursuit HUD or Music integration.
+- **Validation:** 89 automated tests, 20 AI Chromium fixture checks and 7 full offline integration checks passed for the public candidate. Recorded extended telemetry was confirmed in live gameplay on the preceding private build. Live Schema V3 AI provider generation and full FPS/regression validation remain pending; no production activation, new permissions, mobile update, Police Pursuit HUD or Music integration.
 
 [Full release notes](RELEASE_NOTES_v0.12.8.26.md) · [Installation & update guide](INSTALLATION.md).
 
