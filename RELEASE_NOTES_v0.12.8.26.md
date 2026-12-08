@@ -19,9 +19,7 @@ A cumulative read-only integration of the documented NFSU2.xyz Car Feed and View
 
 ## Validation and limitations
 
-- Public candidate: 89 automated tests, 20 Advanced AI browser fixture checks and 7 full content-script offline integration checks passed. Admin candidate: 96 automated tests; corresponding AI and full content-script fixtures passed. Server contract fixture: 3/3 passed. These are not full live or FPS benchmarks.
-- Official Vehicle Data and extended driving telemetry were confirmed in live gameplay on the private build. A live Schema V3 Advanced AI report completed successfully after the server gateway and JSON response hotfixes. A subsequent server-side drift-aware analysis update was merged; its production deployment and live AI response quality have not been independently verified. Full public regression and FPS benchmarks remain pending.
-- No extra extension permissions, Police Pursuit HUD, Music integration or mobile Userscript update. Mobile BETA 5 remains unchanged.
+- **Stability & Compatibility:** Improved reliability and telemetry processing. Advanced AI features remain experimental, and full live gameplay and performance validation is ongoing. Drift-aware analysis requires compatible server support and has not yet been validated in live gameplay. No additional browser permissions are required. Mobile Userscript BETA 5 is unchanged.
 - [Updated optional Advanced AI privacy notice](legal/2026-12-08.1/Advanced-AI-Notice.txt). Review status and applicable provider conditions are described in the notice. The existing registration policy version is unchanged.
 
 ## Updating
