@@ -1,5 +1,9 @@
 # FRONTVEX — Independent Gaming Companion
 
+> **Special Thanks — [OBD Gaming](https://www.facebook.com/overbudgetgg)**
+>
+> A special thank you to our friend OBD Gaming for the original idea behind the FRONTVEX in-game phone. Your inspiration helped bring this feature to life!
+
 > **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.25 for the latest HUD improvements and current online services; offline HUD functions remain available.
 
 > **Desktop v0.12.8.25 — Public BETA.**
@@ -7,7 +11,7 @@
 > **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.25.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
-> Special thanks to [OBD Gaming](https://www.facebook.com/overbudgetgg) for the idea behind the Frontvex in-game phone. Frontvex online services remain experimental.
+> Frontvex online services remain experimental.
 
 **Current desktop version: v0.12.8.25 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
