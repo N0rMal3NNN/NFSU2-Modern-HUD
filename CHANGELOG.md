@@ -8,16 +8,14 @@ This cumulative changelog describes the updates **since the first public GitHub 
 
 **Public BETA (Chromium) · December 11, 2026**
 
-- News API connectivity repaired on the existing server.
-- Messages lists now display saved or pending conversations only. Deleting the final message hides the empty conversation; Friends remain unchanged.
-- Opening a conversation marks incoming messages as read locally, including while offline. Read receipts remain queued for current friends.
-- Preserve Read status when a P2P read receipt arrives before the delivery acknowledgment.
-- Prevent a displaced game tab from automatically taking over the signaling connection again after renewal or storage updates. Explicit Communication activation or manual registration can reconnect.
-- Restore communication after a persisted browser page restore (BFCache); existing backoff, policy requirements and car-feed rules remain in place.
-- Includes the continuous AI Tutorial and performance/stability improvements from the unpublished PC builds.
-- No additional browser permissions, registration protocol changes, Mobile update or Cloudflare changes in this client release.
-- Mobile Userscript BETA 5 remains the public mobile version.
+- Restored News functionality.
+- Improved Messages and conversation management: empty chats are automatically hidden without removing friends.
+- Fixed message read status, including when opening conversations offline.
+- Improved online connection stability and automatic reconnection.
+- Improved the AI Driving Coach Tutorial.
+- General performance and stability improvements.
 
+No additional browser permissions are required. Mobile Userscript BETA 5 remains unchanged. Online services remain experimental.
 
 [Full release notes](RELEASE_NOTES_v0.12.8.29.md).
 
