@@ -1,18 +1,18 @@
 # NFSU2 Modern HUD — Installation & Update Guide
 
-**Release: v0.12.8.26 Public BETA — Chromium-based desktop browsers · Userscript BETA 5 for phones and tablets (based on v0.11.26)**
+**Release: v0.12.8.27 Public BETA — Chromium-based desktop browsers · Mobile Userscript BETA 6 Preview; BETA 5 fallback**
 
 Unofficial NFSU2.xyz community browser HUD. The release ZIP contains one **`NFSU2-HUD-Chromium/`** folder for supported Chromium-based desktop browsers.
 
 **Downloads:** [Download Latest](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip) · [Choose Version](DOWNLOADS.md). GitHub's green **Code → Download ZIP** button downloads the entire source repository, not the latest extension package.
 
-> **Online services:** Rules & Privacy acceptance is required for supported online features. Registration and communication are available for public LIVE BETA testing, subject to security checks and service availability. The local HUD does not require online access. Keep an independent local backup and save your optional recovery secret privately before uninstalling. Close all game tabs before Cloud Backup or Restore. [Release notes](RELEASE_NOTES_v0.12.8.26.md).
+> **Online services:** Rules & Privacy acceptance is required for supported online features. Registration and communication are available for public LIVE BETA testing, subject to security checks and service availability. The local HUD does not require online access. Keep an independent local backup and save your optional recovery secret privately before uninstalling. Close all game tabs before Cloud Backup or Restore. [Release notes](RELEASE_NOTES_v0.12.8.27.md).
 
 ## Supported desktop browsers
 
 Google Chrome, Microsoft Edge, Brave, Opera / Opera GX, Vivaldi, and other compatible Chromium-based desktop browsers.
 
-For phones and tablets (iPhone: Safari + Userscripts; Android: Edge + Tampermonkey), jump to [Phones and tablets: Userscript BETA 5](#phones-and-tablets-userscript-beta-5).
+For phones and tablets, see [Mobile BETA 6 Preview](#mobile-userscript-beta-6-preview) or the established [BETA 5 guide](#phones-and-tablets-userscript-beta-5).
 
 ## Fresh installation — Chromium family
 
@@ -40,7 +40,7 @@ A different extension ID may not have access to the previous extension's locally
 ### How to check for and install an update
 
 1. Open the Frontvex phone → **Updates (Software Update)**.
-2. Select **Check for Updates** to check immediately; there is no need to wait 30 minutes. The app also checks automatically when initialized and every 30 minutes while the game page is open (subject to cached results, connectivity and browser scheduling).
+2. Select **Check for Updates** to check immediately; subject to the five-minute manual cooldown. The app also checks automatically when initialized and every 60 minutes while the game page is open (subject to cached results, connectivity and browser scheduling).
 3. If a newer public version is available, select **Download Update** and save the official Chromium ZIP. **What's New** opens the changelog. A notification and sound may appear if allowed by your settings/browser; the Updates icon displays an exclamation badge.
 4. Close the game tab, extract the ZIP, and copy the updated extension files over the existing unpacked extension folder. Keep the original folder path and do not uninstall the extension.
 5. Open your browser's extension manager, press **Reload** for the existing extension, then reopen/refresh NFSU2.xyz. Verify the installed version in Software Update and check that saved settings and mileage are present.
@@ -100,6 +100,19 @@ After installation, open the HUD Settings (default `Numpad +` or `Ctrl + Alt + M
 - **TYRES indicator:** the activation threshold is the `Wheel slip warning` slider × **1.155**. The slider remains adjustable. Since v0.11.26 the lamp reacts only to real wheel slip; the old sudden-brake estimate was removed and BRAKE is only a text label.
 
 The cigarette, helmet, windshield and Drink effects start **OFF** for new installations. Existing saved settings are preserved when upgrading. They require a live Car Feed to display during driving and do not modify the game's car physics.
+
+## Mobile Userscript BETA 6 Preview
+
+This experimental version requires a compatible userscript manager. Standard Chrome on Android/iOS cannot install userscripts directly. On iOS/iPadOS use Safari with Userscripts; on Android use a browser that supports a compatible manager, such as Edge with Tampermonkey where available. Real-device validation of this preview is pending.
+
+1. [Download the mobile ZIP](downloads/NFSU2_Userscripts_BETA_6_PREVIEW.zip) or [the `.user.js` file](userscript/FRONTVEX_Mobile_BETA_6_PREVIEW.user.js).
+2. Disable the old BETA 5 script without deleting its data. Extract the `.user.js` file and import it in the manager (or move it into the configured Userscripts folder on iOS).
+3. Open NFSU2.xyz and tap the FVX button to open the menu. Local settings are stored separately; migration from BETA 5 is not automatic.
+4. If the preview fails, disable it and re-enable BETA 5.
+
+**Laptop Mode:** For the best experience, we recommend using the FRONTVEX in-game Laptop on a tablet or a smartphone with a larger screen.
+
+Advanced AI, online accounts, messaging, online PvP, Cloud Backup, remote assets and 3D characters are not supported in this preview.
 
 ## Phones and tablets: Userscript BETA 5
 
