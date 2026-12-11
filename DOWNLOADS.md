@@ -4,11 +4,11 @@
 
 **Phones and tablets:** Userscript BETA 5 (based on v0.11.26) — iPhone: Safari + Userscripts; Android: Microsoft Edge + Tampermonkey — see [Phones and tablets](#phones-and-tablets-userscript-beta-5) below.
 
-> **PC v0.12.8.26 — Public BETA.** Online services are experimental; mobile BETA 5 is unchanged.
+> **PC v0.12.8.27 — Public BETA.** Online services are experimental. Mobile BETA 6 Preview is available separately; BETA 5 remains available.
 
 ## Download Latest
 
-**Current desktop version: v0.12.8.26 Public BETA**
+**Current desktop version: v0.12.8.27 Public BETA**
 
 **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)**
 
@@ -18,7 +18,8 @@ This permanent URL always points to the most recent public Chromium-only build. 
 
 | Version | Download | Release information |
 |---|---|---|
-| **v0.12.8.26 — Public BETA (Latest)** | [Download v0.12.8.26](downloads/NFSU2_Modern_HUD_v0_12_8_26_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.26.md) |
+| **v0.12.8.27 — Public BETA (Latest)** | [Download v0.12.8.27](downloads/NFSU2_Modern_HUD_v0_12_8_27_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.27.md) |
+| v0.12.8.26 — Public BETA | [Download v0.12.8.26](downloads/NFSU2_Modern_HUD_v0_12_8_26_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.26.md) |
 | v0.12.8.25 — Public BETA | [Download v0.12.8.25](downloads/NFSU2_Modern_HUD_v0_12_8_25_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.25.md) |
 | v0.12.8.22 — Public LIVE BETA | [Download v0.12.8.22](downloads/NFSU2_Modern_HUD_v0_12_8_22_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.22.md) |
 | v0.12.8.21 — Public LIVE BETA | [Download v0.12.8.21](downloads/NFSU2_Modern_HUD_v0_12_8_21_Chromium.zip) | [Release notes](RELEASE_NOTES_v0.12.8.21.md) |
@@ -49,11 +50,25 @@ This permanent URL always points to the most recent public Chromium-only build. 
 
 All archived downloads contain only the Chromium extension. The version numbers refer to the original functional releases.
 
+## Mobile Userscript BETA 6 Preview — v0.12.8.27.6
+
+**Experimental mobile preview · December 11, 2026**
+
+- Based on the public PC v0.12.8.27 local HUD, Phone, Laptop, map and Local AI components.
+- Touch-friendly FVX menu launcher and a touch Stop Recording control in the Local AI tutorial.
+- Independent local userscript settings; no automatic migration from BETA 5. Disable BETA 5 before enabling the preview and retain it as a fallback.
+- Requires a compatible userscript manager; standard Chrome on Android and iOS does not support direct userscript/extension installation.
+- Advanced AI, online communications, account registration, online PvP, Cloud Backup, remote assets and 3D characters are unavailable in this preview. Real-device and live-game validation remain pending.
+
+**Laptop Mode:** For the best experience, we recommend using the FRONTVEX in-game Laptop on a tablet or a smartphone with a larger screen.
+
+[Mobile preview ZIP](downloads/NFSU2_Userscripts_BETA_6_PREVIEW.zip) · [Userscript](userscript/FRONTVEX_Mobile_BETA_6_PREVIEW.user.js) · [Installation](INSTALLATION.md#mobile-userscript-beta-6-preview).
+
 ## Phones and tablets: Userscript BETA 5
 
 | Package | Download | Release information |
 |---|---|---|
-| **Userscript BETA 5 (v0.11.26.5) — Latest** | [Download ZIP](downloads/NFSU2_Userscripts_BETA_5.zip) · [raw `.user.js`](userscript/NFSU2_Modern_HUD.user.js) | [What's new](RELEASE_NOTES_v0.11.26.md#userscript-beta-5-for-phones-and-tablets) |
+| **Userscript BETA 5 (v0.11.26.5) — established fallback** | [Download ZIP](downloads/NFSU2_Userscripts_BETA_5.zip) · [raw `.user.js`](userscript/NFSU2_Modern_HUD.user.js) | [What's new](RELEASE_NOTES_v0.11.26.md#userscript-beta-5-for-phones-and-tablets) |
 | Userscript BETA 4 (v0.11.10.4) | [Download ZIP](downloads/NFSU2_Userscripts_BETA_4.zip) | [What's new](RELEASE_NOTES_v0.11.10.md#userscript-beta-4-for-phones-and-tablets) |
 
 - **iPhone / iPad:** Safari + **Userscripts** — download the **`.js`** file and move it into the Userscripts folder.

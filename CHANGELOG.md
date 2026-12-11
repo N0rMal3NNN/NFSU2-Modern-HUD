@@ -1,8 +1,35 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.26 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.27 Public BETA (PC). Mobile Userscript BETA 6 Preview (v0.12.8.27.6); BETA 5 remains available.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## v0.12.8.27 — AI Tutorial, Performance & Stability
+
+**Public BETA (Chromium) · December 11, 2026**
+
+- **Guided AI Tutorial:** step-by-step Local AI recording and report review, with optional continuation to Advanced AI. The guide stays visible during driving and supports Pause, Resume, Restart and Cancel.
+- **AI interface:** clearer organization, less on-screen text and fewer idle UI refreshes.
+- **Performance:** hidden maps suspend rendering, unused map caches are released, and inactive PvP and notification processing do less work.
+- **Connection stability:** reduced duplicate authentication, WebRTC negotiation and lookup requests.
+- **HUD and notifications:** fewer redundant Drag HUD, My Car, Car Feed, news sync and notification operations.
+- **Compatibility:** existing desktop features and permissions are retained. Live performance varies by device; full live multiplayer and FPS validation remains pending. Advanced AI remains experimental and requires consent, available credits and compatible server support.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.27.md) · [Installation & update guide](INSTALLATION.md).
+
+## Mobile Userscript BETA 6 Preview — v0.12.8.27.6
+
+**Experimental mobile preview · December 11, 2026**
+
+- Based on the public PC v0.12.8.27 local HUD, Phone, Laptop, map and Local AI components.
+- Touch-friendly FVX menu launcher and a touch Stop Recording control in the Local AI tutorial.
+- Independent local userscript settings; no automatic migration from BETA 5. Disable BETA 5 before enabling the preview and retain it as a fallback.
+- Requires a compatible userscript manager; standard Chrome on Android and iOS does not support direct userscript/extension installation.
+- Advanced AI, online communications, account registration, online PvP, Cloud Backup, remote assets and 3D characters are unavailable in this preview. Real-device and live-game validation remain pending.
+
+**Laptop Mode:** For the best experience, we recommend using the FRONTVEX in-game Laptop on a tablet or a smartphone with a larger screen.
+
+[Mobile preview ZIP](downloads/NFSU2_Userscripts_BETA_6_PREVIEW.zip) · [Userscript](userscript/FRONTVEX_Mobile_BETA_6_PREVIEW.user.js) · [Installation](INSTALLATION.md#mobile-userscript-beta-6-preview).
 
 ## v0.12.8.26 — Advanced AI Intelligence & Official Telemetry
 
