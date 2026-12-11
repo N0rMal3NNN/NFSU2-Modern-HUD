@@ -1,8 +1,25 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.26 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.29 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## FRONTVEX v0.12.8.29 — Connection & Messages Hotfix
+
+**Public BETA (Chromium) · December 11, 2026**
+
+- News API connectivity repaired on the existing server.
+- Messages lists now display saved or pending conversations only. Deleting the final message hides the empty conversation; Friends remain unchanged.
+- Opening a conversation marks incoming messages as read locally, including while offline. Read receipts remain queued for current friends.
+- Preserve Read status when a P2P read receipt arrives before the delivery acknowledgment.
+- Prevent a displaced game tab from automatically taking over the signaling connection again after renewal or storage updates. Explicit Communication activation or manual registration can reconnect.
+- Restore communication after a persisted browser page restore (BFCache); existing backoff, policy requirements and car-feed rules remain in place.
+- Includes the continuous AI Tutorial and performance/stability improvements from the unpublished PC builds.
+- No additional browser permissions, registration protocol changes, Mobile update or Cloudflare changes in this client release.
+- Mobile Userscript BETA 5 remains the public mobile version.
+
+
+[Full release notes](RELEASE_NOTES_v0.12.8.29.md).
 
 ## v0.12.8.26 — Advanced AI Intelligence & Official Telemetry
 

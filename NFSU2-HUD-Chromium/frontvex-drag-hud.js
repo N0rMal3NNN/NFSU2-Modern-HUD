@@ -123,7 +123,7 @@
   }
   function feed(m){const now=performance.now(),result=transition.feed(m,now),gap=now-lastAt;if(gap>LIVE_MS&&Number.isFinite(gap)){lastGap=Math.round(gap);run.interrupt();}lastAt=now;lastMessage=m;if(m.race?.kind==='drag')watchUntil=now+5000;
    if(result.hold&&sample){queuePaint();return;}
-   let next=null;try{next=run.feed(result.message,info());}catch(err){lastDrawError=err?.name||'Error';run.interrupt();diagnostic('processing-error',m);}
+   let next=null;try{next=run.feed(result.message,result.phase==='run'||result.phase==='grid'?info():null);}catch(err){lastDrawError=err?.name||'Error';run.interrupt();diagnostic('processing-error',m);}
    const active=result.phase==='run'||result.phase==='grid';
    if(next){invalidCurrent=false;sample=next;lastAccepted=now;watchdog.observe(now,true);}
    else if(active&&sample&&lastAccepted!==null){invalidCurrent=true;run.interrupt();showWaiting();diagnostic('invalid-telemetry',m);queuePaint(true);return;}

@@ -25,6 +25,38 @@
     return result;
   }
   function prune(d){if(d.limit==='unlimited')return;const counts=new Map();d.messages=d.messages.slice().reverse().filter(m=>{const n=counts.get(m.peer)||0;counts.set(m.peer,n+1);return n<d.limit;}).reverse();}
+  // Conversation rows are derived from saved history, never the address book.
+  function conversationRows(d){
+    const history=new Map();
+    for(const m of d.messages){const a=history.get(m.peer)||[];a.push(m);history.set(m.peer,a);}
+    for(const m of d.outbox){const a=history.get(m.peer)||[];a.push({...m,direction:'out',pending:true});history.set(m.peer,a);}
+    const people=new Map(d.formerFriends.map(r=>[r.id,r]));for(const r of d.friends)people.set(r.id,r);
+    return [...people.values()].filter(r=>history.get(r.id)?.length).map(r=>{const h=history.get(r.id).sort((a,b)=>(b.at||0)-(a.at||0));return {r,last:h[0],unread:h.filter(m=>m.direction==='in'&&!m.readQueued).length};});
+  }
+  // Reading is local and immediate, including offline/former friends. Delivery of
+  // read receipts is separately queued for current friends, in existing 20-ID batches.
+  function markLocalRead(d,target){
+    const friend=netId(target)&&d.friends.some(r=>r.id===target);
+    for(const m of d.messages)if(m.peer===target&&m.direction==='in'&&!m.readQueued){m.readQueued=true;if(friend&&packetId(m.id))m.readPending=true;}
+  }
+  function flushReadReceipts(d,now){
+    const friends=new Set(d.friends.map(r=>r.id));
+    for(const m of d.messages)if(m.readPending&&(!friends.has(m.peer)||!packetId(m.id)))delete m.readPending;
+    while(d.reads.length<200){
+      const first=d.messages.find(m=>m.direction==='in'&&m.readPending&&friends.has(m.peer));if(!first)break;
+      const batch=d.messages.filter(m=>m.peer===first.peer&&m.direction==='in'&&m.readPending).slice(0,20);
+      d.reads.push({id:uid(),peer:first.peer,ids:batch.map(m=>m.id),at:now});for(const m of batch)delete m.readPending;
+    }
+  }
+  // Read can arrive before the delivery ACK. Preserve it until the outbox is promoted.
+  function applyPeerRead(d,peer,ids){
+    for(const item of d.messages)if(item.peer===peer&&item.direction==='out'&&ids.includes(item.id))item.status='read';
+    for(const item of d.outbox)if(item.peer===peer&&ids.includes(item.id))item.status='read';
+  }
+  function promoteDelivered(d,peer,id){
+    const out=d.outbox.find(x=>x.id===id&&x.peer===peer);if(!out)return;
+    d.outbox=d.outbox.filter(x=>x!==out);d.messages.push({...out,direction:'out',status:out.status==='read'?'read':'delivered'});prune(d);
+  }
   function mount(root,storage,notifications,options={}){
     let state=null,loading=null,working=false,tab='profile',appMode='contacts',peer='',notice='',error=false,confirmAction=null,lastAttempt=0,registryOnline=false,gate=null;
     let requiredPolicyVersion=PRIVACY_VERSION,serverPolicyBlocked=false,policyPrompted='',policyAccepting=false;
@@ -43,7 +75,8 @@
     const validPin=p=>p&&["Bayview","Rockport","Palmont"].includes(p.city)&&Number.isInteger(p.cityN)&&p.cityN>0&&p.cityN<=1000000&&[p.x,p.y,p.z].every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1000000);
     const pinText=p=>"Shared GPS pin: "+p.city+" #"+p.cityN;
     function registryLabel(){if(working)return 'NUMBER REGISTRY · Checking…';if(registryOnline)return 'NUMBER REGISTERED · Verified';if(state?.profile?.registry)return 'NUMBER REGISTERED · Saved';return 'NUMBER REGISTRY · Not registered';}
-    function redrawNetwork(){const banner=root.querySelector('.fc-banner');if(banner)banner.textContent=registryLabel();for(const diag of root.querySelectorAll('[data-fvx-pin-debug]'))diag.textContent=diag.dataset.fvxPinDebug==='share'?adminPin?.shareStatus():adminPin?.diagnostics();for(const diag of root.querySelectorAll('[data-fvx-diagnostic]'))diag.textContent=net?.diagnostic(diag.dataset.fvxDiagnostic)||'Waiting for connection';for(const status of root.querySelectorAll('.fc-net-status'))status.textContent='Communication: '+(net?.status()||'Offline');for(const item of root.querySelectorAll('[data-fvx-peer]')){item.textContent=net?.online(item.dataset.fvxPeer)?'Online':'Offline';}}
+    function refreshMessageTabBadge(){if(!state)return;const b=root.querySelector('[data-smart-section="messages"]');if(b){const count=state.messages.filter(m=>m.direction==='in'&&!m.readQueued).length;const label='Messages'+(count?' ('+count+')':'');if(b.textContent!==label)b.textContent=label;}for(const readButton of root.querySelectorAll('[data-fvx-mark-read]'))if(!state.messages.some(m=>m.peer===readButton.dataset.fvxMarkRead&&m.direction==='in'&&!m.readQueued))readButton.remove();}
+    function redrawNetwork(){refreshMessageTabBadge();const banner=root.querySelector('.fc-banner');if(banner)banner.textContent=registryLabel();for(const diag of root.querySelectorAll('[data-fvx-pin-debug]'))diag.textContent=diag.dataset.fvxPinDebug==='share'?adminPin?.shareStatus():adminPin?.diagnostics();for(const diag of root.querySelectorAll('[data-fvx-diagnostic]'))diag.textContent=net?.diagnostic(diag.dataset.fvxDiagnostic)||'Waiting for connection';for(const status of root.querySelectorAll('.fc-net-status'))status.textContent='Communication: '+(net?.status()||'Offline');for(const item of root.querySelectorAll('[data-fvx-peer]')){item.textContent=net?.online(item.dataset.fvxPeer)?'Online':'Offline';}}
     function allowedRate(id,kind){const now=Date.now(),r=receiverRate.get(id)||{times:[],request:0};r.times=r.times.filter(t=>now-t<60000);if(kind==='gps'){if(now-(r.gps||0)<10000)return false;r.gps=now;}else if(kind==='message'){if(r.times.length>=15||now-(r.times.at(-1)||0)<2000)return false;r.times.push(now);}else if(kind==='request'){if(now-r.request<30000)return false;r.request=now;}if(receiverRate.size>=256&&!receiverRate.has(id))return false;receiverRate.set(id,r);return true;}
     function blocked(d,id,n){return d.blocked.some(x=>x.id===id||x.number===n);}
     function detachFriend(d,id){const f=d.friends.find(x=>x.id===id);if(f){d.formerFriends=d.formerFriends.filter(x=>x.id!==id);d.formerFriends.push({...f,brokenAt:Date.now()});}d.friends=d.friends.filter(x=>x.id!==id);d.incoming=d.incoming.filter(x=>x.id!==id);for(const k of ['outbox','responses','reads','outgoing'])d[k]=d[k].filter(x=>x.peer!==id);}
@@ -58,7 +91,7 @@
       if(working)return;
       if(m.type==='ack'){
         if(!state.outbox.some(x=>x.id===m.id&&x.peer===id)&&!state.outgoing.some(x=>x.id===m.id&&x.peer===id&&x.status!=='delivered')&&!state.responses.some(x=>x.id===m.id&&x.peer===id)&&!state.reads.some(x=>x.id===m.id&&x.peer===id))return;
-        await commit(d=>{const out=d.outbox.find(x=>x.id===m.id&&x.peer===id);if(out){d.outbox=d.outbox.filter(x=>x!==out);d.messages.push({...out,direction:'out',status:'delivered'});prune(d);}const r=d.outgoing.find(x=>x.id===m.id&&x.peer===id);if(r)r.status='delivered';d.responses=d.responses.filter(x=>!(x.id===m.id&&x.peer===id));d.reads=d.reads.filter(x=>!(x.id===m.id&&x.peer===id));},'Delivery acknowledged.',true);return;
+        await commit(d=>{promoteDelivered(d,id,m.id);const r=d.outgoing.find(x=>x.id===m.id&&x.peer===id);if(r)r.status='delivered';d.responses=d.responses.filter(x=>!(x.id===m.id&&x.peer===id));d.reads=d.reads.filter(x=>!(x.id===m.id&&x.peer===id));},'Delivery acknowledged.',true);return;
       }
       if(!['request','response','message','gps','read'].includes(m.type))return;
       if(state.received.some(x=>x.id===m.id&&x.peer===id)){ack(id,m.id);return;}
@@ -73,7 +106,7 @@
         if(m.type==='request')d.incoming.push({id,requestId:m.id,number:n,username:name,at:now});
         if(m.type==='response'){d.outgoing=d.outgoing.filter(x=>!(x.id===m.request&&x.peer===id));if(m.accept&&!d.friends.some(x=>x.id===id)){d.friends.push({id,number:n,username:name,requestId:m.request,at:now});d.formerFriends=d.formerFriends.filter(x=>x.id!==id);}}
         if(m.type==='message'||m.type==='gps'){d.messages.push({id:m.id,peer:id,direction:'in',text:m.type==='gps'?pinText(m.pin):m.text,at:now,...(m.type==='gps'?{pin:m.pin}:{})});prune(d);}
-        if(m.type==='read')for(const item of d.messages)if(item.peer===id&&item.direction==='out'&&m.ids.includes(item.id))item.status='read';
+        if(m.type==='read')applyPeerRead(d,id,m.ids);
         d.received=[...d.received.filter(x=>now-x.at<30*DAY),{id:m.id,peer:id,at:now}].slice(-5000);
       },'',true);
       if(saved){ack(id,m.id);if(['request','message','gps'].includes(m.type))void notifications?.received?.(state);}
@@ -83,7 +116,10 @@
       if(!state||working)return;
       state=normalize(state);
       const now=Date.now();
-      if(tab==='messages'&&!manageMessages&&!confirmAction&&peer&&options.isVisible?.()&&netId(peer)&&state.friends.some(x=>x.id===peer)){const viewed=state.messages.filter(x=>x.peer===peer&&x.direction==='in'&&!x.readQueued).slice(0,20);if(viewed.length&&state.reads.length<200){await commit(d=>{const ids=viewed.map(x=>x.id);for(const m of d.messages)if(m.peer===peer&&ids.includes(m.id))m.readQueued=true;d.reads.push({id:uid(),peer,ids,at:now});},'',true);return;}}
+      const viewed=tab==='messages'&&!manageMessages&&!confirmAction&&peer&&options.isVisible?.()&&!doc.hidden?peer:'';
+      if(viewed&&state.messages.some(m=>m.peer===viewed&&m.direction==='in'&&!m.readQueued)||state.reads.length<200&&state.messages.some(m=>m.readPending)){
+        await commit(d=>{if(viewed)markLocalRead(d,viewed);flushReadReceipts(d,now);},'',true);refreshMessageTabBadge();return;
+      }
       if(!net||!state.communicationEnabled||!privacyReady())return;
       net.tick(pendingPeers());if(!net.ready()||working||networkBusy)return;
       if(removalAttempts.size>200)for(const [id,t] of removalAttempts)if(now-t>DAY)removalAttempts.delete(id);
@@ -413,7 +449,7 @@
       const security=card(p,'Account Security');note(security,"Uninstall warning: A fresh installation generates a new FVX identity unless you recover your existing account. Before uninstalling, create and securely save a Recovery Key and a local safety backup. Without a Recovery Key you cannot access your old cloud backup from a new identity. Normal updates, reloads and restarts preserve your identity.");note(security,'Keys are entered only in the extension security page.');security.append(button(state.profile.registry?'Manage Recovery Key':'Recover Existing Account',openAccountSecurity,'primary'));
       const c=card(p,'Communication & Registration');
       const toggle=el('input');toggle.type='checkbox';toggle.checked=!!state.communicationEnabled;toggle.disabled=working;label(c,'Enable online communication',toggle);
-      toggle.addEventListener('change',async()=>{const value=toggle.checked;if(!value){ageDeclared=false;rulesAccepted=false;shareDeclared=false;net?.setEnabled(false);}await commit(d=>{d.communicationEnabled=value;},value?'Communication enabled. Complete registration below.':'Communication disabled.');if(value&&privacyReady())net?.setEnabled(true);});
+      toggle.addEventListener('change',async()=>{const value=toggle.checked;if(!value){ageDeclared=false;rulesAccepted=false;shareDeclared=false;net?.setEnabled(false);}await commit(d=>{d.communicationEnabled=value;},value?'Communication enabled. Complete registration below.':'Communication disabled.');if(value&&privacyReady())net?.setEnabled(true,true);});
       c.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));
       if(!state.communicationEnabled){note(c,'Communication is disabled. Enable it here before registering your account.');return;}
       if(state.profile.privacy?.pendingWithdrawal){note(c,'Complete pending withdrawal before registering again.');return;}
@@ -441,7 +477,7 @@
       const scope=el('select');for(const [v,t] of [['conversation','Current conversation'],['all','All saved messages']]){if(v==='conversation'&&!peer)continue;const o=el('option',t);o.value=v;scope.append(o);}scope.value=peer?deleteScope:'all';label(c,'Show messages',scope);
       scope.addEventListener('change',()=>{deleteScope=scope.value;selectedMessages.clear();render();});
       const list=state.messages.filter(m=>scope.value==='all'||m.peer===peer);const keys=new Set(list.map(messageKey));for(const k of selectedMessages)if(!keys.has(k))selectedMessages.delete(k);
-      const count=el('p','','fc-note');const del=button('Delete selected',()=>{const chosen=new Set(selectedMessages);if(!chosen.size)return;ask('Delete '+chosen.size+' selected message'+(chosen.size===1?'':'s')+' from this device only? This cannot be undone.',async()=>{if(await commit(d=>{d.messages=d.messages.filter(m=>!chosen.has(messageKey(m)));},'Selected messages deleted locally.')){stopManaging();render();}});},'danger');
+      const count=el('p','','fc-note');const del=button('Delete selected',()=>{const chosen=new Set(selectedMessages);if(!chosen.size)return;ask('Delete '+chosen.size+' selected message'+(chosen.size===1?'':'s')+' from this device only? This cannot be undone.',async()=>{if(working){showMessage('Another save is in progress. Retry deletion.',true);return;}if(await commit(d=>{d.messages=d.messages.filter(m=>!chosen.has(messageKey(m)));},'Selected messages deleted locally.')){stopManaging();if(peer&&!state.messages.some(m=>m.peer===peer)&&!state.outbox.some(m=>m.peer===peer))peer='';render();}});},'danger');
       function update(){count.textContent=selectedMessages.size+' selected';del.disabled=working||!selectedMessages.size;}
       c.append(button('Select all',()=>{for(const k of keys)selectedMessages.add(k);render();}),button('Deselect all',()=>{selectedMessages.clear();render();}));
       if(!list.length)note(c,'No saved messages.');
@@ -450,7 +486,8 @@
     }
     function messages(p){if(manageMessages){messageManager(p);return;}const c=card(p,'Messages');const all=[...state.friends,...state.formerFriends.filter(x=>!state.friends.some(f=>f.id===x.id))];c.append(button('Manage Messages',()=>{manageMessages=true;deleteScope=peer?'conversation':'all';selectedMessages.clear();render();}));if(!all.length){note(c,'No conversations. Add and connect with a friend first.');note(c,'Enable Communication in Contacts Settings. Both players must be online to receive messages.');return;}if(!all.some(r=>r.id===peer))peer='';
       if(!peer){
-        const conversations=all.map(r=>{const history=[...state.messages.filter(m=>m.peer===r.id),...state.outbox.filter(m=>m.peer===r.id).map(m=>({...m,direction:'out',pending:true}))];history.sort((a,b)=>(b.at||0)-(a.at||0));return {r,last:history[0],unread:history.filter(m=>m.direction==='in'&&!m.readQueued).length};}).sort((a,b)=>(b.last?.at||0)-(a.last?.at||0)||who(a.r).localeCompare(who(b.r)));
+        const conversations=conversationRows(state).sort((a,b)=>(b.last?.at||0)-(a.last?.at||0)||who(a.r).localeCompare(who(b.r)));
+        if(!conversations.length){note(c,'No saved or pending conversations. Open Friends to start a new conversation.');return;}
         note(c,'Conversations');
         for(const {r,last,unread} of conversations){
           const row=button('',()=>{peer=r.id;render();schedulePump();},'fc-conversation');row.setAttribute('aria-label','Open conversation with '+who(r)+(unread?' · '+unread+' unread':''));
@@ -462,6 +499,7 @@
       }
       const current=all.find(r=>r.id===peer);c.append(button('← All conversations',()=>{peer='';render();}));const heading=el('div',null,'fc-item');heading.append(el('strong',who(current)),el('small',format(current.number)));c.append(heading);
       const target=peer;
+      if(state.messages.some(m=>m.peer===target&&m.direction==='in'&&!m.readQueued)){const readButton=button('Mark as read',async()=>{if(await commit(d=>{markLocalRead(d,target);flushReadReceipts(d,Date.now());},'Conversation marked as read.'))refreshMessageTabBadge();});readButton.dataset.fvxMarkRead=target;c.append(readButton);}
       const list=state.messages.filter(m=>m.peer===target);
       const pending=state.outbox.filter(m=>m.peer===target);
       const timeline=[...list,...pending.map(m=>({...m,direction:'out',pending:true}))].sort((a,b)=>(a.at||0)-(b.at||0));
@@ -509,7 +547,7 @@
     function messageSettings(p){const c=card(p,'Message Settings');const s=el('select');for(const [v,t] of [['20','20 messages (Default)'],['50','50 messages'],['unlimited','Unlimited']]){const o=el('option',t);o.value=v;s.append(o);}s.value=String(state.limit);label(c,'History limit per conversation',s);s.addEventListener('change',()=>{const v=s.value==='unlimited'?'unlimited':Number(s.value);const run=()=>commit(d=>{d.limit=v;prune(d);},'History limit saved locally.');if(v==='unlimited')ask('Unlimited history may increase local storage usage over time. Continue?',run);else if(state.messages.length&&v!==state.limit)ask('Apply this limit? Older messages may be deleted locally.',run);else void run();});if(state.limit==='unlimited')note(c,'Warning: unlimited history is still limited by the browser storage quota.');note(c,'Cloud storage: registry, privacy records and optional supported backup data. Pending messages and friend requests are not counted in the history limit.');const b=card(p,'Anti-Spam');note(b,'Always on · 2s message cooldown · 15 messages/min · 250 characters · 30s friend request cooldown. Presence updates every 60s; reconnect backoff up to 60s. GPS sharing: one saved pin every 10s. No automatic location sharing.');}
     let smartContactNav=null,smartContactSignature="";
     function render(){if(policyPending()){gate={kind:'policy-update'};confirmAction=null;promptPolicy();}else if(gate?.kind==='policy-update')gate=null;concealId();for(const child of [...root.children])if(child!==smartContactNav?.wrap)child.remove();const banner=el('div',registryLabel(),'fc-banner');if(!state){if(smartContactNav){smartContactNav.close();smartContactNav.wrap.hidden=true;}root.append(banner);note(root,error?notice:'Loading local contacts…');if(error)root.append(button('Retry',open));return;}const entries=appMode==='messages'?[['messages','Messages'],['messageSettings','Settings']]:[['profile','My Profile'],['friends','Friends'],['requests','Requests'],['settings','Settings']];const signature=entries.map(x=>x[0]).join('|');if(!smartContactNav){const nav=el('div',null,'fc-nav');root.append(nav);smartContactNav=globalThis.__frontvexSmartNav.mount(nav);}if(smartContactNav.wrap.parentNode!==root)root.prepend(smartContactNav.wrap);const showNav=entries.length>=2&&!gate;smartContactNav.wrap.hidden=!showNav;if(!showNav)smartContactNav.close();root.append(banner);const nav=smartContactNav.options;if(smartContactSignature!==signature){smartContactSignature=signature;nav.replaceChildren();for(const [k,t] of entries){const b=button(t,()=>navigate(k));b.disabled=false;b.dataset.smartSection=k;nav.append(b);}}for(const [k,t] of entries){const b=Array.from(nav.children).find(x=>x.dataset.smartSection===k);const count=k==='requests'?state.incoming.length:k==='messages'?state.messages.filter(m=>m.direction==='in'&&!m.readQueued).length:0;b.disabled=false;const label=t+(count?' ('+count+')':'');if(b.textContent!==label)b.textContent=label;const selected=String(k===tab);if(b.getAttribute('aria-pressed')!==selected)b.setAttribute('aria-pressed',selected);}smartContactNav.update();if(expiryStatus())note(root,expiryStatus());root.append(el('p','Communication: '+(net?.status()||'Offline'),'fc-note fc-net-status'));const n=el('div',notice,'fc-notice');n.setAttribute('role','status');n.dataset.error=String(error);root.append(n);if(gate){legalView(root);return;}if(confirmAction?.pin){renderPinChoice(confirmAction);return;}if(confirmAction){const a=confirmAction,c=card(root,'Confirm');note(c,a.t);c.append(button('Confirm',a.fn,'danger'),button('Cancel',()=>{confirmAction=null;render();}));return;}const body=el('div');root.append(body);({profile,friends,requests,messages,settings,messageSettings})[tab](body);}
-    async function open(target,conversation=''){if(target){stopManaging();appMode=target==='messages'?'messages':'contacts';smartContactNav?.close();gate=null;tab=registrationReset&&target==='profile'?'settings':target;peer=target==='messages'?conversation:'';confirmAction=null;}if(state){render();maybeRenew();return;}if(loading)return loading;error=false;render();loading=(async()=>{try{const r=await storage.get(KEY),d=r?.[KEY];if(d?.version===1&&d.profile?.id){state=normalize(d);registrationReset=state.registrationReset===true;if(registrationReset&&tab==='profile')tab='settings';}else{const fresh=initial();await storage.set({[KEY]:fresh});state=fresh;}notice='';await resumeVerification();if(state?.profile.registry?.id&&!privacyReady()&&!state.profile.privacy?.pendingWithdrawal){registryCheckPending=true;void checkRegistryAfterDisconnect();}}catch(e){error=true;notice='Cannot read or save local contacts. '+(e?.message||'');}finally{loading=null;render();if(state?.communicationEnabled&&privacyReady())net?.setEnabled(true);promptPolicy();maybeRenew();}})();return loading;}
+    async function open(target,conversation=''){if(target){stopManaging();appMode=target==='messages'?'messages':'contacts';smartContactNav?.close();gate=null;tab=registrationReset&&target==='profile'?'settings':target;peer=target==='messages'?conversation:'';confirmAction=null;}if(state){render();maybeRenew();schedulePump();return;}if(loading)return loading;error=false;render();loading=(async()=>{try{const r=await storage.get(KEY),d=r?.[KEY];if(d?.version===1&&d.profile?.id){state=normalize(d);registrationReset=state.registrationReset===true;if(registrationReset&&tab==='profile')tab='settings';}else{const fresh=initial();await storage.set({[KEY]:fresh});state=fresh;}notice='';await resumeVerification();if(state?.profile.registry?.id&&!privacyReady()&&!state.profile.privacy?.pendingWithdrawal){registryCheckPending=true;void checkRegistryAfterDisconnect();}}catch(e){error=true;notice='Cannot read or save local contacts. '+(e?.message||'');}finally{loading=null;render();if(state?.communicationEnabled&&privacyReady())net?.setEnabled(true);promptPolicy();maybeRenew();}})();return loading;}
     // Check only while the game tab exists, and only after explicit registry activation.
     void open();window.addEventListener('pageshow',async e=>{if(e.persisted&&state&&!working){working=true;try{await resumeVerification();}finally{working=false;render();}}});setInterval(maybeRenew,60000);const presencePulse=()=>{promptPolicy();syncShare();redrawNetwork();void checkRegistryAfterDisconnect();if(state?.communicationEnabled&&privacyReady())net?.tick(pendingPeers());schedulePump();};setInterval(presencePulse,2500);doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)presencePulse();});window.addEventListener('focus',presencePulse);
     storage.onChanged?.((changes,area)=>{if(area!=='local'||!changes[KEY]||working||!state)return;const d=changes[KEY].newValue;if(d?.version!==1||!d.profile?.id)return;const changed=JSON.stringify(state)!==JSON.stringify(d);if(!changed)return;const previousReceipt=state.profile.privacy?.receipt;state=normalize(d,state);const receipt=state.profile.privacy?.receipt;if(requiredPolicyVersion===PRIVACY_VERSION&&receipt?.version===PRIVACY_VERSION&&receipt.status==='accepted'&&receipt.at!==previousReceipt?.at)serverPolicyBlocked=false;syncShare();registrationReset=state.registrationReset===true;if(registrationReset&&tab==='profile')tab='settings';if(!privacyReady()||!state.communicationEnabled)net?.setEnabled(false);else if(!net?.ready())net?.setEnabled(true);if(tab==='settings'||tab==='profile'||tab==='messages'||tab==='requests'||tab==='friends')render();});

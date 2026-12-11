@@ -1,4 +1,4 @@
-/* FRONTVEX NFSU2 Modern HUD v0.12.8.26 Public BETA — Advanced AI Intelligence & Official Telemetry. 
+/* FRONTVEX NFSU2 Modern HUD v0.12.8.29 Public BETA — AI Tutorial & Performance Stability. 
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -10331,6 +10331,7 @@
   const vf={owners:new Set(),pending:false,timer:0,msg:null,at:0,canvasId:"game"};
   const viewModeStyle=document.createElement("style");
   viewModeStyle.id="frontvex-view-mode-policy";document.documentElement.append(viewModeStyle);
+  let gameplayHudHidden=false;
   const viewHudSelectors=["#nfsu2-modern-hud-root","#nfsu2-standalone-status-root","#nfsu2-pedals-hud-root","#nfsu2-limp-status-root","#frontvex-drag-hud","#frontvex-world-map-root","#nfsu2-racing-overlay","#nfsu2-racing-countdown","#nfsu2-racing-world-pins","#nfsu2-pin-markers-root","#nfsu2-racing-recording","#nfsu2-racing-results","#nfsu2-mycar-results-root"];
   const viewEffectSelectors=["#nfsu2-modern-hud-speed-fx-root","#nfsu2-modern-hud-impact-fx-root","#nfsu2-windshield-root","#frontvex-dynamic-rain","#nfsu2-helmet-root","#nfsu2-cigarette-root"];
   let viewModeSignature="",viewAnchorOwned=false;
@@ -10338,7 +10339,7 @@
     const m=viewContext.get(),api=globalThis.FrontvexViewContext;
     const hideHud=api.hudHidden(m),hideEffects=api.special(m),lookBack=m?.state?.lookBack===true;
     const signature=[hideHud,hideEffects,lookBack].join(":");
-    if(signature!==viewModeSignature){viewModeSignature=signature;const selectors=[...(hideHud?viewHudSelectors:[]),...(hideEffects?viewEffectSelectors:lookBack?["#nfsu2-windshield-root","#frontvex-dynamic-rain"]:[])];viewModeStyle.textContent=selectors.length?selectors.join(",")+"{visibility:hidden!important;content-visibility:hidden!important;pointer-events:none!important}":"";}
+    if(signature!==viewModeSignature){gameplayHudHidden=hideHud;viewModeSignature=signature;const selectors=[...(hideHud?viewHudSelectors:[]),...(hideEffects?viewEffectSelectors:lookBack?["#nfsu2-windshield-root","#frontvex-dynamic-rain"]:[])];viewModeStyle.textContent=selectors.length?selectors.join(",")+"{visibility:hidden!important;content-visibility:hidden!important;pointer-events:none!important}":"";}
     const anchor=!!(settings.hudEnabled&&settings.hudStyle==="modern"&&m?.state?.world===true&&!hideHud&&!hideEffects&&!document.hidden);
     if(anchor!==viewAnchorOwned){viewAnchorOwned=anchor;vfSet("hud-anchor",anchor);}
   }
@@ -11511,7 +11512,7 @@ void main(){
   const supportedCity=()=>["Bayview","Rockport","Palmont"].includes(effectiveCity());
   const mapSettings=()=>{const city=effectiveCity();return city===settings.markersCity?settings:Object.assign(Object.create(settings),{markersCity:city});};
   const fvNotifications=globalThis.__frontvexNotifications.mount(fvHomeEl,hudStorage,{screen:phScreen,isPhoneOpen:()=>phoneActive&&menuOpen,raceBusy:()=>sessionContext.busy()||fvRacing.notificationBusy()});
-  const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",allowOfficial:()=>settings.aiOfficialShare===true,quiet:fvNotifications.quiet,recordCategory:fvNotifications.recordCategory,odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
+  const fvMyCar=globalThis.__frontvexMyCar.mount(mget("fvMyCar"),hudStorage,{close:()=>toggleMenu(false),openMyCar:()=>{if(!menuOpen)toggleMenu(true);if(phoneActive&&fvView!=="mycar")fvGo("mycar");},isVisible:()=>phoneActive&&menuOpen&&fvView==="mycar",allowOfficial:()=>settings.aiOfficialShare===true,quiet:fvNotifications.quiet,recordCategory:fvNotifications.recordCategory,odo:s=>{const model=s?.odoModel;return odometerReady&&model?(model===selectedOdometerCar?odometerKm:odometers[model]||0):null;}});
   // My Car uses its own simplified visible navigation; Racing retains SmartNav.
   const racingIcon=fvHomeEl.querySelector('.fv-app[data-app="racing"]');
   const racingBadge=document.createElement('span');racingBadge.className='fv-notification-badge';racingBadge.hidden=true;racingBadge.setAttribute('aria-hidden','true');racingIcon?.querySelector('.fv-ico')?.append(racingBadge);
@@ -11616,6 +11617,7 @@ void main(){
     fvNavState();
     lapSideActive(view);
     phoneClock();
+    worldMap?.kick();
   }
   function fvGo(view,query){
     if(view===fvView){if(query!==undefined&&view!=="home")fvShow(view,query);return;}
@@ -13308,7 +13310,7 @@ void main(){
   // One map engine, existing settings/pin storage, no network calls.
   var worldMap=null;
   try{
-    worldMap=globalThis.__frontvexWorldMap.create({settings:()=>mapSettings(),pins:()=>pm.loaded?pmLocal():[],change:changeSetting,race:()=>supportedCity()?fvRacing.mapRace(effectiveCity()):null,raceBusy:()=>fvRacing.notificationBusy(),manage:()=>{if(!menuOpen)toggleMenu(true);fvGo("markers");}});
+    worldMap=globalThis.__frontvexWorldMap.create({hudVisible:()=>!gameplayHudHidden,settings:()=>mapSettings(),pins:()=>pm.loaded?pmLocal():[],change:changeSetting,race:()=>supportedCity()?fvRacing.mapRace(effectiveCity()):null,raceBusy:()=>fvRacing.notificationBusy(),manage:()=>{if(!menuOpen)toggleMenu(true);fvGo("markers");}});
     worldMap.mountPhone(mget("worldMapPhone"),()=>menuOpen&&phoneActive&&fvView==="markers"&&phRig.dataset.face!=="back");
     mget("mapHudCustomize").addEventListener("click",()=>{if(worldMap.customizeHud()){mget("mapHudCustomizeStatus").textContent="";if(menuOpen)toggleMenu(false);}else mget("mapHudCustomizeStatus").textContent="Requires fresh Car Feed and no hidden game race.";});
     for(const k of ["mapHudX","mapHudY"])mget(k+"Number").addEventListener("change",()=>changeSetting(k,mget(k+"Number").value));
@@ -13325,7 +13327,7 @@ void main(){
     if (menuOpen) menuHost.style.display = "block";
     else if (!phoneLeave()) menuHost.style.display = "none";
     syncThrottleGuard();
-    if (menuOpen) {phoneEnter();syncMenu();applyMenuPlacement();ssUpdateStatus();}
+    if (menuOpen) {phoneEnter();syncMenu();applyMenuPlacement();ssUpdateStatus();updateOfficialContextUi();}
     else {globalThis.FrontvexCharactersCloseSettings?.();globalThis.__frontvexSmartNav.closeAll();closeHelpPopup();menuShadow.activeElement?.blur();shortcutCaptureAction=null;flushChanges();}
   }
 
@@ -13768,15 +13770,18 @@ void main(){
     renderQueued=true;
     requestAnimationFrame(render);
   }
-  dragHUD=globalThis.FrontvexDragHUD.mount({externalFeed:true,settings:()=>({hudEnabled:settings.hudEnabled,dragHudEnabled:settings.dragHudEnabled,ready:settingsReady,dragMainVisible:settings.dragMainVisible,dragMainSize:settings.dragMainSize,dragMainX:settings.dragMainX,dragMainY:settings.dragMainY,dragMainOpacity:settings.dragMainOpacity,dragInfoVisible:settings.dragInfoVisible,dragInfoSize:settings.dragInfoSize,dragInfoX:settings.dragInfoX,dragInfoY:settings.dragInfoY,dragInfoOpacity:settings.dragInfoOpacity,dragRunVisible:settings.dragRunVisible,dragRunSize:settings.dragRunSize,dragRunX:settings.dragRunX,dragRunY:settings.dragRunY,dragRunOpacity:settings.dragRunOpacity,dragBrandVisible:settings.dragBrandVisible,dragBrandSize:settings.dragBrandSize,dragBrandX:settings.dragBrandX,dragBrandY:settings.dragBrandY,dragBrandOpacity:settings.dragBrandOpacity}),info:()=>globalThis.FrontvexOfficialVehicleInfo.cache.get(),host,rate:hudEffectiveHz,onChange:()=>applyVisibility(),requestFeed:()=>window.postMessage({nfsu2:"car-on"},origin)});
+  // Share one bounded Car Feed recovery request across all consumers.
+  let lastFeedRequestAt=-Infinity;
+  const requestFeed = () => {const now=performance.now();if(now-lastFeedRequestAt<500)return;lastFeedRequestAt=now;window.postMessage({nfsu2:"car-on"},origin);};
+  dragHUD=globalThis.FrontvexDragHUD.mount({externalFeed:true,settings:()=>({hudEnabled:settings.hudEnabled,dragHudEnabled:settings.dragHudEnabled,ready:settingsReady,dragMainVisible:settings.dragMainVisible,dragMainSize:settings.dragMainSize,dragMainX:settings.dragMainX,dragMainY:settings.dragMainY,dragMainOpacity:settings.dragMainOpacity,dragInfoVisible:settings.dragInfoVisible,dragInfoSize:settings.dragInfoSize,dragInfoX:settings.dragInfoX,dragInfoY:settings.dragInfoY,dragInfoOpacity:settings.dragInfoOpacity,dragRunVisible:settings.dragRunVisible,dragRunSize:settings.dragRunSize,dragRunX:settings.dragRunX,dragRunY:settings.dragRunY,dragRunOpacity:settings.dragRunOpacity,dragBrandVisible:settings.dragBrandVisible,dragBrandSize:settings.dragBrandSize,dragBrandX:settings.dragBrandX,dragBrandY:settings.dragBrandY,dragBrandOpacity:settings.dragBrandOpacity}),info:()=>globalThis.FrontvexOfficialVehicleInfo.cache.get(),host,rate:hudEffectiveHz,onChange:()=>applyVisibility(),requestFeed});
   window.addEventListener("message", event => {
     if (event.source !== window || event.origin !== origin) return;
     const m = event.data;
     if (!m || typeof m !== "object") return;
     if (m.nfsu2 === "feed-ready") {if(m.v===1&&Array.isArray(m.feeds)&&m.feeds.includes("car"))feedReady = true; return;}
     if(m.nfsu2==="car-info"){globalThis.FrontvexOfficialVehicleInfo.cache.observe(m);return;}
-    if(m.nfsu2==="car"&&m.v===1){try{viewContext.observeCar(m);syncViewMode();const ev=sessionContext.observe(m);if(ev.includes("finish"))fvNotifications.gameEvent("finish");if(ev.includes("restart"))lastRaceRestartAt=Date.now();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}const now=performance.now();if(now-lastContextUi>=250){lastContextUi=now;updateOfficialContextUi();fvNotifications.feedTick();}}catch(_contextError){/* isolate local context */}}
-    if(m.nfsu2==="car"){const vehicleInfo=globalThis.FrontvexOfficialVehicleInfo.cache;vehicleInfo.observe(m);if(m.v===1){try{dragHUD.feed(m);}catch(_dragError){/* isolate Drag HUD */}}if(vehicleInfo.needsRefresh())window.postMessage({nfsu2:"car-on"},origin);}
+    if(m.nfsu2==="car"&&m.v===1){try{viewContext.observeCar(m);syncViewMode();const ev=sessionContext.observe(m);if(ev.includes("finish"))fvNotifications.gameEvent("finish");if(ev.includes("restart"))lastRaceRestartAt=Date.now();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}const now=performance.now();if(now-lastContextUi>=250){lastContextUi=now;if(menuOpen)updateOfficialContextUi();fvNotifications.feedTick();}}catch(_contextError){/* isolate local context */}}
+    if(m.nfsu2==="car"){const vehicleInfo=globalThis.FrontvexOfficialVehicleInfo.cache;vehicleInfo.observe(m);if(m.v===1){try{dragHUD.feed(m);}catch(_dragError){/* isolate Drag HUD */}}if(vehicleInfo.needsRefresh())requestFeed();}
     if(m.nfsu2==="car"){
       const previous=officialBoost!==null;
       officialBoost=globalThis.FrontvexOfficialTelemetry.boost(m);
@@ -14154,13 +14159,12 @@ void main(){
   // Input guard is inert unless the user enables the Damage System and critical damage is active.
   syncThrottleGuard();
   function updateOfficialContextUi(){const c=sessionContext.get();const set=(id,t)=>{const e=mget(id);if(e&&e.textContent!==t)e.textContent=t;};const v=viewContext.details();const pct=x=>x===null?"Unknown":Math.round(x*100)+"%";set("officialViewStatus",v?"Official view: "+(v.camera||"Unknown")+(v.lookBack===true?" · Look Back":"")+(v.hidden===true?" · HUD hidden":"")+" · Rain "+pct(v.rain)+" · Wet "+pct(v.wet)+" · "+v.source+(v.viewLive?" · View live":"")+(v.daytime===null?"":v.daytime?" · Daytime ON":" · Daytime OFF"):"Official view: unavailable");set("officialMapStatus",c?.city?"Official map: "+c.city+(c.district?" · "+c.district:"")+(c.track?" · Track "+c.track:"")+(supportedCity()?"":" · No pin dataset"):"Official map unavailable · manual fallback");set("officialRaceStatus",c?"Official event: "+(c.kind||"None")+" · "+c.phase+(c.name?" · "+c.name:"")+(lastRaceRestartAt&&Date.now()-lastRaceRestartAt<5000?" · Restart detected":""):"Official race unavailable");set("officialDamageStatus",c?.damage===null||!c?"Official Crash Damage: unavailable":"Official Crash Damage: "+(c.damage?"ON · Dents "+(c.dents??"—"):"OFF")+" · separate from FRONTVEX simulated damage");}
-  const requestFeed = () => window.postMessage({nfsu2:"car-on"},origin);
   requestFeed();
   const retry = setInterval(() => {
     if (feedReady) clearInterval(retry);
     else requestFeed();
   },1500);
-  const contextHeartbeat=setInterval(()=>{expireView();syncViewMode();if(document.hidden)return;updateOfficialContextUi();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}if(sessionContext.recovery())requestFeed();fvNotifications.feedTick();},1000);
+  const contextHeartbeat=setInterval(()=>{expireView();syncViewMode();if(document.hidden)return;if(menuOpen)updateOfficialContextUi();const city=effectiveCity();if(city!==lastEffectiveCity){lastEffectiveCity=city;pmOnSetting("markersCity");worldMap?.kick();}if(sessionContext.recovery())requestFeed();fvNotifications.feedTick();},1000);
   window.addEventListener("pagehide", () => {
     clearInterval(contextHeartbeat);updateSpeedSensation(0);
     void flushChanges();

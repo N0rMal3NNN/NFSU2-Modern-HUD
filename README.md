@@ -4,16 +4,16 @@
 >
 > A special thank you to our friend OBD Gaming for the original idea behind the FRONTVEX in-game phone. Your inspiration helped bring this feature to life!
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.26 for the latest HUD improvements and current online services; offline HUD functions remain available.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.29 for the latest HUD improvements and current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.8.26 — Public BETA.**
+> **Desktop v0.12.8.29 — Public BETA.**
 >
-> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.26.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.29.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.8.26 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.29 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -39,7 +39,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.8.26 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.29 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -64,6 +64,23 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 
 ---
+
+## FRONTVEX v0.12.8.29 — Connection & Messages Hotfix
+
+**Public BETA (Chromium) · December 11, 2026**
+
+- News API connectivity repaired on the existing server.
+- Messages lists now display saved or pending conversations only. Deleting the final message hides the empty conversation; Friends remain unchanged.
+- Opening a conversation marks incoming messages as read locally, including while offline. Read receipts remain queued for current friends.
+- Preserve Read status when a P2P read receipt arrives before the delivery acknowledgment.
+- Prevent a displaced game tab from automatically taking over the signaling connection again after renewal or storage updates. Explicit Communication activation or manual registration can reconnect.
+- Restore communication after a persisted browser page restore (BFCache); existing backoff, policy requirements and car-feed rules remain in place.
+- Includes the continuous AI Tutorial and performance/stability improvements from the unpublished PC builds.
+- No additional browser permissions, registration protocol changes, Mobile update or Cloudflare changes in this client release.
+- Mobile Userscript BETA 5 remains the public mobile version.
+
+
+[Full release notes](RELEASE_NOTES_v0.12.8.29.md).
 
 ## v0.12.8.26 — Advanced AI Intelligence & Official Telemetry
 
