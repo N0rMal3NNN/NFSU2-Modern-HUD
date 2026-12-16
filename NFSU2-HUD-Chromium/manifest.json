@@ -89,6 +89,15 @@
     },
     {
       "matches": [
+        "https://nfsrevived.com/mw/*"
+      ],
+      "js": [
+        "frontvex-mw-compat.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
         "https://auth.frontvex.com/register*"
       ],
       "js": [
