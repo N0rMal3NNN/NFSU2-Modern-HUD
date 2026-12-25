@@ -22,6 +22,8 @@ async function post(path,data){
   const r=await fetch(BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
   let j;try{j=await r.json();}catch{throw new Error('HTTP_'+r.status);}if(!r.ok||!j?.ok){const e=new Error(typeof j?.code==='string'&&/^[A-Z_0-9]{1,50}$/.test(j.code)?j.code:'HTTP_'+r.status);if(path==='/v1/backup'){if(e.message==='BACKUP_COOLDOWN'){e.cooldowns=j.cooldowns;e.operation=j.operation;e.retryAfterMs=j.retryAfterMs;}if(e.message==='BACKUP_DAILY_LIMIT'){e.used=j.used;e.limit=j.limit;}if(e.message==='BACKUP_TOO_LARGE')e.maxKiB=j.maxKiB;}throw e;}return j;
 }
+// Accept whole-day server-confirmed reservations, bounded to 1–365 days.
+function validReservationExpiry(last,expires){const d=expires-last;return Number.isSafeInteger(last)&&Number.isSafeInteger(expires)&&d>=86400000&&d<=365*86400000&&d%86400000===0;}
 const PENDING='frontvexRegistrationPendingV2';
 const AUTH='https://auth.frontvex.com';
 const nonceOK=n=>typeof n==='string'&&/^[a-f0-9]{64}$/.test(n);
@@ -36,10 +38,10 @@ async function signedReserve(phoneNumber,nonce,turnstileToken,privacyAction,user
   const privacy={action:privacyAction,version:PRIVACY_VERSION,minAge:PRIVACY_MIN_AGE,...(privacyAction==='accept'?{username}:{} )};
   const data=new TextEncoder().encode('frontvex-registry-privacy-v2\n'+nonce+'\n'+phoneNumber+'\n'+publicKey+'\n'+privacy.action+'\n'+privacy.version+'\n'+privacy.minAge+'\n'+(privacy.username??''));
   const signature=hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,data));
-  const r=await post('/v1/reserve',{nonce,publicKey,phoneNumber,signature,privacy,...(turnstileToken?{turnstileToken}:{})});
+  const r=await post('/v1/reserve',{nonce,publicKey,phoneNumber,signature,privacy,reservationExpiryVersion:2,...(turnstileToken?{turnstileToken}:{})});
   const id=accountId||'FVX-'+hex(await crypto.subtle.digest('SHA-256',Uint8Array.from(publicKey.match(/../g),x=>parseInt(x,16))));
   const permanent=r.permanent===true;
-  if(r.id!==id||r.number!==phoneNumber||!Number.isFinite(r.lastActive)||(permanent?r.expiresAt!==null:(!Number.isFinite(r.expiresAt)||r.expiresAt-r.lastActive!==15*86400000)))throw Error('BAD_SERVER_RESPONSE');
+  if(r.id!==id||r.number!==phoneNumber||!Number.isFinite(r.lastActive)||(permanent?r.expiresAt!==null:(!Number.isFinite(r.expiresAt)||!validReservationExpiry(r.lastActive,r.expiresAt))))throw Error('BAD_SERVER_RESPONSE');
   if(!r.privacy)throw Error('RECEIPT_MISSING');if(!validReceipt(r.privacy,id))throw Error('RECEIPT_INVALID');if(r.privacy.status!=='accepted')throw Error('PRIVACY_REQUIRED');
   return r;
 }

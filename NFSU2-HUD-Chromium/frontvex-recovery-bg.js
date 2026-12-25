@@ -13,8 +13,8 @@ const fvxRecovery=(()=>{
    const {key,publicKey}=await identity();
    const bytes=new TextEncoder().encode(['frontvex-recovery-v1',nonce,action,publicKey,secret||'',nextDigest||''].join('\n'));
    const signature=hex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,bytes));
-   const r=await post('/v1/recovery',{action,nonce,publicKey,signature,...(secret?{secret}:{}),...(nextDigest?{nextDigest}:{}),...(token?{turnstileToken:token}:{})});
-   if(!idOK(r.id)||!numberOK(r.number)||!Number.isFinite(r.lastActive)||r.permanent!==true&&r.expiresAt-r.lastActive!==15*86400000||r.permanent===true&&r.expiresAt!==null||!validReceipt(r.privacy,r.id)||r.privacy.status!=='accepted'||typeof r.enrolled!=='boolean')throw Error('BAD_SERVER_RESPONSE');
+   const r=await post('/v1/recovery',{action,nonce,publicKey,signature,reservationExpiryVersion:2,...(secret?{secret}:{}),...(nextDigest?{nextDigest}:{}),...(token?{turnstileToken:token}:{})});
+   if(!idOK(r.id)||!numberOK(r.number)||!Number.isFinite(r.lastActive)||r.permanent!==true&&!validReservationExpiry(r.lastActive,r.expiresAt)||r.permanent===true&&r.expiresAt!==null||!validReceipt(r.privacy,r.id)||r.privacy.status!=='accepted'||typeof r.enrolled!=='boolean')throw Error('BAD_SERVER_RESPONSE');
    return r;
  }
  async function persist(r,restore){

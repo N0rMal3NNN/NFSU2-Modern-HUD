@@ -4,16 +4,16 @@
 >
 > A special thank you to our friend OBD Gaming for the original idea behind the FRONTVEX in-game phone. Your inspiration helped bring this feature to life!
 
-> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.29 for the latest HUD improvements and current online services; offline HUD functions remain available.
+> **Legal & Security update — 30 November 2026:** [Current legal documents (2026-11-30.3)](legal/README.md). Legal review is pending. Update to v0.12.8.35 for the latest HUD improvements and current online services; offline HUD functions remain available.
 
-> **Desktop v0.12.8.29 — Public BETA.**
+> **Desktop v0.12.8.35 — Public BETA.**
 >
-> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.29.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
+> **Public LIVE BETA — Frontvex online services are available for experimental testing.** Current policy acceptance is required for online access. [What's new](RELEASE_NOTES_v0.12.8.35.md) · Feedback and privacy requests: [contact@frontvex.com](mailto:contact@frontvex.com).
 
 > **Frontvex Phone, GPS & Automatic Speedometer — Desktop BETA.** [Read the full release notes](RELEASE_NOTES_v0.11.58.md). Includes a customizable 2D/3D in-game phone, automatic HUD selection, GPS markers and optional Frontvex communication. The new mobile build is not ready; Userscript BETA 5 remains available.
 > Frontvex online services remain experimental.
 
-**Current desktop version: v0.12.8.29 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
+**Current desktop version: v0.12.8.35 Public BETA (Chromium) · Mobile: Userscript BETA 5 (iPhone & Android, based on v0.11.26)**
 
 FRONTVEX is a free, independently developed gaming companion offering customizable HUDs, driving statistics, visual enhancements and optional communication features. Its telemetry integration uses publicly provided, read-only interfaces.
 
@@ -39,7 +39,7 @@ Thank you for being part of our journey.
 
 ## Download
 
-**Latest desktop version: v0.12.8.29 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
+**Latest desktop version: v0.12.8.35 Public BETA.** The desktop release ZIP contains only the `NFSU2-HUD-Chromium/` extension folder.
 
 - **[Download Latest — Chromium ZIP](https://github.com/N0rMal3NNN/NFSU2-Modern-HUD/raw/refs/heads/main/downloads/NFSU2_Modern_HUD_LATEST_Chromium.zip)** — permanent link to the newest release.
 - **[Choose Version — Version Archive](DOWNLOADS.md)** — numbered builds, including older releases.
@@ -64,6 +64,17 @@ For first-time installation, follow the [Installation & Upgrade Guide](INSTALLAT
 
 
 ---
+
+## FRONTVEX v0.12.8.35 — New Vehicle HUDs & Dashboard Refinements
+
+**Public BETA (Chromium) · December 25, 2026**
+
+- **New HUDs:** dedicated dashboards for the 2003 Dodge Neon and 2003 Mitsubishi Lancer ES, with HUD menu selection and automatic vehicle matching.
+- **Lancer HUD:** flat lower profile, raised lower panels, and repositioned headlight and turn-signal indicators.
+- **Online services:** client-side registration, recovery, contacts and telemetry updates. Standard temporary reservation stays at 15 days; server-confirmed expiry remains authoritative and permanent reservations are unaffected.
+- No new browser permissions, server deployment, or mobile build changes. Final live-game indicator and online-flow validation remains pending.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.35.md).
 
 ## FRONTVEX v0.12.8.29 — Connection & Messages Hotfix
 

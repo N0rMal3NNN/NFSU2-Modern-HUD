@@ -19,7 +19,7 @@
   rx7:[850,400,675,342,116,30], audi:[600,282,300,152,90,26],
   nissan:[600,252,300,198,82,18], rally:[600,252,461,210,94,18],
   sport:[600,252,461,210,94,18], s2000:[600,252,190,216,100,18],
-  integra:[600,252,445,194,88,18], impreza:[600,252,300,132,86,18]
+  integra:[600,252,445,194,88,18], impreza:[600,252,300,132,86,18], dodgeneon:[1000,420,898,180,150,24], lancer:[1000,420,292,363,112,24]
  });
  function interiorSlot(style,hs,requested){const q=slots[style];if(!q||!hs)return null;const [rw,rh,cx,cy,sw,sh]=q,sx=hs.width/rw,sy=hs.height/rh;const scale=Math.min(requested*Math.min(sx,sy),sw*sx/80,sh*sy/18);if(scale<.5)return null;const w=80*scale,h=18*scale;return {scale,w,h,x:hs.left+cx*sx-w/2,y:hs.top+cy*sy-h/2};}
  // Only these factory faces have verified clear space in the offline 1920x1080 HUD fixture.

@@ -1,8 +1,19 @@
 # NFSU2 Modern HUD — Changelog
 
-All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.29 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
+All notable changes to the unofficial NFSU2.xyz Modern HUD browser extension. **Latest: v0.12.8.35 Public BETA (desktop extension). Userscript BETA 5 (phones and tablets, v0.11.26.5) is based on v0.11.26.**
 
 This cumulative changelog describes the updates **since the first public GitHub release, v0.9.9**, including additions, adjustments and regression fixes. Versions not listed here were not distributed as separate ZIP milestones.
+
+## FRONTVEX v0.12.8.35 — New Vehicle HUDs & Dashboard Refinements
+
+**Public BETA (Chromium) · December 25, 2026**
+
+- **New HUDs:** dedicated dashboards for the 2003 Dodge Neon and 2003 Mitsubishi Lancer ES, with HUD menu selection and automatic vehicle matching.
+- **Lancer HUD:** flat lower profile, raised lower panels, and repositioned headlight and turn-signal indicators.
+- **Online services:** client-side registration, recovery, contacts and telemetry updates. Standard temporary reservation stays at 15 days; server-confirmed expiry remains authoritative and permanent reservations are unaffected.
+- No new browser permissions, server deployment, or mobile build changes. Final live-game indicator and online-flow validation remains pending.
+
+[Full release notes](RELEASE_NOTES_v0.12.8.35.md).
 
 ## FRONTVEX v0.12.8.29 — Connection & Messages Hotfix
 

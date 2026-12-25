@@ -163,7 +163,7 @@
     function expiryStatus(){
       const r=state?.profile?.registry;if(!r||r.permanent===true)return '';
       const left=r.expiresAt-Date.now();
-      if(left<=0)return 'Your phone number reservation has expired after 15 days of inactivity. Reconnect to reserve it again.';
+      if(left<=0)return 'Your last confirmed reservation date has passed. Reconnect to check and renew your number.';
       if(left<=DAY)return 'Final warning: your number expires within 24 hours. Reconnect to renew.';
       if(left<=3*DAY)return 'Your phone number expires within 3 days. Reconnect to renew.';
       return '';
@@ -213,7 +213,7 @@
         if(r?.code==='VERIFICATION_EXPIRED'){notice='Verification cancelled or expired. Please try again.';error=true;lastAttempt=Date.now();options.onVerificationReturn?.(false);return;}
         if(!r?.ok)return;
         lastAttempt=Date.now();
-        if(r.result?.ok){await saveReservation(r.result,r.username,r.number,true,true);notice=r.result.permanent?'Permanent reservation verified.':'Phone number verified and reserved for 15 days.';}
+        if(r.result?.ok){await saveReservation(r.result,r.username,r.number,true,true);notice=r.result.permanent?'Permanent reservation verified.':'Phone number verified. See the server-confirmed renewal date.';}
         else {notice='Registration not completed: '+(r.result?.code||'SERVER_UNAVAILABLE')+'. Please retry.';error=true;}
         await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce:r.nonce});
         options.onVerificationReturn?.(!error);
@@ -375,7 +375,7 @@
       const c=card(p,'Legal & Security'),a=state.profile.privacy;
       note(c,a?.pendingWithdrawal?'Withdrawal pending server confirmation.':privacyReady()?'Server confirmed · version '+a.version+' · '+new Date(a.at).toLocaleString():privacyOK()?'Accepted locally · awaiting server confirmation. Reserve or renew your number.':'Not accepted yet. Required to reserve a number and to use online communication.');
       if(a?.pendingWithdrawal){c.append(button('Retry withdrawal',withdrawPrivacy));return;}
-      renderLegalDocuments(c);renderAcceptanceHistory(c);const support=card(c,'Contact & Support');note(support,PRIVACY_CONTACT);note(support,'For account help, privacy requests or private security reports. Never send private keys or recovery secrets.');
+      note(c,'Reservation policy (2026-12-25): standard reservations expire after 15 days without successful renewal. The server-confirmed expiry date is authoritative; a longer period applies only when the server confirms it for your reservation. Other retention periods are unchanged. Existing accepted policy documents remain available unchanged.');renderLegalDocuments(c);renderAcceptanceHistory(c);const support=card(c,'Contact & Support');note(support,PRIVACY_CONTACT);note(support,'For account help, privacy requests or private security reports. Never send private keys or recovery secrets.');
       c.append(button('Download Acceptance Receipt',downloadAcceptanceReceipt,'primary'));
       if(a)c.append(button('Withdraw acceptance & disconnect',()=>ask('Withdraw your acceptance? Online communication and renewals stop immediately. The withdrawal will be sent to the server; if offline it remains pending. Local data is kept.',withdrawPrivacy),'danger'));
       if(PRIVACY_CONTACT)note(c,PRIVACY_CONTACT_LINE+PRIVACY_CONTACT);
@@ -400,7 +400,7 @@
           const nonce=reply.nonce;
           notice='Complete security verification in the popup.';render();
           reply=await embeddedVerification(nonce);
-          if(reply?.ok){await saveReservation(reply,user,num,true,true);await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});notice=reply.permanent?'Permanent reservation verified.':'Phone number verified and reserved for 15 days.';tab='profile';options.onVerificationReturn?.(true);return;}
+          if(reply?.ok){await saveReservation(reply,user,num,true,true);await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});notice=reply.permanent?'Permanent reservation verified.':'Phone number verified. See the server-confirmed renewal date.';tab='profile';options.onVerificationReturn?.(true);return;}
           if(reply?.code==='VERIFICATION_CANCELLED'){notice='Verification cancelled. The game remains open.';error=true;return;}
           // Consume only actual completed failures, not unavailable/pending results.
           if(reply?.complete){await chrome.runtime.sendMessage({type:'frontvex-registry-consumed-v3',nonce});if(reply.code==='TURNSTILE_REQUIRED')reply={...reply,code:'TURNSTILE_REJECTED'};}
@@ -416,7 +416,7 @@
         }
         await saveReservation(reply,user,num,manual);
         if(manual)tab='profile';
-        notice=reply.permanent===true?'Permanent reservation verified. Your number remains yours until you change it.':expired?'Your old reservation expired. The number is now reserved again for 15 days.':manual?'Phone number verified and reserved for 15 days.':'Phone number renewed for 15 days.';
+        notice=reply.permanent===true?'Permanent reservation verified. Your number remains yours until you change it.':expired?'Reservation verified again. See the updated renewal date.':manual?'Phone number verified. See the server-confirmed renewal date.':'Phone number renewed. See the updated renewal date.';
       }catch(e){const code=/^[A-Z_0-9]{1,50}$/.test(e?.message||'')?e.message:'SERVER_UNAVAILABLE';notice='Number registry: '+code+'. Your local profile and existing reservation are unchanged. '+expiryStatus();error=true;}
       finally{working=false;render();}
     }
@@ -434,6 +434,7 @@
       }else field('FVX ID','Not registered');
       const first=r?.firstVerifiedAt||state.profile.privacy?.receipt?.at;
       field('Registered on (first confirmation)',r&&Number.isFinite(first)?new Date(first).toLocaleString():'Not available');
+      note(c,'Reservation policy (2026-12-25): standard reservations expire after 15 days without successful renewal. The server-confirmed expiry date is authoritative; a longer period applies only when the server confirms it for your reservation. Other retention periods are unchanged. Existing accepted policy documents remain available unchanged.');
       field('Renew on (before expiry)',r?.permanent?'Permanent':r&&Number.isFinite(r.expiresAt)?new Date(r.expiresAt).toLocaleString():'Not registered');
       if(r){note(c,'Last verified: '+new Date(r.lastActive).toLocaleString());c.append(button('Click to renew',()=>{if(!state.communicationEnabled||!privacyOK()){navigate('settings');showMessage('Enable Communication and accept Rules & Privacy before renewing.',true);return;}void register(state.profile.username,state.profile.number,true);},'primary'));}
       else c.append(button('Go to Settings to register',()=>navigate('settings'),'primary'));

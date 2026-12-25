@@ -1,4 +1,4 @@
-/* FRONTVEX NFSU2 Modern HUD v0.12.8.29 Public BETA — AI Tutorial & Performance Stability. 
+/* FRONTVEX NFSU2 Modern HUD v0.12.8.35 Public BETA — Dodge Neon & Lancer ES HUDs, 15-day reservations. 
  * Numpad + opens/closes an in-game settings panel.
  * Numpad - toggles the ENTIRE custom Modern HUD (not the game's own HUD).
  * No modification to NFSU2's game code, rendering buffers, or physics.
@@ -31,6 +31,7 @@
     ["AUDI_A3","Audi A3 3.2 quattro"],
     ["AUDI_TT","Audi TT 3.2 quattro"],
     ["CADILLAC_ESCALADE","Cadillac Escalade"],
+    ["DODGE_NEON","Dodge Neon (2003)"],
     ["FORD_FOCUS","Ford Focus ZX3"],
     ["FORD_MUSTANG","Ford Mustang GT"],
     ["HONDA_CIVIC","Honda Civic Si"],
@@ -46,6 +47,7 @@
     ["MAZDA_RX8","Mazda RX-8"],
     ["MITSUBISHI_3000GT","Mitsubishi 3000GT"],
     ["MITSUBISHI_ECLIPSE","Mitsubishi Eclipse GSX"],
+    ["MITSUBISHI_LANCER_ES","Mitsubishi Lancer ES (2003)"],
     ["MITSUBISHI_EVO8","Mitsubishi Lancer Evolution VIII"],
     ["NISSAN_240SX","Nissan 240SX"],
     ["NISSAN_350Z","Nissan 350Z"],
@@ -80,12 +82,14 @@
     s2000: { name: "Honda S2000 (AP1) — Digital LED Cluster", implemented: true },
     integra: { name: "Honda Integra Type R (DC2) — Analog Twin Dial", implemented: true },
     impreza: { name: "Subaru Impreza RS — Twin Dial + Centre Display", implemented: true },
+    dodgeneon: { name: "Dodge Neon (2003) — Four-Gauge Cluster", implemented: true },
+    lancer: { name: "Mitsubishi Lancer ES (2003) — Wide Arc Cluster", implemented: true },
     old: { name: "Old Style HUD", implemented: false },
     retro2000: { name: "2000s HUD", implemented: false }
   });
 
   // ===================== v0.10.0 Colors & Materials (per HUD style) =====================
-  const TH_STYLES=["analog","corolla","rx7","civic","audi","nissan","rally","sport","s2000","integra","impreza"];
+  const TH_STYLES=["analog","corolla","rx7","civic","audi","nissan","rally","sport","s2000","integra","impreza","dodgeneon","lancer"];
   const TH_COLOR_KEYS=["needle","numbers","redline","odoDigits","odoBg","frameColor","bgColor","faceColor"];
   const TH_MAT_KEYS=["frameMat","bgMat","faceMat","needleMat"];
   const TH_MATS=["original","matte","satin","gloss","chrome","brushed","carbon","leather"];
@@ -107,7 +111,9 @@
     sport:{needle:"#F4F6F8",numbers:"#F4F6F8",redline:"#FF3B2F",odoDigits:"#72F6D6",odoBg:"#031210",frameColor:"#9AA0A8",bgColor:"#25211F",faceColor:"#121418"},
     s2000:{needle:"#FF8A24",numbers:"#F4F3EF",redline:"#FF2B1D",odoDigits:"#FF5A26",odoBg:"#4A2019",frameColor:"#6B6F77",bgColor:"#17181B",faceColor:"#0B0C0E"},
     integra:{needle:"#E8B23A",numbers:"#EDEDEA",redline:"#D8261C",odoDigits:"#1C2418",odoBg:"#9EA690",frameColor:"#6B7078",bgColor:"#2A3038",faceColor:"#1F2024"},
-    impreza:{needle:"#F4F4F2",numbers:"#F2F4F6",redline:"#E4262B",odoDigits:"#E9F1F5",odoBg:"#0A0C10",frameColor:"#4A4F57",bgColor:"#1B1E23",faceColor:"#0D0E10"}
+    impreza:{needle:"#F4F4F2",numbers:"#F2F4F6",redline:"#E4262B",odoDigits:"#E9F1F5",odoBg:"#0A0C10",frameColor:"#4A4F57",bgColor:"#1B1E23",faceColor:"#0D0E10"},
+    dodgeneon:{needle:"#EC3B1E",numbers:"#191919",redline:"#D9271F",odoDigits:"#45E0C8",odoBg:"#0E1413",frameColor:"#C4C6C8",bgColor:"#34363A",faceColor:"#E9E3D3"},
+    lancer:{needle:"#EE4D6C",numbers:"#ECEBE7",redline:"#E2502A",odoDigits:"#1D2414",odoBg:"#C5CF9A",frameColor:"#0E0D0C",bgColor:"#262321",faceColor:"#262321"}
   });
   const thHexOk=v=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v);
   function thClean(raw){
@@ -312,7 +318,7 @@
     hudPerformanceMode: "balanced", shiftMode: "auto", manualGreenLead: 100,
     shortcutMenu: Hotkeys.DEFAULTS.shortcutMenu, shortcutToggleHud: Hotkeys.DEFAULTS.shortcutToggleHud, shortcutSaveAll: Hotkeys.DEFAULTS.shortcutSaveAll,
     // Whole-HUD offsets in CSS pixels, separately saved for each skin.
-    hudOffsetX: 0, hudOffsetY: 0, analogHudOffsetX: 0, analogHudOffsetY: 0, corollaHudOffsetX: 0, corollaHudOffsetY: 0, civicHudOffsetX: 0, civicHudOffsetY: 0, rx7HudOffsetX: 0, rx7HudOffsetY: 0, audiHudOffsetX: 0, audiHudOffsetY: 0, nissanHudOffsetX: 0, nissanHudOffsetY: 0, rallyHudOffsetX: 0, rallyHudOffsetY: 0, sportHudOffsetX: 0, sportHudOffsetY: 0, s2000HudOffsetX: 0, s2000HudOffsetY: 0, integraHudOffsetX: 0, integraHudOffsetY: 0, imprezaHudOffsetX: 0, imprezaHudOffsetY: 0,
+    hudOffsetX: 0, hudOffsetY: 0, analogHudOffsetX: 0, analogHudOffsetY: 0, corollaHudOffsetX: 0, corollaHudOffsetY: 0, civicHudOffsetX: 0, civicHudOffsetY: 0, rx7HudOffsetX: 0, rx7HudOffsetY: 0, audiHudOffsetX: 0, audiHudOffsetY: 0, nissanHudOffsetX: 0, nissanHudOffsetY: 0, rallyHudOffsetX: 0, rallyHudOffsetY: 0, sportHudOffsetX: 0, sportHudOffsetY: 0, s2000HudOffsetX: 0, s2000HudOffsetY: 0, integraHudOffsetX: 0, integraHudOffsetY: 0, imprezaHudOffsetX: 0, imprezaHudOffsetY: 0, dodgeneonHudOffsetX: 0, dodgeneonHudOffsetY: 0, lancerHudOffsetX: 0, lancerHudOffsetY: 0,
     hudPosition: "bottom-right", hudScale: 100, analogHudScalePct: 100, hudBackgroundOpacity: 90, hudTextOpacity: 100, hudUpdateFps: 20,
     showSpeed: true, showRpm: true, showGear: true, showNitro: true, showShift: true,
     showIcons: true, showTyreIcon: true, showEngineIcon: true, showSuspIcon: true, showHandbrakeIcon: true,
@@ -406,6 +412,12 @@
     imprezaHudScalePct: 60,
     imprezaTurboOffsetX: 0, imprezaTurboOffsetY: 0, imprezaRpmOffsetX: 0, imprezaRpmOffsetY: 0, imprezaSpeedOffsetX: 0, imprezaSpeedOffsetY: 0,
     imprezaTurboSizePct: 100, imprezaRpmSizePct: 100, imprezaSpeedSizePct: 100,
+    dodgeneonHudScalePct: 60,
+    dodgeneonTurboOffsetX: 0, dodgeneonTurboOffsetY: 0, dodgeneonRpmOffsetX: 0, dodgeneonRpmOffsetY: 0, dodgeneonSpeedOffsetX: 0, dodgeneonSpeedOffsetY: 0,
+    dodgeneonTurboSizePct: 100, dodgeneonRpmSizePct: 100, dodgeneonSpeedSizePct: 100,
+    lancerHudScalePct: 60,
+    lancerTurboOffsetX: 0, lancerTurboOffsetY: 0, lancerRpmOffsetX: 0, lancerRpmOffsetY: 0, lancerSpeedOffsetX: 0, lancerSpeedOffsetY: 0,
+    lancerTurboSizePct: 100, lancerRpmSizePct: 100, lancerSpeedSizePct: 100,
     dialSpeedScale: "game",
     analogOdometerEnabled: true,
     odometerFollowCar: true,   // v0.12.8.23: the mileage counter follows the car the game reports
@@ -447,6 +459,10 @@
   const INTEGRA_SIZE_KEYS=ANALOG_SIZE_KEYS.map(key=>"integra"+key.slice(6));
   const IMPREZA_POSITION_KEYS=ANALOG_POSITION_KEYS.map(key=>"impreza"+key.slice(6));
   const IMPREZA_SIZE_KEYS=ANALOG_SIZE_KEYS.map(key=>"impreza"+key.slice(6));
+  const DODGENEON_POSITION_KEYS=ANALOG_POSITION_KEYS.map(key=>"dodgeneon"+key.slice(6));
+  const DODGENEON_SIZE_KEYS=ANALOG_SIZE_KEYS.map(key=>"dodgeneon"+key.slice(6));
+  const LANCER_POSITION_KEYS=ANALOG_POSITION_KEYS.map(key=>"lancer"+key.slice(6));
+  const LANCER_SIZE_KEYS=ANALOG_SIZE_KEYS.map(key=>"lancer"+key.slice(6));
   // V0.9.73: all styles expose relative X/Y coordinates with a true zero
   // factory starting point. Physical origins include the owner's last Honda
   // layout and keep the existing GT-R, Corolla and RX-7 placements intact.
@@ -497,7 +513,7 @@
   // user-defined profiles. This prevents subtracting old offsets twice.
   let pendingCivicProfileMigration=false;
   const COROLLA_LOCAL_LIMIT_X=65, COROLLA_LOCAL_LIMIT_Y=55;
-  const FACTORY_CAR_STYLES=Object.freeze({NISSAN_SKYLINE:"analog",TOYOTA_COROLLA:"corolla",HONDA_CIVIC:"civic",HONDA_INTEGRA:"integra",HONDA_S2000:"s2000",SUBARU_IMPREZA_25RS:"impreza",MAZDA_RX7:"rx7",AUDI_A3:"audi",AUDI_TT:"audi",NISSAN_350Z:"nissan",INFINITI_G35:"nissan",MITSUBISHI_EVO8:"rally",SUBARU_IMPREZA:"rally",TOYOTA_SUPRA:"sport",MAZDA_RX8:"sport"});
+  const FACTORY_CAR_STYLES=Object.freeze({NISSAN_SKYLINE:"analog",TOYOTA_COROLLA:"corolla",HONDA_CIVIC:"civic",HONDA_INTEGRA:"integra",HONDA_S2000:"s2000",SUBARU_IMPREZA_25RS:"impreza",DODGE_NEON:"dodgeneon",MITSUBISHI_LANCER_ES:"lancer",MAZDA_RX7:"rx7",AUDI_A3:"audi",AUDI_TT:"audi",NISSAN_350Z:"nissan",INFINITI_G35:"nissan",MITSUBISHI_EVO8:"rally",SUBARU_IMPREZA:"rally",TOYOTA_SUPRA:"sport",MAZDA_RX8:"sport"});
   let carHudStyleLinks=Object.create(null);
   let instanceHudStyles=Object.create(null), activeCarIdentity=null, lastCarSelection="";
   // The read-only feed uses internal model names, e.g. SKYLINE, 350Z, PEUGEOT.
@@ -590,7 +606,7 @@
     // Modern, GT-R, Corolla and Civic now each store a separate exact zoom.
     if(key==="hudScale")return settings.hudStyle==="modern"?"hudScale":settings.hudStyle+"HudScalePct";
     if(key==="hudOffsetX"||key==="hudOffsetY")return settings.hudStyle==="modern"?key:settings.hudStyle+"HudOffset"+key.slice(-1);
-    return ["corolla","civic","rx7","audi","nissan","rally","sport","s2000","integra","impreza"].includes(settings.hudStyle) &&
+    return ["corolla","civic","rx7","audi","nissan","rally","sport","s2000","integra","impreza","dodgeneon","lancer"].includes(settings.hudStyle) &&
       (ANALOG_POSITION_KEYS.includes(key)||ANALOG_SIZE_KEYS.includes(key))
        ? settings.hudStyle+key.slice(6) : key;
   };
@@ -735,7 +751,7 @@
       const limit=isY?COROLLA_LOCAL_LIMIT_Y:COROLLA_LOCAL_LIMIT_X;
       return Number.isFinite(n)?clamp(Math.round(n),-limit,limit):DEFAULTS[key];
     }
-    if(ANALOG_POSITION_KEYS.includes(key)||RX7_POSITION_KEYS.includes(key)||AUDI_POSITION_KEYS.includes(key)||NISSAN_POSITION_KEYS.includes(key)||RALLY_POSITION_KEYS.includes(key)||SPORT_POSITION_KEYS.includes(key)||S2000_POSITION_KEYS.includes(key)||INTEGRA_POSITION_KEYS.includes(key)||IMPREZA_POSITION_KEYS.includes(key)||key==='rx7NitroOffsetX'||key==='rx7NitroOffsetY') return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -20000, 20000) : DEFAULTS[key];
+    if(ANALOG_POSITION_KEYS.includes(key)||RX7_POSITION_KEYS.includes(key)||AUDI_POSITION_KEYS.includes(key)||NISSAN_POSITION_KEYS.includes(key)||RALLY_POSITION_KEYS.includes(key)||SPORT_POSITION_KEYS.includes(key)||S2000_POSITION_KEYS.includes(key)||INTEGRA_POSITION_KEYS.includes(key)||IMPREZA_POSITION_KEYS.includes(key)||DODGENEON_POSITION_KEYS.includes(key)||LANCER_POSITION_KEYS.includes(key)||key==='rx7NitroOffsetX'||key==='rx7NitroOffsetY') return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -20000, 20000) : DEFAULTS[key];
     if (key==="audiVariant") return ["auto","a3","tt"].includes(val)?val:"auto";
     if (key==="nissanVariant") return ["auto","350z","g35"].includes(val)?val:"auto";
     if (key==="dialSpeedScale") return val==="real"?"real":"game";
@@ -744,7 +760,7 @@
     if (key==="glassPct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5,0,100):DEFAULTS[key];
     if (key==="corollaFrameScalePct"||key==="civicFrameScalePct") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5,50,175):DEFAULTS[key];
     if (key==="corollaFrameOffsetX" || key==="corollaFrameOffsetY" || key==="civicFrameOffsetX" || key==="civicFrameOffsetY") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),-2000,2000):DEFAULTS[key];
-    if (ANALOG_SIZE_KEYS.includes(key)||COROLLA_SIZE_KEYS.includes(key)||CIVIC_SIZE_KEYS.includes(key)||RX7_SIZE_KEYS.includes(key)||AUDI_SIZE_KEYS.includes(key)||NISSAN_SIZE_KEYS.includes(key)||RALLY_SIZE_KEYS.includes(key)||SPORT_SIZE_KEYS.includes(key)||S2000_SIZE_KEYS.includes(key)||INTEGRA_SIZE_KEYS.includes(key)||IMPREZA_SIZE_KEYS.includes(key)||key==='rx7NitroSizePct') return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 50, 160) : DEFAULTS[key];
+    if (ANALOG_SIZE_KEYS.includes(key)||COROLLA_SIZE_KEYS.includes(key)||CIVIC_SIZE_KEYS.includes(key)||RX7_SIZE_KEYS.includes(key)||AUDI_SIZE_KEYS.includes(key)||NISSAN_SIZE_KEYS.includes(key)||RALLY_SIZE_KEYS.includes(key)||SPORT_SIZE_KEYS.includes(key)||S2000_SIZE_KEYS.includes(key)||INTEGRA_SIZE_KEYS.includes(key)||IMPREZA_SIZE_KEYS.includes(key)||DODGENEON_SIZE_KEYS.includes(key)||LANCER_SIZE_KEYS.includes(key)||key==='rx7NitroSizePct') return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5, 50, 160) : DEFAULTS[key];
     if (key === "analogGlowPercent") return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)/5)*5,0,100) : DEFAULTS[key];
     if (key === "speedDepth") return ["off","subtle","medium"].includes(val) ? val : "subtle";
     if (key === "hudPerformanceMode") return ["eco","balanced","smooth","high"].includes(val) ? val : "balanced";
@@ -762,8 +778,8 @@
     if (key === "shiftMode") return val === "manual" ? "manual" : "auto";
     if (key === "manualGreenLead") return [0, 100, 250].includes(Number(val)) ? Number(val) : 100;
     if (key === "hudPosition") return allowedPositions.has(val) ? val : DEFAULTS[key];
-    if (key === "hudOffsetX" || key === "hudOffsetY" || /^(analog|corolla|civic|rx7|audi|nissan|rally|sport|s2000|integra|impreza)HudOffset[XY]$/.test(key)) return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -20000, 20000) : DEFAULTS[key];
-    if (["hudScale","analogHudScalePct","corollaHudScalePct","civicHudScalePct","rx7HudScalePct","audiHudScalePct","nissanHudScalePct","rallyHudScalePct","sportHudScalePct","s2000HudScalePct","integraHudScalePct","imprezaHudScalePct"].includes(key)) return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),10,500) : DEFAULTS[key];
+    if (key === "hudOffsetX" || key === "hudOffsetY" || /^(analog|corolla|civic|rx7|audi|nissan|rally|sport|s2000|integra|impreza|dodgeneon|lancer)HudOffset[XY]$/.test(key)) return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)), -20000, 20000) : DEFAULTS[key];
+    if (["hudScale","analogHudScalePct","corollaHudScalePct","civicHudScalePct","rx7HudScalePct","audiHudScalePct","nissanHudScalePct","rallyHudScalePct","sportHudScalePct","s2000HudScalePct","integraHudScalePct","imprezaHudScalePct","dodgeneonHudScalePct","lancerHudScalePct"].includes(key)) return Number.isFinite(Number(val)) ? clamp(Math.round(Number(val)),10,500) : DEFAULTS[key];
     if(key === "statusHudLayout")return val==="vertical"?"vertical":"horizontal";
     if(key === "statusHudScale")return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),40,220):DEFAULTS[key];
     if(key === "statusHudX" || key === "statusHudY")return Number.isFinite(Number(val))?clamp(Math.round(Number(val)),-2000,2000):DEFAULTS[key];
@@ -1956,8 +1972,12 @@
 .hud[data-style="impreza"]:not(.compact){width:1000px;height:420px;--cc-ink:#f2f4f6;--cc-sub:#aeb4bc;--cc-tick:#f2f4f6;--cc-red:#e4262b;--cc-needle:#f4f4f2;--cc-lcd-bg:#0a0c10;--cc-lcd-fg:#e9f1f5;--cc-lcd-cap:#7f8a96;--cc-lcd-bd:#2b2f35;--cc-lamp:#3b4146;--cc-acc:#4cc9ff;--cc-wi:35.7px}
 .hud[data-style="integra"]:not(.compact)>:not(.ig-panel){display:none!important}
 .hud[data-style="impreza"]:not(.compact)>:not(.im-panel){display:none!important}
+.hud[data-style="dodgeneon"]:not(.compact){width:1000px;height:420px;--cc-ink:#191919;--cc-sub:#35332e;--cc-sub2:#8b877c;--cc-tick:#1c1c1c;--cc-red:#d9271f;--cc-needle:#ec3b1e;--cc-lcd-bg:#0e1413;--cc-lcd-fg:#45e0c8;--cc-lcd-cap:#2f8d80;--cc-lcd-bd:#050707;--cc-lamp:#45474b;--cc-gbg:#0e1413;--cc-gfg:#45e0c8;--cc-gcap:#2f8d80;--cc-gbd:#050707;--cc-wi:29px}
+.hud[data-style="lancer"]:not(.compact){width:1000px;height:420px;--cc-ink:#ecebe7;--cc-sub:#c3c0b8;--cc-sub2:#aeaba3;--cc-tick:#ecebe7;--cc-red:#e2502a;--cc-needle:#ee4d6c;--cc-lcd-bg:#c5cf9a;--cc-lcd-fg:#1d2414;--cc-lcd-cap:#4d5638;--cc-lcd-bd:#0b0b0a;--cc-lamp:#3d3a37;--cc-gbg:#c5cf9a;--cc-gfg:#1d2414;--cc-gcap:#4d5638;--cc-gbd:#0b0b0a;--cc-wi:29px}
+.hud[data-style="dodgeneon"]:not(.compact)>:not(.dn-panel){display:none!important}
+.hud[data-style="lancer"]:not(.compact)>:not(.lc-panel){display:none!important}
 .cc-panel{position:absolute;inset:0;width:1000px;height:420px;display:none;pointer-events:none;font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif}
-.hud[data-style="integra"]:not(.compact) .ig-panel,.hud[data-style="impreza"]:not(.compact) .im-panel{display:block}
+.hud[data-style="integra"]:not(.compact) .ig-panel,.hud[data-style="impreza"]:not(.compact) .im-panel,.hud[data-style="dodgeneon"]:not(.compact) .dn-panel,.hud[data-style="lancer"]:not(.compact) .lc-panel{display:block}
 .cc-frame{position:absolute;inset:0;isolation:isolate}
 .cc-housing{position:absolute;inset:0;width:1000px;height:420px;opacity:var(--analog-bg-opacity,.9);filter:drop-shadow(0 9px 9px rgba(0,0,0,.6));z-index:0;overflow:visible}
 .cc-gauge{position:absolute;z-index:2;transform-origin:50% 50%}
@@ -1985,6 +2005,28 @@
 .hud[data-style="integra"] .cc-hub-in{fill:#26282c;stroke:#60646c;stroke-width:1}
 .hud[data-style="impreza"] .cc-hub{stroke:#c9cdd3;stroke-width:1.4}
 .hud[data-style="impreza"] .cc-hub-in{fill:#0b0c0d;stroke:#3a3e45;stroke-width:1}
+/* ---- Dodge Neon (2003) + Mitsubishi Lancer ES (2003) clusters ---- */
+.cc-num2{fill:var(--cc-sub2,var(--cc-sub));font-weight:600;text-anchor:middle;dominant-baseline:central;font-family:Arial,'Helvetica Neue',sans-serif}
+.cc-dot{fill:var(--cc-sub2,var(--cc-sub))}
+.cc-cap2{fill:var(--cc-sub2,var(--cc-sub));font:600 11px Arial,sans-serif;text-anchor:middle}
+.hud[data-style="dodgeneon"] .cc-num{font-family:Arial,'Helvetica Neue',sans-serif;font-weight:900;letter-spacing:-.6px}
+.hud[data-style="dodgeneon"] .cc-tick{stroke-width:1.7;stroke-opacity:1}.hud[data-style="dodgeneon"] .cc-tick.mid{stroke-width:2.2}.hud[data-style="dodgeneon"] .cc-tick.maj{stroke-width:3.6}
+.hud[data-style="dodgeneon"] .cc-cap{fill:var(--cc-ink);font:900 20px Arial,sans-serif;letter-spacing:.5px}
+.hud[data-style="dodgeneon"] .cc-cap.sm{font:700 11px Arial,sans-serif;letter-spacing:1px}
+.hud[data-style="dodgeneon"] .cc-scap{fill:var(--cc-ink);font:900 10px Arial,sans-serif}
+.hud[data-style="dodgeneon"] .cc-hub{stroke:#000;stroke-width:1.5}
+.hud[data-style="dodgeneon"] .cc-hub-in{fill:#151515;stroke:#2c2c2c;stroke-width:1}
+.hud[data-style="dodgeneon"] .cc-redband{stroke-linecap:butt}
+.hud[data-style="lancer"] .cc-num{font-family:Arial,'Helvetica Neue',sans-serif;font-weight:500;font-style:italic;letter-spacing:.5px}
+.hud[data-style="lancer"] .cc-num2{font-style:italic;font-weight:500}
+.hud[data-style="lancer"] .cc-tick{stroke-width:1.6}.hud[data-style="lancer"] .cc-tick.mid{stroke-width:1.8}.hud[data-style="lancer"] .cc-tick.maj{stroke-width:2.8}
+.hud[data-style="lancer"] .cc-arc{stroke-width:1.8;stroke-opacity:.95}
+.hud[data-style="lancer"] .cc-cap{font:italic 500 15px Arial,sans-serif;letter-spacing:.4px}
+.hud[data-style="lancer"] .cc-cap.unit{font:italic 600 17px Arial,sans-serif}
+.hud[data-style="lancer"] .cc-scap{font:italic 700 12.5px Arial,sans-serif;letter-spacing:1px}
+.hud[data-style="lancer"] .cc-hub{stroke:#000;stroke-width:1.5}
+.hud[data-style="lancer"] .cc-hub-in{fill:#0c0b0b;stroke:#3a3835;stroke-width:1}
+.hud[data-style="lancer"] .cc-strip{fill:#141312;stroke:#050505;stroke-width:1.5}
 .cc-lcd{position:absolute;box-sizing:border-box;border:1.5px solid var(--cc-lcd-bd);border-radius:5px;background:var(--cc-lcd-bg);box-shadow:inset 0 2px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--cc-lcd-fg);font:700 19.8px Consolas,'Courier New',monospace;z-index:3}
 .cc-lcd b{font-weight:700}
 .cc-lcd-cap{font:800 10.5px Arial,sans-serif;letter-spacing:1px;color:var(--cc-lcd-cap)}
@@ -3298,7 +3340,7 @@
   const CC_REACH=.30;                                   // needle tip = inner end of the major tick + 30 % of its length (same rule as every other skin)
   const ccN=v=>(Math.round(v*100)/100).toString();
   const ccXY=(cx,cy,r,deg)=>[cx+r*Math.sin(deg*Math.PI/180),cy-r*Math.cos(deg*Math.PI/180)];
-  const ccArc=(cx,cy,r,a0,a1)=>{const [x0,y0]=ccXY(cx,cy,r,a0),[x1,y1]=ccXY(cx,cy,r,a1);return `M${ccN(x0)} ${ccN(y0)} A${r} ${r} 0 ${Math.abs(a1-a0)>180?1:0} 1 ${ccN(x1)} ${ccN(y1)}`;};
+  const ccArc=(cx,cy,r,a0,a1)=>{if(a1<a0)[a0,a1]=[a1,a0];const [x0,y0]=ccXY(cx,cy,r,a0),[x1,y1]=ccXY(cx,cy,r,a1);return `M${ccN(x0)} ${ccN(y0)} A${r} ${r} 0 ${Math.abs(a1-a0)>180?1:0} 1 ${ccN(x1)} ${ccN(y1)}`;};
   const ccTip=g=>(g.rOut-g.majLen)+CC_REACH*g.majLen;
   /* ticks + numerals (+ red band + thin outer arc). c = {cx,cy,rOut,majLen,midLen,minLen,rNum,fs,start,sweep,majorCount,minorPer,midEvery,label,redFrom,redNum,skip0,rBand,bandW,arcR} */
   function ccDial(c){
@@ -3415,6 +3457,85 @@
       </div></div>`;}
   }];
 
+
+  /* Dodge Neon (2003): four separate cream dials in a dark housing - small temperature-style gauge (here: TURBO), speedometer (MPH outer, km/h inner),
+     tachometer 0-8 with a red band from about 6.7, small fuel-style gauge (here: NITRO, E / 1/2 / F); teal odometer window under the speedometer,
+     dark window under the tachometer (gear) and the warning lights between the tachometer and the right gauge. Black bold numerals, orange-red needles. */
+  const CC_DN_T={cx:160,cy:168,R:156,w:7,rOut:140,majLen:14,midLen:9,minLen:5,rNum:108,fs:27,fit:1,rBand:135,bandW:9,start:-126,sweep:252,minorPer:4,midEvery:2,redNum:false};
+  const CC_DN_S={cx:318,cy:168,R:162,w:7,rOut:146,majLen:13,midLen:8,minLen:5,rNum:116,fs:24,fsGame:22,start:-128};
+  const CC_DN_B={R:70,w:5,rOut:58,majLen:10,midLen:6.5,minLen:4.5,rNum:39,fs:13.5,rBand:55,bandW:4,start:-128,sweep:82,minorPer:4,midEvery:2};
+  /* Mitsubishi Lancer ES (2003): one wide dark panel without dial faces - tachometer arc on the left (0-8, red band from 6, italic numerals, x1000r/min),
+     large arc speedometer in the middle (MPH with km/h dots inside), quarter gauges on the right (temperature position = TURBO, fuel position = NITRO),
+     pale-green LCD odometer under the speedometer, slim pink needles on black hubs. */
+  const CC_LC_T={cx:183,cy:185,R:168,w:0,rOut:164,majLen:14,midLen:0,minLen:7,rNum:134,fs:28,fit:1,rBand:170,bandW:7,start:-105,sweep:145,minorPer:2,midEvery:0,arcR:164,redNum:false};
+  const CC_LC_S={cx:210,cy:234,R:216,w:0,rOut:212,majLen:15,midLen:9,minLen:6,rNum:178,fs:30,fsGame:23,start:-94,arcR:212};
+  const CC_LC_B={R:100,w:0,rOut:96,majLen:12,midLen:8,minLen:5,rNum:72,fs:16,rBand:99,bandW:6,start:108,sweep:-122,minorPer:4,midEvery:2,arcR:86};
+  const ccDnSpeed=(mph,real)=>real
+    ?(mph?{max:120,majorCount:12,step:10,minorPer:2,midEvery:0,sweep:256}:{max:200,majorCount:10,step:20,minorPer:4,midEvery:2,sweep:256})
+    :(mph?{max:250,majorCount:10,step:25,minorPer:5,midEvery:0,sweep:256}:{max:400,majorCount:10,step:40,minorPer:4,midEvery:2,sweep:256});
+  const ccLcSpeed=(mph,real)=>real
+    ?(mph?{max:120,majorCount:6,step:20,minorPer:4,midEvery:2,sweep:174}:{max:200,majorCount:10,step:20,minorPer:2,midEvery:0,sweep:174})
+    :(mph?{max:250,majorCount:10,step:25,minorPer:5,midEvery:0,sweep:174}:{max:400,majorCount:10,step:40,minorPer:2,midEvery:0,sweep:174});
+  CC_DEFS.push(
+  { p:'dn',style:'dodgeneon',key:'dodgeneon',aria:'Dodge Neon (2003) four-gauge analogue cluster',
+    box:{speed:{l:18,t:48,w:478,h:330},rpm:{l:504,t:48,w:478,h:330},dual:{l:806,t:104,w:184,h:54}},
+    hood:[{g:'speed',k:'speed',t:'c',x:318,y:168,r:162},{g:'speed',k:'turbo',t:'c',x:82,y:222,r:70},
+          {g:'rpm',k:'rpm',t:'c',x:160,y:168,r:156},{g:'rpm',k:'nitro',t:'c',x:396,y:222,r:70},
+          {g:'dual',k:'warn',t:'r',x:6,y:4,w:172,h:78,rr:22,pad:14}],
+    pad:20,rim:6,rimFill:'#1C1D1F',bodyFill:'#34363A',
+    tach:CC_DN_T,spd:CC_DN_S,sub:CC_DN_B,turboAt:{cx:82,cy:222},nitroAt:{cx:396,cy:222},
+    turboIn:'speed',nitroIn:'rpm',gearIn:'rpm',odoIn:'speed',nitroKind:'needle',initRpm:[8000,6700],fixedRpm:[8,.84],speedCfg:ccDnSpeed,
+    gameOnly:1,unitText:mph=>mph?'MPH':'km/h',inner:{r:84,fs:12.5,cap:[318,138]},
+    turboScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84},
+    nitroScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>['E','½','F'][i],redFrom:null},
+    defs:`<radialGradient id="dn-face" cx=".45" cy=".38" r=".85"><stop offset="0" stop-color="#f4f0e4"/><stop offset=".7" stop-color="#e6dfcd"/><stop offset="1" stop-color="#cbc2ab"/></radialGradient>
+<linearGradient id="dn-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e6e7"/><stop offset=".28" stop-color="#8b8e91"/><stop offset=".55" stop-color="#cfd1d3"/><stop offset=".8" stop-color="#5d6064"/><stop offset="1" stop-color="#b9bbbd"/></linearGradient>
+<radialGradient id="dn-hub" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3d3d3d"/><stop offset=".6" stop-color="#151515"/><stop offset="1" stop-color="#050505"/></radialGradient>`,
+    groups:()=>{const T=CC_DN_T,S=CC_DN_S,B=CC_DN_B;return `
+      <div id="dn-speed-group" class="cc-gauge" style="left:18px;top:48px;width:478px;height:330px"><svg class="cc-dial" viewBox="0 0 478 330">
+        <g id="dn-turbo-grp">${ccFace('dn',82,222,B.R,B.w)}<g id="dn-turbo-scale" class="cc-sm"></g><text class="cc-scap" x="96" y="262">TURBO</text>${ccNeedle('dn','dn-turbo-needle',82,222,ccTip(B),2.6,8,B.start,'blade',13)}</g>
+        <g id="dn-speed-dial">${ccFace('dn',S.cx,S.cy,S.R,S.w)}<g id="dn-speed-scale"></g><text id="dn-speed-unit" class="cc-cap" x="318" y="124">MPH</text></g>
+        ${ccNeedle('dn','dn-speed-needle',S.cx,S.cy,ccTip(S),4,16,S.start,'blade',26)}
+      </svg><div id="dn-odo-box" class="cc-lcd cc-lcd-odo" style="left:262px;top:236px;width:112px;height:30px"><div id="dn-odo-digits" class="cc-odo"></div><span class="cc-lcd-cap">KM</span></div></div>
+      <div id="dn-rpm-group" class="cc-gauge" style="left:504px;top:48px;width:478px;height:330px"><svg class="cc-dial" viewBox="0 0 478 330">
+        <g id="dn-nitro-grp">${ccFace('dn',396,222,B.R,B.w)}<g id="dn-nitro-scale" class="cc-sm"></g><text class="cc-scap" x="410" y="262">NITRO</text>${ccNeedle('dn','dn-nitro-needle',396,222,ccTip(B),2.6,8,B.start,'blade',13)}</g>
+        <g id="dn-rpm-dial">${ccFace('dn',T.cx,T.cy,T.R,T.w)}<g id="dn-rpm-scale"></g><text class="cc-cap" x="160" y="114">RPM</text><text class="cc-cap sm" x="160" y="130">X 1000</text></g>
+        ${ccNeedle('dn','dn-rpm-needle',T.cx,T.cy,ccTip(T),4,16,T.start,'blade',26)}
+      </svg><div id="dn-gear-box" class="cc-lcd cc-gear" style="left:118px;top:232px;width:84px;height:30px"><span class="cc-lcd-cap">GEAR</span><b id="dn-gear">N</b></div>
+        <div id="dn-shift" class="cc-shift" aria-label="Shift guide"><i style="left:126px;top:272px"></i><i style="left:150px;top:272px"></i><i style="left:174px;top:272px"></i></div></div>
+      <div id="dn-dual-group" class="cc-gauge" style="left:806px;top:104px;width:184px;height:54px"><div id="dn-warnings" class="cc-warnings" style="left:0;top:6px;width:184px" aria-label="Telemetry warnings">${ccWarn('dn')}</div></div>`;}
+  },
+  { p:'lc',style:'lancer',key:'lancer',aria:'Mitsubishi Lancer ES (2003) wide analogue cluster',
+    box:{rpm:{l:10,t:70,w:330,h:350},speed:{l:290,t:40,w:420,h:330},dual:{l:740,t:40,w:250,h:380}},
+    hood:[{g:'rpm',k:'rpm',t:'r',x:16,y:20,w:316,h:290,rr:130},{g:'rpm',k:'rpm',t:'r',x:20,y:300,w:350,h:42,rr:8,pad:10},{g:'rpm',k:'rpm',t:'r',x:16,y:190,w:354,h:152,rr:6,pad:10},
+          {g:'speed',k:'speed',t:'c',x:210,y:234,r:212},{g:'speed',k:'speed',t:'r',x:-40,y:200,w:500,h:166,rr:8},
+          {g:'dual',k:'turbo',t:'c',x:86,y:108,r:98},{g:'dual',k:'nitro',t:'c',x:112,y:258,r:98},{g:'dual',k:'turbo',t:'r',x:-20,y:40,w:250,h:300,rr:50},
+          {g:'dual',k:'warn',t:'r',x:-20,y:336,w:262,h:36,rr:8,pad:10},{g:'dual',k:'nitro',t:'r',x:-20,y:230,w:262,h:142,rr:6,pad:10}],
+    pad:16,rim:7,rimFill:'#0E0D0C',bodyFill:'#262321',
+    tach:CC_LC_T,spd:CC_LC_S,sub:CC_LC_B,turboAt:{cx:86,cy:108},nitroAt:{cx:112,cy:258},
+    turboIn:'dual',nitroIn:'dual',gearIn:'rpm',odoIn:'speed',nitroKind:'needle',initRpm:[8000,6000],fixedRpm:[8,.75],speedCfg:ccLcSpeed,
+    gameOnly:1,unitText:mph=>mph?'MPH':'km/h',inner:{r:140,fs:12.5,dot:2.2,dotR:158,cap:[330,300]},
+    turboScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>["−1","0","+1"][i],redFrom:.84},
+    nitroScale:{majorCount:2,minorPer:4,midEvery:2,label:i=>['E','½','F'][i],redFrom:null},
+    defs:`<radialGradient id="lc-hub" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#3a3836"/><stop offset=".6" stop-color="#121110"/><stop offset="1" stop-color="#030303"/></radialGradient>`,
+    groups:()=>{const T=CC_LC_T,S=CC_LC_S,B=CC_LC_B;return `
+      <div id="lc-rpm-group" class="cc-gauge" style="left:10px;top:70px;width:330px;height:350px"><svg class="cc-dial" viewBox="0 0 330 350">
+        <rect class="cc-strip" x="20" y="274" width="320" height="38" rx="4"/>
+        <g id="lc-rpm-dial"><g id="lc-rpm-scale"></g><text class="cc-cap" x="120" y="172">x1000r/min</text></g>
+        ${ccNeedle('lc','lc-rpm-needle',T.cx,T.cy,ccTip(T),3,22,T.start,'rod',20)}
+      </svg><div id="lc-gear-box" class="cc-lcd cc-gear" style="left:34px;top:279px;width:84px;height:28px"><span class="cc-lcd-cap">GEAR</span><b id="lc-gear">N</b></div>
+        <div id="lc-shift" class="cc-shift" style="top:-28px" aria-label="Shift guide"><i style="left:140px;top:317px"></i><i style="left:164px;top:317px"></i><i style="left:188px;top:317px"></i></div></div>
+      <div id="lc-speed-group" class="cc-gauge" style="left:290px;top:40px;width:420px;height:330px"><svg class="cc-dial" viewBox="0 0 420 330">
+        <g id="lc-speed-dial"><g id="lc-speed-scale"></g><text id="lc-speed-unit" class="cc-cap unit" x="378" y="262">MPH</text></g>
+        ${ccNeedle('lc','lc-speed-needle',S.cx,S.cy,ccTip(S),3.2,24,S.start,'rod',23)}
+      </svg><div id="lc-odo-box" class="cc-lcd cc-lcd-odo" style="left:140px;top:267px;width:140px;height:44px"><div id="lc-odo-digits" class="cc-odo"></div><span class="cc-lcd-cap">KM</span></div></div>
+      <div id="lc-dual-group" class="cc-gauge" style="left:740px;top:40px;width:250px;height:380px"><svg class="cc-dial" viewBox="0 0 250 380">
+        <rect class="cc-strip" x="6" y="310" width="238" height="36" rx="4"/>
+        <g id="lc-turbo-grp"><g id="lc-turbo-scale" class="cc-sm"></g><text class="cc-scap" x="70" y="146">TURBO</text>${ccNeedle('lc','lc-turbo-needle',86,108,ccTip(B),2.6,14,B.start,'rod',16)}</g>
+        <g id="lc-nitro-grp"><g id="lc-nitro-scale" class="cc-sm"></g><text class="cc-scap" x="96" y="296">NITRO</text>${ccNeedle('lc','lc-nitro-needle',112,258,ccTip(B),2.6,14,B.start,'rod',16)}</g>
+      </svg><div id="lc-warnings" class="cc-warnings" style="left:8px;top:308px;width:234px" aria-label="Telemetry warnings">${ccWarn('lc')}</div></div>`;}
+  });
+
   function ccBuild(D){
     const p=D.p,panel=document.createElement('div');
     panel.id=p+'-panel';panel.className='cc-panel '+p+'-panel';panel.setAttribute('aria-label',D.aria);
@@ -3424,8 +3545,8 @@
       <linearGradient id="${p}-shade-rim" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="400"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
       <linearGradient id="${p}-shade-body" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="400"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
       <filter id="${p}-goo" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="620"><feGaussianBlur stdDeviation="13"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/></filter>
-      <mask id="${p}-m-rim" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="620"><g id="${p}-mg-rim" filter="url(#${p}-goo)" fill="#fff"></g></mask>
-      <mask id="${p}-m-body" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="620"><g id="${p}-mg-body" filter="url(#${p}-goo)" fill="#fff"></g></mask></defs></svg>
+      <mask id="${p}-m-rim" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="620">${p==='lc'?`<clipPath id="lc-flat-rim"><rect x="-100" y="-100" width="1200" height="505"/></clipPath>`:''}<g ${p==='lc'?'clip-path="url(#lc-flat-rim)"':''}><g id="${p}-mg-rim" filter="url(#${p}-goo)" fill="#fff"></g></g></mask>
+      <mask id="${p}-m-body" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="620">${p==='lc'?`<clipPath id="lc-flat-body"><rect x="-100" y="-100" width="1200" height="498"/></clipPath>`:''}<g ${p==='lc'?'clip-path="url(#lc-flat-body)"':''}><g id="${p}-mg-body" filter="url(#${p}-goo)" fill="#fff"></g></g></mask></defs></svg>
     <div id="${p}-frame" class="cc-frame">
       <svg class="cc-housing" viewBox="0 0 1000 420" aria-hidden="true">
         <rect id="${p}-hood-rim" x="-100" y="-100" width="1200" height="620" fill="${D.rimFill}" mask="url(#${p}-m-rim)"/>
@@ -3450,22 +3571,32 @@
       icons:{tyre:g('tyre'),engine:g('engine'),susp:g('susp')}};
     let rpmKey='',spdKey='',spdMax=400,spdSweep=250,hoodKey='',nitroKey='';
     function rpmScale(max,redline){
-      const cap=clamp(Math.ceil(Math.max(max,redline)/1000),6,12);
-      const redFrac=clamp(redline/(cap*1000),.5,1),key=cap+':'+Math.round(redFrac*200);
+      const cap=D.fixedRpm?D.fixedRpm[0]:clamp(Math.ceil(Math.max(max,redline)/1000),6,12);
+      const redFrac=D.fixedRpm?D.fixedRpm[1]:clamp(redline/(cap*1000),.5,1),key=cap+':'+Math.round(redFrac*200);
       if(rpmKey!==key){
         rpmKey=key;
-        setHtml(ui.rpmScale,ccDial({...D.tach,fs:cap>9?D.tach.fs-2:D.tach.fs,majorCount:cap,label:i=>String(i),redFrom:redFrac<1?redFrac:null}));
+        setHtml(ui.rpmScale,ccDial({...D.tach,fs:D.tach.fit&&cap>8?D.tach.fs*Math.max(.62,8/cap):cap>9?D.tach.fs-2:D.tach.fs,majorCount:cap,label:i=>String(i),redFrom:redFrac<1?redFrac:null}));
       }
       return cap;
     }
     function speedScale(){
-      const mph=settings.speedUnit==='mph',real=settings.dialSpeedScale==='real',key=(mph?'mph':'kmh')+(real?'R':'G');
+      const mph=settings.speedUnit==='mph',real=!D.gameOnly&&settings.dialSpeedScale==='real',key=(mph?'mph':'kmh')+(real?'R':'G');
       if(spdKey===key)return;
       spdKey=key;
       const c=D.speedCfg(mph,real);
       spdMax=c.max;spdSweep=c.sweep;
-      setHtml(ui.speedScale,ccDial({...D.spd,sweep:c.sweep,majorCount:c.majorCount,minorPer:c.minorPer,midEvery:c.midEvery,label:i=>String(Math.round(i*c.step))}));
-      ui.speedUnit.textContent=mph?'mph':'km/h';
+      let second='';
+      if(D.inner){ // the real dial's second unit, printed on the inside of the main scale
+        const I=D.inner,oStep=mph?(real?20:40):(real?10:25),toMain=mph?1/1.609344:1.609344;
+        for(let v=oStep;v*toMain<=c.max+1e-9;v+=oStep){
+          const deg=D.spd.start+c.sweep*(v*toMain/c.max);
+          if(I.dot){const [dx,dy]=ccXY(D.spd.cx,D.spd.cy,I.dotR,deg);second+=`<circle class="cc-dot" cx="${ccN(dx)}" cy="${ccN(dy)}" r="${I.dot}"/>`;}
+          const [tx,ty]=ccXY(D.spd.cx,D.spd.cy,I.r,deg);second+=`<text class="cc-num2" x="${ccN(tx)}" y="${ccN(ty)}" style="font-size:${I.fs}px">${v}</text>`;
+        }
+        if(I.cap)second+=`<text class="cc-cap2" x="${I.cap[0]}" y="${I.cap[1]}">${mph?'km/h':'mph'}</text>`;
+      }
+      setHtml(ui.speedScale,ccDial({...D.spd,fs:(!real&&D.spd.fsGame)?D.spd.fsGame:D.spd.fs,sweep:c.sweep,majorCount:c.majorCount,minorPer:c.minorPer,midEvery:c.midEvery,label:i=>String(Math.round(i*c.step))})+second);
+      ui.speedUnit.textContent=D.unitText?D.unitText(mph):mph?'mph':'km/h';
     }
     setHtml(ui.turboScale,ccDial({...D.sub,...D.turboScale,cx:D.turboAt.cx,cy:D.turboAt.cy,minorPer:D.turboScale.minorPer||D.sub.minorPer,midEvery:D.turboScale.midEvery??D.sub.midEvery}));
     if(ui.nitroScale&&D.nitroScale)setHtml(ui.nitroScale,ccDial({...D.sub,...D.nitroScale,cx:D.nitroAt.cx,cy:D.nitroAt.cy,minorPer:D.nitroScale.minorPer||D.sub.minorPer,midEvery:D.nitroScale.midEvery??D.sub.midEvery}));
@@ -3473,14 +3604,14 @@
     function update(rpm,max,redline,kmh,nitro,gear){
       if(settings.hudStyle!==D.style||settings.hudMode!=='full')return;
       const cap=rpmScale(max,redline);speedScale();
-      const t=D.tach,s=D.spd,b=D.sub;
+      const t=D.tach,s=D.spd,tb={...D.sub,...D.turboScale},nb={...D.sub,...(D.nitroScale||{})};
       if(settings.showRpm)ccRot(ui.rpmNeedle,rpm/(cap*1000),t.start,t.start+t.sweep,t.cx,t.cy);
       if(settings.showSpeed){const mph=settings.speedUnit==='mph';ccRot(ui.speedNeedle,(mph?kmh/1.609344:kmh)/spdMax,s.start,s.start+spdSweep,s.cx,s.cy);}
       if(settings.showNitro){
         if(D.nitroKind==='bar'){const v=`scaleX(${clamp(nitro/NITRO_CAPACITY,0,1).toFixed(3)})`;if(nitroKey!==v){nitroKey=v;ui.nitroFill.style.transform=v;}}
-        else ccRot(ui.nitroNeedle,nitro/NITRO_CAPACITY,b.start,b.start+b.sweep,D.nitroAt.cx,D.nitroAt.cy);
+        else ccRot(ui.nitroNeedle,nitro/NITRO_CAPACITY,nb.start,nb.start+nb.sweep,D.nitroAt.cx,D.nitroAt.cy);
       }
-      if(turboVisible())ccRot(ui.turboNeedle,turboDisplay,b.start,b.start+b.sweep,D.turboAt.cx,D.turboAt.cy);
+      if(turboVisible())ccRot(ui.turboNeedle,turboDisplay,tb.start,tb.start+tb.sweep,D.turboAt.cx,D.turboAt.cy);
       if(settings.showGear&&ui.gear.textContent!==String(gear))ui.gear.textContent=String(gear);
     }
     const iconsOn=()=>settings.showIcons&&(settings.showTyreIcon||settings.showEngineIcon||settings.showSuspIcon||settings.showHandbrakeIcon);
@@ -3490,11 +3621,12 @@
       if(!active)return;
       const show=(el,on)=>{el.style.display=on?'':'none';};
       const icons=iconsOn(),odoOn=settings.analogOdometerEnabled;
-      show(ui.rpm,settings.showRpm||settings.showShift||(D.turboIn==='rpm'&&turboVisible())||(D.gearIn==='rpm'&&settings.showGear));
+      const inG=g=>(D.turboIn===g&&turboVisible())||(D.nitroIn===g&&settings.showNitro)||(D.gearIn===g&&settings.showGear)||(D.odoIn===g&&odoOn)||((D.warnIn||'dual')===g&&icons);
+      show(ui.rpm,settings.showRpm||settings.showShift||inG('rpm'));
       show(ui.rpmDial,settings.showRpm);show(ui.rpmNeedle,settings.showRpm);show(ui.shift,settings.showShift);
-      show(ui.speed,settings.showSpeed||(D.odoIn==='speed'&&odoOn)||(D.nitroIn==='speed'&&settings.showNitro));
+      show(ui.speed,settings.showSpeed||inG('speed'));
       show(ui.speedDial,settings.showSpeed);show(ui.speedNeedle,settings.showSpeed);show(ui.odoBox,odoOn);
-      show(ui.dual,icons||(D.turboIn==='dual'&&turboVisible())||(D.nitroIn==='dual'&&settings.showNitro)||(D.gearIn==='dual'&&settings.showGear)||(D.odoIn==='dual'&&odoOn));
+      show(ui.dual,inG('dual'));
       if(ui.disp)show(ui.disp,settings.showGear||settings.showNitro||icons||odoOn);
       show(ui.turboGrp,turboVisible());show(ui.nitroGrp,settings.showNitro);show(ui.gearBox,settings.showGear);
       show(ui.warnings,icons);
@@ -3530,6 +3662,8 @@
   }
   const ccIg=ccBuild(CC_DEFS[0]);
   const ccIm=ccBuild(CC_DEFS[1]);
+  const ccDn=ccBuild(CC_DEFS[2]);
+  const ccLc=ccBuild(CC_DEFS[3]);
 
   // CIV2 reuses the exact RX-7 frame shape, grid and gauge components; create
   // a separate Honda copy with unique IDs. It does NOT change the RX-7 skin.
@@ -4399,7 +4533,7 @@
         <label class="line"><input type="checkbox" id="autoSpeedometer"> Automatic Car HUD (ON / OFF)</label>
         <div class="help" id="activeCarHudIdentity">Waiting for car model / ID from Car Feed</div>
         <div class="help" id="activeCarHudAssignment"></div>
-        <select id="hudStyle" aria-label="HUD style"><option value="modern">Modern Digital HUD (default)</option><option value="analog">GT-R Analog HUD — orange / red / white</option><option value="corolla">Toyota Corolla Retro (1986) — white / amber / red</option><option value="civic">Honda Civic (EP3 style) — cream / red</option><option value="rx7">Mazda RX-7 FD — rotary black / orange / red</option><option value="audi">Audi A3 / TT — twin dial, white / red</option><option value="nissan">Nissan 350Z / Infiniti G35 — triple dial, orange / red</option><option value="rally">Mitsubishi Evo VIII / Subaru WRX STi — twin dial, white-red / blue-gold</option><option value="sport">Toyota Supra / Mazda RX-8 — cowled dials, black-orange / graphite-red</option><option value="s2000">Honda S2000 (AP1) — digital LED cluster, orange / red</option><option value="integra">Honda Integra Type R (DC2) — twin dial, black / amber / red</option><option value="impreza">Subaru Impreza RS — twin dials + centre display, black / white / red</option><option value="old" disabled>Old Style HUD (coming later)</option><option value="retro2000" disabled>2000s HUD (coming later)</option></select>
+        <select id="hudStyle" aria-label="HUD style"><option value="modern">Modern Digital HUD (default)</option><option value="analog">GT-R Analog HUD — orange / red / white</option><option value="corolla">Toyota Corolla Retro (1986) — white / amber / red</option><option value="civic">Honda Civic (EP3 style) — cream / red</option><option value="rx7">Mazda RX-7 FD — rotary black / orange / red</option><option value="audi">Audi A3 / TT — twin dial, white / red</option><option value="nissan">Nissan 350Z / Infiniti G35 — triple dial, orange / red</option><option value="rally">Mitsubishi Evo VIII / Subaru WRX STi — twin dial, white-red / blue-gold</option><option value="sport">Toyota Supra / Mazda RX-8 — cowled dials, black-orange / graphite-red</option><option value="s2000">Honda S2000 (AP1) — digital LED cluster, orange / red</option><option value="integra">Honda Integra Type R (DC2) — twin dial, black / amber / red</option><option value="impreza">Subaru Impreza RS — twin dials + centre display, black / white / red</option><option value="dodgeneon">Dodge Neon (2003) — four gauges, cream / black / red</option><option value="lancer">Mitsubishi Lancer ES (2003) — wide arc cluster, black / white / pink</option><option value="old" disabled>Old Style HUD (coming later)</option><option value="retro2000" disabled>2000s HUD (coming later)</option></select>
         <div class="two"><button id="saveInstanceHud" type="button">Save current HUD for Car ID</button><button id="resetInstanceHud" type="button">Reset HUD for this Car ID</button></div>
         <div class="help">ON: the factory HUD follows the live car model. OFF: select any HUD and it is saved automatically for this individual owned car. A stock car has no personal ID. Mileage remains separate and manually selected.</div>
       </fieldset>
@@ -4890,10 +5024,10 @@
         <div class="help">Modelled on the AP1 (2000-2003) digital cluster: a large semicircular LED bar tachometer in 100 rpm steps (the red segments flash at the redline), a 7-segment speed readout in the middle (with the gear on its right), odometer + TRIP A below it, a temperature bar on the left and a bar on the right that shows your NITRO (the game has no fuel; the temperature bar is decorative and sits at normal). Turbo size/position moves the bottom strip (temperature bar, NITRO bar and the warning icons); RPM moves the tachometer (with the shift lights); Speed moves the speed readout (with the odometer). TRIP A counts the distance driven since the page was opened or since you press Reset.</div>
         <button id="s2kTripReset" type="button" style="width:100%">Reset TRIP A</button>
       </fieldset>
-      <fieldset id="dialClusterSettings"><legend>Honda Integra Type R / Subaru Impreza RS — Cluster</legend>
-        <div class="help">Both clusters sit on the same smooth hood frame (Frame / Background / Face colours and materials are in Colors &amp; Materials). Integra Type R (DC2): black dials with white numerals and amber needles, tachometer to 10 with the red zone from 8.4, speedometer on the right, a TURBO gauge on the left and a NITRO gauge on the right, the warning lights between the dials. Impreza RS: two black dials with white numerals and a thin red ring, tachometer on the left and speedometer on the right, a compact display between them that holds the gear, the NITRO bar, the odometer and the warning lights, and the analogue TURBO gauge under the display. Turbo size/position moves the warning lights (Integra) or the whole centre display + TURBO gauge (Impreza); RPM moves the tachometer (Integra: with the TURBO gauge and the gear display); Speed moves the speedometer (Integra: with the NITRO gauge and the odometer).</div>
+      <fieldset id="dialClusterSettings"><legend>Integra Type R / Impreza RS / Neon / Lancer ES — Cluster</legend>
+        <div class="help">Both clusters sit on the same smooth hood frame (Frame / Background / Face colours and materials are in Colors &amp; Materials). Integra Type R (DC2): black dials with white numerals and amber needles, tachometer to 10 with the red zone from 8.4, speedometer on the right, a TURBO gauge on the left and a NITRO gauge on the right, the warning lights between the dials. Impreza RS: two black dials with white numerals and a thin red ring, tachometer on the left and speedometer on the right, a compact display between them that holds the gear, the NITRO bar, the odometer and the warning lights, and the analogue TURBO gauge under the display. Turbo size/position moves the warning lights (Integra) or the whole centre display + TURBO gauge (Impreza); RPM moves the tachometer (Integra: with the TURBO gauge and the gear display); Speed moves the speedometer (Integra: with the NITRO gauge and the odometer). Dodge Neon (2003): cream dials with black numerals and red needles, speedometer and tachometer side by side, a small TURBO gauge on the left and a NITRO gauge (E / ½ / F) on the right, the warning lights next to the tachometer. Mitsubishi Lancer ES (2003): dark wide panel with white italic numerals and pink needles, tachometer on the left, a large arc speedometer in the middle and quarter TURBO and NITRO gauges on the right. On both, Turbo size/position moves the warning lights; RPM moves the tachometer (Neon: with the NITRO gauge); Speed moves the speedometer (Neon: with the TURBO gauge).</div>
         <div class="space"><label for="dialSpeedScale">Speedometer scale</label>
-          <select id="dialSpeedScale" aria-label="Speedometer scale"><option value="game">Game scale — 0 to 400 km/h (0 to 250 mph), like the other analog skins</option><option value="real">Real car — 0 to 180 km/h (the needle stops at the end of the dial)</option></select></div>
+          <select id="dialSpeedScale" aria-label="Speedometer scale"><option value="game">Game scale — 0 to 400 km/h (0 to 250 mph), like the other analog skins</option><option value="real">Real car — the car's own dial, e.g. 0 to 180 km/h (the needle stops at the end of the dial)</option></select></div>
       </fieldset>
       <fieldset id="rallySettings"><legend>Mitsubishi Evo VIII / Subaru WRX STi — Variant</legend>
         <div class="help">Auto follows the car chosen in the ODO list (Subaru Impreza WRX STi = STi, everything else = Evo VIII). Evo VIII: white faces, red needles, graphite housing. WRX STi: deep-blue faces, gold needles, navy housing. Turbo size/position moves the centre strip (Turbo + Nitro half-dials and warning icons); RPM moves the tachometer (with gear display and shift lights); Speed moves the speedometer (with the odometer).</div>
@@ -4946,9 +5080,9 @@
       </fieldset>
       <fieldset id="odometerSettings"><legend>Odometer — Mileage by Car</legend>
         <div class="help">Choose the car you are currently driving. Each model has its OWN stored mileage. Switching cars never resets the others. With "Follow the detected car" ON (the default) the counter switches to the car the game reports; you can still choose another car below.</div>
-        <label for="odometerCarSelect" style="display:block;margin:9px 0 5px">Current vehicle (34 car models) — manual override</label>
+        <label for="odometerCarSelect" style="display:block;margin:9px 0 5px">Current vehicle (36 car models) — manual override</label>
         <select id="odometerCarSelect" aria-label="Select vehicle for mileage">
-          <option value="">— Select a car first —</option><option value="ACURA_RSX">Acura RSX Type-S</option><option value="AUDI_A3">Audi A3 3.2 quattro</option><option value="AUDI_TT">Audi TT 3.2 quattro</option><option value="CADILLAC_ESCALADE">Cadillac Escalade</option><option value="FORD_FOCUS">Ford Focus ZX3</option><option value="FORD_MUSTANG">Ford Mustang GT</option><option value="HONDA_CIVIC">Honda Civic Si</option><option value="HONDA_INTEGRA">Honda Integra Type R</option><option value="HONDA_S2000">Honda S2000</option><option value="HUMMER_H2">Hummer H2</option><option value="HYUNDAI_TIBURON">Hyundai Tiburon GT</option><option value="INFINITI_G35">Infiniti G35</option><option value="LEXUS_IS300">Lexus IS 300</option><option value="LINCOLN_NAVIGATOR">Lincoln Navigator</option><option value="MAZDA_MX5">Mazda MX-5 / Miata</option><option value="MAZDA_RX7">Mazda RX-7</option><option value="MAZDA_RX8">Mazda RX-8</option><option value="MITSUBISHI_3000GT">Mitsubishi 3000GT</option><option value="MITSUBISHI_ECLIPSE">Mitsubishi Eclipse GSX</option><option value="MITSUBISHI_EVO8">Mitsubishi Lancer Evolution VIII</option><option value="NISSAN_240SX">Nissan 240SX</option><option value="NISSAN_350Z">Nissan 350Z</option><option value="NISSAN_SENTRA">Nissan Sentra SE-R Spec V</option><option value="NISSAN_SKYLINE">Nissan Skyline GT-R R34</option><option value="PEUGEOT_106">Peugeot 106</option><option value="PEUGEOT_206">Peugeot 206</option><option value="PONTIAC_GTO">Pontiac GTO</option><option value="SUBARU_IMPREZA">Subaru Impreza WRX STi</option><option value="SUBARU_IMPREZA_25RS">Subaru Impreza 2.5 RS</option><option value="TOYOTA_CELICA">Toyota Celica GT-S</option><option value="TOYOTA_COROLLA">Toyota Corolla GT-S</option><option value="TOYOTA_SUPRA">Toyota Supra</option><option value="VAUXHALL_CORSA">Vauxhall Corsa 1.8</option><option value="VOLKSWAGEN_GOLF">Volkswagen Golf GTI</option></select>
+          <option value="">— Select a car first —</option><option value="ACURA_RSX">Acura RSX Type-S</option><option value="AUDI_A3">Audi A3 3.2 quattro</option><option value="AUDI_TT">Audi TT 3.2 quattro</option><option value="CADILLAC_ESCALADE">Cadillac Escalade</option><option value="DODGE_NEON">Dodge Neon (2003)</option><option value="FORD_FOCUS">Ford Focus ZX3</option><option value="FORD_MUSTANG">Ford Mustang GT</option><option value="HONDA_CIVIC">Honda Civic Si</option><option value="HONDA_INTEGRA">Honda Integra Type R</option><option value="HONDA_S2000">Honda S2000</option><option value="HUMMER_H2">Hummer H2</option><option value="HYUNDAI_TIBURON">Hyundai Tiburon GT</option><option value="INFINITI_G35">Infiniti G35</option><option value="LEXUS_IS300">Lexus IS 300</option><option value="LINCOLN_NAVIGATOR">Lincoln Navigator</option><option value="MAZDA_MX5">Mazda MX-5 / Miata</option><option value="MAZDA_RX7">Mazda RX-7</option><option value="MAZDA_RX8">Mazda RX-8</option><option value="MITSUBISHI_3000GT">Mitsubishi 3000GT</option><option value="MITSUBISHI_ECLIPSE">Mitsubishi Eclipse GSX</option><option value="MITSUBISHI_LANCER_ES">Mitsubishi Lancer ES (2003)</option><option value="MITSUBISHI_EVO8">Mitsubishi Lancer Evolution VIII</option><option value="NISSAN_240SX">Nissan 240SX</option><option value="NISSAN_350Z">Nissan 350Z</option><option value="NISSAN_SENTRA">Nissan Sentra SE-R Spec V</option><option value="NISSAN_SKYLINE">Nissan Skyline GT-R R34</option><option value="PEUGEOT_106">Peugeot 106</option><option value="PEUGEOT_206">Peugeot 206</option><option value="PONTIAC_GTO">Pontiac GTO</option><option value="SUBARU_IMPREZA">Subaru Impreza WRX STi</option><option value="SUBARU_IMPREZA_25RS">Subaru Impreza 2.5 RS</option><option value="TOYOTA_CELICA">Toyota Celica GT-S</option><option value="TOYOTA_COROLLA">Toyota Corolla GT-S</option><option value="TOYOTA_SUPRA">Toyota Supra</option><option value="VAUXHALL_CORSA">Vauxhall Corsa 1.8</option><option value="VOLKSWAGEN_GOLF">Volkswagen Golf GTI</option></select>
         <label class="line"><input type="checkbox" id="odometerFollowCar"> Follow the detected car (automatic mileage)</label>
         <div class="help">Choosing a car loads its ODO. Legacy model HUD links apply as fallback in manual mode if no personal Car ID assignment exists. Live vehicle identification takes priority over this mileage selector.</div>
         <div class="space"><span>HUD assigned to this model</span><span class="value" id="carAssignedHudValue">Select a car</span></div>
@@ -5965,6 +6099,8 @@
   const s2kOdoDrum=createHtmlOdoDrums(s2kUi.odo);
   const igOdoDrum=createHtmlOdoDrums(ccIg.ui.odo);
   const imOdoDrum=createHtmlOdoDrums(ccIm.ui.odo);
+  const dnOdoDrum=createHtmlOdoDrums(ccDn.ui.odo);
+  const lcOdoDrum=createHtmlOdoDrums(ccLc.ui.odo);
   const modernOdoEl=get('modern-odo-digits');
   const modernOdoDrum=modernOdoEl?createHtmlOdoDrums(modernOdoEl):null;
   function updateOdoDrum(state,value,tenths,car,isSvg,active){
@@ -6556,6 +6692,8 @@
     updateOdoDrum(s2kOdoDrum,civicValue,tenths,selectedOdometerCar,false,settings.hudStyle==='s2000');
     updateOdoDrum(igOdoDrum,civicValue,tenths,selectedOdometerCar,false,settings.hudStyle==='integra');
     updateOdoDrum(imOdoDrum,civicValue,tenths,selectedOdometerCar,false,settings.hudStyle==='impreza');
+    updateOdoDrum(dnOdoDrum,civicValue,tenths,selectedOdometerCar,false,settings.hudStyle==='dodgeneon');
+    updateOdoDrum(lcOdoDrum,civicValue,tenths,selectedOdometerCar,false,settings.hudStyle==='lancer');
     sxApplyVariant();
     updateOdoDrum(gtrOdoDrum,value,tenths,selectedOdometerCar,true,settings.hudStyle==='analog');
     ensureLegacyOdometerOption();
@@ -6787,7 +6925,7 @@
     if(sxRow){sxRow.classList.toggle("warning-yellow",status==="yellow");sxRow.classList.toggle("warning-red",status==="red");}
     const s2kRow=s2kUi.icons[name];
     if(s2kRow){s2kRow.classList.toggle("warning-yellow",status==="yellow");s2kRow.classList.toggle("warning-red",status==="red");}
-    for(const cc of [ccIg,ccIm]){const ccRow=cc.ui.icons[name];if(ccRow){ccRow.classList.toggle("warning-yellow",status==="yellow");ccRow.classList.toggle("warning-red",status==="red");}}
+    for(const cc of [ccIg,ccIm,ccDn,ccLc]){const ccRow=cc.ui.icons[name];if(ccRow){ccRow.classList.toggle("warning-yellow",status==="yellow");ccRow.classList.toggle("warning-red",status==="red");}}
     const rx7Row=rx7Ui.icons[name];
     if(rx7Row){
       rx7Row.classList.toggle("warning-yellow",status==="yellow");
@@ -7706,8 +7844,8 @@
       if(t.frame)R(".s2k-housing>path:nth-of-type(2)",`stroke:${FR};stroke-width:7;stroke-opacity:1`);
       if(t.bg)R(".s2k-housing>path:nth-of-type(2)",`fill:${BG}`);
       if(t.face)R(".s2k-housing>path:nth-of-type(3)",`fill:${FC}`);
-    }else if(st==="integra"||st==="impreza"){
-      const q=st==="integra"?"ig":"im";
+    }else if(["integra","impreza","dodgeneon","lancer"].includes(st)){
+      const q={integra:"ig",impreza:"im",dodgeneon:"dn",lancer:"lc"}[st];
       if(n)R(".cc-n",`fill:${n}`);
       if(nt)R(".cc-n",`fill:${NF}`);
       if(nm){R(".cc-num:not(.red)",`fill:${nm}`);R(".cc-tick:not(.red)|.cc-arc",`stroke:${nm}`);R(".cc-cap|.cc-scap",`fill:${nm}`);R(".cc-glow",`color:${nm}`);}
@@ -8001,6 +8139,8 @@
     else if(st==='nissan'){const g=nisVariant()==='g35';fc=g?'#D1D4D9':'#96999E';bc=g?'#111216':'#35383E';fm='brushed';bm=g?'carbon':'brushed';}
     else if(st==='integra'){fc='#747981';bc='#343941';}
     else if(st==='impreza'){fc='#62666D';bc='#282C32';}
+    else if(st==='dodgeneon'){fc='#C4C6C8';bc='#34363A';}
+    else if(st==='lancer'){fc='#1A1918';bc='#262321';}
     else if(st==='rx7'){bm='carbon';}
     // Reuse the actual theme renderer, including the selected texture-library materials.
     return {frame:thCssBg(t.frame?.mat||fm,t.frame?.c||fc),bg:thCssBg(t.bg?.mat||bm,t.bg?.c||bc)};
@@ -9581,7 +9721,7 @@
     rlVisibility();
     sxVisibility();
     s2kVisibility();
-    ccIg.visibility();ccIm.visibility();
+    ccIg.visibility();ccIm.visibility();ccDn.visibility();ccLc.visibility();
     const anyEnabled = compact ? settings.showGear || settings.showShift || settings.showNitro
       : settings.showSpeed || settings.showGear || settings.showRpm || settings.showShift || settings.showNitro || (settings.showIcons && (settings.showTyreIcon || settings.showEngineIcon || settings.showSuspIcon||settings.showHandbrakeIcon)) || turboVisible();
     host.style.display = !dragHUD?.visible() && settings.hudEnabled && anyEnabled && received && latest?.state?.driving !== false ? "block" : "none";
@@ -9626,7 +9766,7 @@
     rlApplyVariant();rlLayout();
     sxApplyVariant();sxLayout();
     s2kLayout();
-    ccIg.layout();ccIm.layout();
+    ccIg.layout();ccIm.layout();ccDn.layout();ccLc.layout();
     thApply();
     rx7SpeedScale();
     hud.classList.toggle("perf-eco",settings.hudPerformanceMode === "eco");
@@ -9684,7 +9824,7 @@
     rlLayout();
     sxLayout();
     s2kLayout();
-    ccIg.layout();ccIm.layout();
+    ccIg.layout();ccIm.layout();ccDn.layout();ccLc.layout();
     applyVisibility();
     updateStandaloneAppearance();
     updateSpeedSensation();
@@ -9750,10 +9890,10 @@
     mget("modernColorsSettings").hidden=settings.hudStyle!=="modern";
     mget("speedDepthSettings").hidden=settings.hudStyle!=="modern";
     mget("hudTextOpacityControls").hidden=settings.hudStyle!=="modern";
-    mget("analogPositionSettings").hidden=!(["analog","corolla","civic","rx7","audi","nissan","rally","sport","s2000","integra","impreza"].includes(settings.hudStyle));
+    mget("analogPositionSettings").hidden=!(["analog","corolla","civic","rx7","audi","nissan","rally","sport","s2000","integra","impreza","dodgeneon","lancer"].includes(settings.hudStyle));
     mget("rx7NitroSettings").hidden=settings.hudStyle!=="rx7";
-    mget("analogPositionLegend").textContent=settings.hudStyle==="integra"?"Integra Type R — Gauge Size & Position (Turbo = warning lights, RPM = tachometer + TURBO gauge + gear, Speed = speedometer + NITRO gauge + odometer)":settings.hudStyle==="impreza"?"Impreza RS — Gauge Size & Position (Turbo = centre display + TURBO gauge, RPM = tachometer, Speed = speedometer)":settings.hudStyle==="s2000"?"Honda S2000 — Gauge Size & Position (Turbo = bottom strip, RPM = LED tachometer, Speed = digital speed + odometer)":settings.hudStyle==="sport"?"Supra / RX-8 — Gauge Size & Position (Turbo = centre strip)":settings.hudStyle==="rally"?"Evo VIII / WRX STi — Gauge Size & Position (Turbo = centre strip)":settings.hudStyle==="nissan"?"Nissan 350Z / G35 — Gauge Size & Position (Turbo = left dual gauge)":settings.hudStyle==="audi"?"Audi A3 / TT — Gauge Size & Position (Turbo = both small gauges)":settings.hudStyle==="civic"?"Honda Civic — Gauge Size & Position (Turbo = right dual gauge)":settings.hudStyle==="corolla"?"Corolla — Circle Size & Position":settings.hudStyle==="rx7"?"Mazda RX-7 — Gauge Size & Position":"GT-R Analog — Circle Size & Position";
-    mget("analogResetSizes").textContent=settings.hudStyle==="integra"?"Reset Integra Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="impreza"?"Reset Impreza Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="s2000"?"Reset S2000 Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="sport"?"Reset Supra / RX-8 Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="rally"?"Reset Evo / STi Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="nissan"?"Reset Nissan Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="audi"?"Reset Audi Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="civic"?"Reset Civic Sizes (85% / 95% / 95%)":settings.hudStyle==="rx7"?"Reset RX-7 Turbo/RPM/Speed Sizes to 100%":"Reset Circle Sizes to 100%";
+    mget("analogPositionLegend").textContent=settings.hudStyle==="dodgeneon"?"Dodge Neon (2003) — Gauge Size & Position (Turbo = warning lights, RPM = tachometer + NITRO gauge + gear, Speed = speedometer + TURBO gauge + odometer)":settings.hudStyle==="lancer"?"Mitsubishi Lancer ES (2003) — Gauge Size & Position (Turbo = TURBO + NITRO gauges + warning lights, RPM = tachometer + gear, Speed = speedometer + odometer)":settings.hudStyle==="integra"?"Integra Type R — Gauge Size & Position (Turbo = warning lights, RPM = tachometer + TURBO gauge + gear, Speed = speedometer + NITRO gauge + odometer)":settings.hudStyle==="impreza"?"Impreza RS — Gauge Size & Position (Turbo = centre display + TURBO gauge, RPM = tachometer, Speed = speedometer)":settings.hudStyle==="s2000"?"Honda S2000 — Gauge Size & Position (Turbo = bottom strip, RPM = LED tachometer, Speed = digital speed + odometer)":settings.hudStyle==="sport"?"Supra / RX-8 — Gauge Size & Position (Turbo = centre strip)":settings.hudStyle==="rally"?"Evo VIII / WRX STi — Gauge Size & Position (Turbo = centre strip)":settings.hudStyle==="nissan"?"Nissan 350Z / G35 — Gauge Size & Position (Turbo = left dual gauge)":settings.hudStyle==="audi"?"Audi A3 / TT — Gauge Size & Position (Turbo = both small gauges)":settings.hudStyle==="civic"?"Honda Civic — Gauge Size & Position (Turbo = right dual gauge)":settings.hudStyle==="corolla"?"Corolla — Circle Size & Position":settings.hudStyle==="rx7"?"Mazda RX-7 — Gauge Size & Position":"GT-R Analog — Circle Size & Position";
+    mget("analogResetSizes").textContent=settings.hudStyle==="dodgeneon"?"Reset Neon Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="lancer"?"Reset Lancer ES Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="integra"?"Reset Integra Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="impreza"?"Reset Impreza Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="s2000"?"Reset S2000 Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="sport"?"Reset Supra / RX-8 Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="rally"?"Reset Evo / STi Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="nissan"?"Reset Nissan Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="audi"?"Reset Audi Turbo/RPM/Speed Sizes to 100%":settings.hudStyle==="civic"?"Reset Civic Sizes (85% / 95% / 95%)":settings.hudStyle==="rx7"?"Reset RX-7 Turbo/RPM/Speed Sizes to 100%":"Reset Circle Sizes to 100%";
     mget("corollaFrameSettings").hidden=settings.hudStyle!=="corolla";
     mget("civicFrameSettings").hidden=settings.hudStyle!=="civic";
     mget("gtrHousingSettings").hidden=settings.hudStyle!=="analog";
@@ -9762,7 +9902,7 @@
     mget("rallySettings").hidden=settings.hudStyle!=="rally";
     mget("sportSettings").hidden=settings.hudStyle!=="sport";
     mget("s2000Settings").hidden=settings.hudStyle!=="s2000";
-    mget("dialClusterSettings").hidden=!(settings.hudStyle==="integra"||settings.hudStyle==="impreza");
+    mget("dialClusterSettings").hidden=!["integra","impreza","dodgeneon","lancer"].includes(settings.hudStyle);
     thSyncMenu();
     mget("glassSettings").hidden=settings.hudStyle==="modern";
     mget("analogCustomizationSettings").hidden=settings.hudStyle!=="analog"; // Corolla keeps its dedicated retro palette
@@ -13731,6 +13871,8 @@ void main(){
     if(settings.hudStyle==="s2000"&&settings.hudMode==="full")s2kUpdate(rpm,scaleMax,redline,kmh,nitro,gear);
     if(settings.hudStyle==="integra"&&settings.hudMode==="full")ccIg.update(rpm,scaleMax,redline,kmh,nitro,gear);
     if(settings.hudStyle==="impreza"&&settings.hudMode==="full")ccIm.update(rpm,scaleMax,redline,kmh,nitro,gear);
+    if(settings.hudStyle==="dodgeneon"&&settings.hudMode==="full")ccDn.update(rpm,scaleMax,redline,kmh,nitro,gear);
+    if(settings.hudStyle==="lancer"&&settings.hudMode==="full")ccLc.update(rpm,scaleMax,redline,kmh,nitro,gear);
     if (settings.showShift) {
       const state=shiftGuide.update(d,now,settings);
       if(civicActive){const leds=civicGet("civic-shift-lights");leds.classList.toggle("near",state.state==="near");leds.classList.toggle("shift",state.state==="shift");civ2Ui.shift.classList.toggle("near",state.state==="near");civ2Ui.shift.classList.toggle("shift",state.state==="shift");epUi.shift.classList.toggle("near",state.state==="near");epUi.shift.classList.toggle("shift",state.state==="shift");}
@@ -13740,7 +13882,7 @@ void main(){
       if(settings.hudStyle==="rally"){rlUi.shift.classList.toggle("near",state.state==="near");rlUi.shift.classList.toggle("shift",state.state==="shift");}
       if(settings.hudStyle==="sport"){sxUi.shift.classList.toggle("near",state.state==="near");sxUi.shift.classList.toggle("shift",state.state==="shift");}
       if(settings.hudStyle==="s2000"){s2kUi.shift.classList.toggle("near",state.state==="near");s2kUi.shift.classList.toggle("shift",state.state==="shift");}
-      if(settings.hudStyle==="integra"||settings.hudStyle==="impreza"){const ccS=(settings.hudStyle==="integra"?ccIg:ccIm).ui.shift;ccS.classList.toggle("near",state.state==="near");ccS.classList.toggle("shift",state.state==="shift");}
+      const ccSel={integra:ccIg,impreza:ccIm,dodgeneon:ccDn,lancer:ccLc}[settings.hudStyle];if(ccSel){const ccS=ccSel.ui.shift;ccS.classList.toggle("near",state.state==="near");ccS.classList.toggle("shift",state.state==="shift");}
       if (state.state!==lastShiftState) {
         ui.shiftStrip.classList.toggle("near",state.state==="near");
         ui.shiftStrip.classList.toggle("shift",state.state==="shift");

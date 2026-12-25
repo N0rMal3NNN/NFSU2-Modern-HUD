@@ -1,0 +1,3 @@
+Reservation policy update (corrected 2026-12-25): standard reservations remain 15 days without successful renewal, as on the current Registry server. The server-confirmed expiry date is authoritative. A longer period (up to 30 days) applies only after the Registry server confirms it for your reservation; the extension then shows the date the server confirmed. Other retention periods are unchanged. Existing accepted policy documents remain available unchanged.
+
+Previously expired and removed records are not automatically restored. Permanent reservations are unchanged.
